@@ -1,0 +1,31 @@
+# Model cache and large files
+models/
+*.pt
+*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test images (optional - remove if you want to keep sample images)
+# image.jpg
+
+# Environment
+.env
+venv/
+env/
+
+# Logs
+*.log

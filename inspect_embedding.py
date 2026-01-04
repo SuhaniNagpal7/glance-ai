@@ -9,7 +9,7 @@ This script loads an image and shows its Fashion-CLIP embedding details.
 
 import sys
 import numpy as np
-from clip_embedder import FashionClipEmbedder
+from clip_embedder import get_embedding
 
 
 def main():
@@ -21,9 +21,8 @@ def main():
     image_path = sys.argv[1]
 
     try:
-        # Load embedder and get embedding
-        embedder = FashionClipEmbedder()
-        embedding = embedder.get_image_embedding(image_path)
+        # Get embedding using simplified interface
+        embedding = get_embedding(image_path)
 
         # Print embedding details
         print(f"📊 Embedding Analysis for: {image_path}")
