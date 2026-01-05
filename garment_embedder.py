@@ -8,7 +8,7 @@ import os
 from PIL import Image
 import torch
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
-from typing import List
+from typing import List, Dict, Tuple
 
 
 class GroundingDINODetector:
@@ -126,6 +126,222 @@ class GroundingDINODetector:
         except Exception as e:
             raise ValueError(f"Failed to process image {image_path}: {e}")
 
+    def detect_and_save_garment_crops(
+        self, 
+        image_path: str, 
+        output_dir: str = "garment_crops"
+    ) -> List[Dict]:
+        """
+        Detect garments and save cropped images of each detected garment.
+
+        Args:
+            image_path: Path to input image
+            output_dir: Directory to save cropped garment images (default: "garment_crops")
+
+        Returns:
+            List of dictionaries with garment info:
+            [
+                {
+                    'garment': 'dress',
+                    'crop_path': 'garment_crops/image_dress_0.jpg',
+                    'confidence': 0.92
+                },
+                ...
+            ]
+
+        Raises:
+            FileNotFoundError: If image doesn't exist
+            ValueError: If image processing fails
+        """
+        if not os.path.exists(image_path):
+            raise FileNotFoundError(f"Image not found: {image_path}")
+
+        # Create output directory
+        os.makedirs(output_dir, exist_ok=True)
+
+        # Default fashion prompt
+        text_prompt = self._get_fashion_prompt()
+
+        try:
+            # Load image
+            image = Image.open(image_path).convert("RGB")
+            
+            # Prepare inputs
+            inputs = self.processor(
+                images=image, 
+                text=text_prompt, 
+                return_tensors="pt"
+            ).to(self.device)
+
+            # Run detection
+            with torch.no_grad():
+                outputs = self.model(**inputs)
+
+            # Post-process results
+            results = self.processor.post_process_grounded_object_detection(
+                outputs,
+                inputs.input_ids,
+                box_threshold=0.25,
+                text_threshold=0.20,
+                target_sizes=[image.size[::-1]]
+            )[0]
+
+            # Extract boxes, scores, and labels
+            boxes = results["boxes"].cpu().numpy()
+            scores = results["scores"].cpu().numpy()
+            
+            # Get labels
+            if "text_labels" in results:
+                labels = results["text_labels"]
+            elif "labels" in results:
+                labels = []
+                prompt_items = text_prompt.split(" . ")
+                label_ids = results["labels"]
+                for label_id in label_ids:
+                    if isinstance(label_id, int) and label_id < len(prompt_items):
+                        labels.append(prompt_items[label_id].strip())
+            else:
+                labels = []
+
+            # Get base filename without extension
+            base_name = os.path.splitext(os.path.basename(image_path))[0]
+
+            # Process each detection
+            saved_crops = []
+            garment_counts = {}  # Track counts for same garment type
+
+            for i, (box, score, label) in enumerate(zip(boxes, scores, labels)):
+                if not isinstance(label, str):
+                    continue
+
+                # Clean label
+                garment_name = " ".join(label.lower().strip().split())
+                if not garment_name:
+                    continue
+
+                # Get bounding box coordinates
+                x1, y1, x2, y2 = [int(coord) for coord in box]
+                
+                # Add padding
+                padding = 5
+                x1 = max(0, x1 - padding)
+                y1 = max(0, y1 - padding)
+                x2 = min(image.width, x2 + padding)
+                y2 = min(image.height, y2 + padding)
+
+                # Crop garment
+                crop = image.crop((x1, y1, x2, y2))
+
+                # Generate filename
+                if garment_name not in garment_counts:
+                    garment_counts[garment_name] = 0
+                else:
+                    garment_counts[garment_name] += 1
+
+                count = garment_counts[garment_name]
+                safe_garment_name = garment_name.replace(" ", "_").replace("-", "_")
+                crop_filename = f"{base_name}_{safe_garment_name}_{count}.jpg"
+                crop_path = os.path.join(output_dir, crop_filename)
+
+                # Save crop
+                crop.save(crop_path, "JPEG", quality=95)
+
+                saved_crops.append({
+                    'garment': garment_name,
+                    'crop_path': crop_path,
+                    'confidence': float(score)
+                })
+
+            return saved_crops
+
+        except Exception as e:
+            raise ValueError(f"Failed to process image {image_path}: {e}")
+
+    def detect_garments_with_colors(
+        self,
+        image_path: str,
+        output_dir: str = "garment_crops",
+        n_colors: int = 3
+    ) -> List[Dict]:
+        """
+        Detect garments, crop them, and detect colors - all in one step.
+
+        Args:
+            image_path: Path to input image
+            output_dir: Directory to save cropped garment images (default: "garment_crops")
+            n_colors: Number of dominant colors to detect per garment (default: 3)
+
+        Returns:
+            List of dictionaries with garment and color info:
+            [
+                {
+                    'garment': 'dress',
+                    'confidence': 0.92,
+                    'primary_color': 'black',
+                    'primary_rgb': [41, 46, 49],
+                    'colors': [
+                        {'name': 'black', 'rgb': [41, 46, 49], 'percentage': 38.6},
+                        ...
+                    ]
+                },
+                ...
+            ]
+            Note: Cropped images are automatically deleted after color detection.
+
+        Raises:
+            FileNotFoundError: If image doesn't exist
+            ValueError: If image processing fails
+        """
+        # Import color detector here to avoid circular imports
+        from color_detector import detect_color
+
+        # First, detect and save garment crops
+        saved_crops = self.detect_and_save_garment_crops(image_path, output_dir)
+
+        # Then detect colors for each crop and delete the crop file after detection
+        results = []
+        for crop_info in saved_crops:
+            crop_path = crop_info['crop_path']
+            try:
+                # Detect colors in the cropped image
+                color_info = detect_color(crop_path, n_colors)
+                
+                # Combine garment and color information
+                combined_result = {
+                    'garment': crop_info['garment'],
+                    'confidence': crop_info['confidence'],
+                    'primary_color': color_info['primary_color'],
+                    'primary_rgb': color_info['primary_rgb'],
+                    'colors': color_info['colors']
+                }
+                results.append(combined_result)
+                
+                # Delete the cropped image after color detection
+                try:
+                    if os.path.exists(crop_path):
+                        os.remove(crop_path)
+                except Exception as e:
+                    print(f"⚠️  Failed to delete {crop_path}: {e}")
+                    
+            except Exception as e:
+                # If color detection fails, still include garment info
+                print(f"⚠️  Color detection failed for {crop_path}: {e}")
+                results.append({
+                    'garment': crop_info['garment'],
+                    'confidence': crop_info['confidence'],
+                    'primary_color': 'unknown',
+                    'primary_rgb': [0, 0, 0],
+                    'colors': []
+                })
+                # Still try to delete the crop file even if color detection failed
+                try:
+                    if os.path.exists(crop_path):
+                        os.remove(crop_path)
+                except Exception:
+                    pass
+
+        return results
+
     def _get_fashion_prompt(self) -> str:
         """Get fashion detection prompt."""
         items = [
@@ -160,3 +376,73 @@ def detect_garments(image_path: str) -> List[str]:
     if _detector is None:
         _detector = GroundingDINODetector()
     return _detector.detect_garments(image_path)
+def detect_and_save_garment_crops(image_path: str, output_dir: str = "garment_crops") -> List[Dict]:
+    """
+    Detect garments and save cropped images of each detected garment.
+
+    Args:
+        image_path: Path to input image
+        output_dir: Directory to save cropped garment images (default: "garment_crops")
+
+    Returns:
+        List of dictionaries with garment info:
+        [
+            {
+                'garment': 'dress',
+                'crop_path': 'garment_crops/image_dress_0.jpg',
+                'confidence': 0.92
+            },
+            ...
+        ]
+
+    Example:
+        crops = detect_and_save_garment_crops("image.jpg")
+        # Saves cropped images and returns info about saved crops
+    """
+    global _detector
+    if _detector is None:
+        _detector = GroundingDINODetector()
+    return _detector.detect_and_save_garment_crops(image_path, output_dir)
+
+
+def detect_garments_with_colors(
+    image_path: str,
+    output_dir: str = "garment_crops",
+    n_colors: int = 3
+) -> List[Dict]:
+    """
+    Detect garments, crop them, and detect colors - all in one step.
+
+    Args:
+        image_path: Path to input image
+        output_dir: Directory to save cropped garment images (default: "garment_crops")
+        n_colors: Number of dominant colors to detect per garment (default: 3)
+
+    Returns:
+        List of dictionaries with garment and color info:
+        [
+            {
+                'garment': 'dress',
+                'confidence': 0.92,
+                'primary_color': 'black',
+                'primary_rgb': [41, 46, 49],
+                'colors': [
+                    {'name': 'black', 'rgb': [41, 46, 49], 'percentage': 38.6},
+                    {'name': 'gray', 'rgb': [120, 120, 120], 'percentage': 34.4},
+                    ...
+                ]
+            },
+            ...
+        ]
+        Note: Cropped images are automatically deleted after color detection.
+
+    Example:
+        results = detect_garments_with_colors("image.jpg")
+        # Returns combined garment and color information
+        for item in results:
+            print(f"{item['garment']}: {item['primary_color']}")
+    """
+    global _detector
+    if _detector is None:
+        _detector = GroundingDINODetector()
+    return _detector.detect_garments_with_colors(image_path, output_dir, n_colors)
