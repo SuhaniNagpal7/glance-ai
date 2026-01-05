@@ -29,7 +29,7 @@ class CLIPStyleEmbedder:
             return
 
         try:
-            print("🔄 Loading CLIP style model...")
+            print("Loading CLIP style model...")
             self.model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
             self.processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
 
@@ -39,7 +39,7 @@ class CLIPStyleEmbedder:
                 self.model = self.model.to(self.device)
 
             self._initialized = True
-            print(f"✅ CLIP style model loaded on {self.device}")
+            print(f"CLIP style model loaded on {self.device}")
 
         except Exception as e:
             raise RuntimeError(f"Failed to load CLIP style model: {e}")

@@ -30,7 +30,7 @@ class CLIPSceneEmbedder:
             return
 
         try:
-            print("🔄 Loading CLIP scene embedding model...")
+            print("Loading CLIP scene embedding model...")
             self.model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
             self.processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
 
@@ -42,7 +42,7 @@ class CLIPSceneEmbedder:
             self.model.eval()
 
             self._initialized = True
-            print(f"✅ CLIP scene embedder loaded on {self.device}")
+            print(f"CLIP scene embedder loaded on {self.device}")
 
         except Exception as e:
             raise RuntimeError(f"Failed to load CLIP scene model: {e}")

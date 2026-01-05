@@ -28,12 +28,14 @@ class GroundingDINODetector:
         if self._initialized:
             return
 
-        # Create cache directory
-        os.makedirs("./models/grounding_dino", exist_ok=True)
-        os.environ['TRANSFORMERS_CACHE'] = "./models/grounding_dino"
+        # Create cache directory (relative to project root)
+        project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        models_dir = os.path.join(project_root, "models", "grounding_dino")
+        os.makedirs(models_dir, exist_ok=True)
+        os.environ['TRANSFORMERS_CACHE'] = models_dir
 
         try:
-            print("🔄 Loading Grounding DINO model...")
+            print("Loading Grounding DINO model...")
             
             # Load model and processor
             model_id = "IDEA-Research/grounding-dino-base"
@@ -46,7 +48,7 @@ class GroundingDINODetector:
             self.model.eval()
 
             self._initialized = True
-            print(f"✅ Grounding DINO loaded on {self.device}")
+            print(f"Grounding DINO loaded on {self.device}")
 
         except Exception as e:
             raise RuntimeError(f"Failed to load Grounding DINO: {e}")
@@ -129,7 +131,7 @@ class GroundingDINODetector:
     def detect_and_save_garment_crops(
         self, 
         image_path: str, 
-        output_dir: str = "garment_crops"
+        output_dir: str = None
     ) -> List[Dict]:
         """
         Detect garments and save cropped images of each detected garment.
@@ -156,6 +158,11 @@ class GroundingDINODetector:
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
 
+        # Set default output directory relative to project root
+        if output_dir is None:
+            project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            output_dir = os.path.join(project_root, "garment_crops")
+        
         # Create output directory
         os.makedirs(output_dir, exist_ok=True)
 
@@ -260,7 +267,7 @@ class GroundingDINODetector:
     def detect_garments_with_colors(
         self,
         image_path: str,
-        output_dir: str = "garment_crops",
+        output_dir: str = None,
         n_colors: int = 3
     ) -> List[Dict]:
         """
@@ -293,7 +300,7 @@ class GroundingDINODetector:
             ValueError: If image processing fails
         """
         # Import color detector here to avoid circular imports
-        from color_detector import detect_color
+        from .color_detector import detect_color
 
         # First, detect and save garment crops
         saved_crops = self.detect_and_save_garment_crops(image_path, output_dir)
@@ -321,11 +328,11 @@ class GroundingDINODetector:
                     if os.path.exists(crop_path):
                         os.remove(crop_path)
                 except Exception as e:
-                    print(f"⚠️  Failed to delete {crop_path}: {e}")
+                    print(f"Warning: Failed to delete {crop_path}: {e}")
                     
             except Exception as e:
                 # If color detection fails, still include garment info
-                print(f"⚠️  Color detection failed for {crop_path}: {e}")
+                print(f"Warning: Color detection failed for {crop_path}: {e}")
                 results.append({
                     'garment': crop_info['garment'],
                     'confidence': crop_info['confidence'],
@@ -376,7 +383,7 @@ def detect_garments(image_path: str) -> List[str]:
     if _detector is None:
         _detector = GroundingDINODetector()
     return _detector.detect_garments(image_path)
-def detect_and_save_garment_crops(image_path: str, output_dir: str = "garment_crops") -> List[Dict]:
+def detect_and_save_garment_crops(image_path: str, output_dir: str = None) -> List[Dict]:
     """
     Detect garments and save cropped images of each detected garment.
 
@@ -407,7 +414,7 @@ def detect_and_save_garment_crops(image_path: str, output_dir: str = "garment_cr
 
 def detect_garments_with_colors(
     image_path: str,
-    output_dir: str = "garment_crops",
+    output_dir: str = None,
     n_colors: int = 3
 ) -> List[Dict]:
     """

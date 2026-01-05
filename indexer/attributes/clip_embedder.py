@@ -25,11 +25,14 @@ class FashionClipEmbedder:
         if self._initialized:
             return
 
-        os.makedirs("./models", exist_ok=True)
-        os.environ['TORCH_HOME'] = "./models"
+        # Create models directory (relative to project root)
+        project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        models_dir = os.path.join(project_root, "models")
+        os.makedirs(models_dir, exist_ok=True)
+        os.environ['TORCH_HOME'] = models_dir
 
         try:
-            print("🔄 Loading Fashion-CLIP model...")
+            print("Loading Fashion-CLIP model...")
             self.model = fashion_clip.FashionCLIP('fashion-clip')
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
             
@@ -38,7 +41,7 @@ class FashionClipEmbedder:
                 self.model = self.model.to(self.device)
             
             self._initialized = True
-            print(f"✅ Model loaded on {self.device}")
+            print(f"Model loaded on {self.device}")
         except Exception as e:
             raise RuntimeError(f"Failed to load Fashion-CLIP model: {e}")
 
@@ -79,7 +82,7 @@ class FashionClipEmbedder:
                 images.append(img)
                 valid_indices.append(idx)
             except Exception as e:
-                print(f"⚠️ Skipping {path}: {e}")
+                print(f"Warning: Skipping {path}: {e}")
                 # embeddings[idx] remains zeros
 
         if not images:
