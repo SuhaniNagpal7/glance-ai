@@ -38,34 +38,54 @@ class VectorStoreBuilder:
     
     def _load_embeddings(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
-        Load all embedding arrays from disk.
-        
+        Load embedding arrays from disk (supports both unified and separate formats).
+
         Returns:
             Tuple of (fashionclip_embeddings, style_embeddings, scene_embeddings)
         """
         print(f"\n📥 Loading embeddings...")
-        
-        # Load embeddings
+
+        # Try unified format first (preferred)
+        unified_path = os.path.join(self.data_dir, "unified_embeddings.npy")
+        if os.path.exists(unified_path):
+            print(f"   Loading unified embeddings...")
+            unified_embs = np.load(unified_path).astype('float32')
+            n_samples, total_dim = unified_embs.shape
+
+            # Split back into individual embeddings (each 512-dim)
+            fashionclip_embs = unified_embs[:, :512]
+            style_embs = unified_embs[:, 512:1024]
+            scene_embs = unified_embs[:, 1024:1536]
+
+            print(f"   ✓ Unified: {unified_embs.shape} → split into 3×512-dim")
+            print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
+            print(f"   ✓ Style: {style_embs.shape}")
+            print(f"   ✓ Scene: {scene_embs.shape}")
+
+            return fashionclip_embs, style_embs, scene_embs
+
+        # Fallback to separate files (legacy support)
+        print(f"   Unified embeddings not found, trying separate files...")
         fashionclip_path = os.path.join(self.data_dir, "fashionclip_embeddings.npy")
         style_path = os.path.join(self.data_dir, "style_embeddings.npy")
         scene_path = os.path.join(self.data_dir, "scene_embeddings.npy")
-        
-        # Check if files exist
-        for path, name in [(fashionclip_path, "FashionCLIP"), 
-                           (style_path, "Style"), 
+
+        # Check if separate files exist
+        for path, name in [(fashionclip_path, "FashionCLIP"),
+                           (style_path, "Style"),
                            (scene_path, "Scene")]:
             if not os.path.exists(path):
                 raise FileNotFoundError(f"{name} embeddings not found: {path}")
-        
+
         # Load as float32 (FAISS requirement)
         fashionclip_embs = np.load(fashionclip_path).astype('float32')
         style_embs = np.load(style_path).astype('float32')
         scene_embs = np.load(scene_path).astype('float32')
-        
+
         print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
         print(f"   ✓ Style: {style_embs.shape}")
         print(f"   ✓ Scene: {scene_embs.shape}")
-        
+
         return fashionclip_embs, style_embs, scene_embs
     
     def _build_single_index(
@@ -103,52 +123,109 @@ class VectorStoreBuilder:
         
         return index
     
-    def build_indices(self):
+    def build_unified_index(self):
         """
-        Build all FAISS indices and save them to disk.
-        
+        Build a single unified FAISS index containing all embeddings.
+
+        Combines Fashion-CLIP, Style, and Scene embeddings into one 1536-dim index.
+        This allows searching across all modalities simultaneously.
+        """
+        print(f"\n{'='*70}")
+        print(f"🚀 Building Unified FAISS Index")
+        print(f"{'='*70}")
+
+        try:
+            # Load embeddings
+            fashionclip_embs, style_embs, scene_embs = self._load_embeddings()
+
+            # Concatenate all embeddings horizontally
+            print(f"\n🔗 Concatenating embeddings...")
+            print(f"   Fashion-CLIP: {fashionclip_embs.shape}")
+            print(f"   Style: {style_embs.shape}")
+            print(f"   Scene: {scene_embs.shape}")
+
+            # Concatenate along feature dimension (axis=1)
+            unified_embs = np.concatenate([fashionclip_embs, style_embs, scene_embs], axis=1)
+            print(f"   ✓ Unified: {unified_embs.shape}")
+
+            # Build single unified index
+            unified_index = self._build_single_index(unified_embs, "Unified (Fashion+Style+Scene)")
+
+            # Save unified index
+            print(f"\n💾 Saving unified FAISS index...")
+            unified_index_path = os.path.join(self.data_dir, "unified.index")
+            faiss.write_index(unified_index, unified_index_path)
+            print(f"   ✓ unified.index")
+
+            # Print summary
+            print(f"\n{'='*70}")
+            print(f"✅ Unified FAISS Index Built Successfully!")
+            print(f"{'='*70}")
+            print(f"\n📊 Index Statistics:")
+            print(f"   - Total vectors: {unified_index.ntotal}")
+            print(f"   - Vector dimension: {unified_index.d} (512×3)")
+            print(f"   - Index type: IndexFlatIP (exact cosine similarity)")
+
+            # Print file sizes
+            print(f"\n📦 Index File Sizes:")
+            filepath = os.path.join(self.data_dir, "unified.index")
+            if os.path.exists(filepath):
+                size_mb = os.path.getsize(filepath) / (1024 * 1024)
+                print(f"   - unified.index: {size_mb:.2f} MB")
+
+            print(f"\n✨ Unified vector store ready for multimodal retrieval!")
+            print(f"{'='*70}\n")
+
+        except Exception as e:
+            print(f"\n❌ Error building unified index: {e}")
+            raise
+
+    def build_separate_indices(self):
+        """
+        Build separate FAISS indices for each embedding type.
+
         Creates three FAISS indices:
         - fashionclip.index: Main retrieval index
         - style.index: Style/aesthetic matching
         - scene.index: Scene/location matching
         """
         print(f"\n{'='*70}")
-        print(f"🚀 Building FAISS Vector Indices")
+        print(f"🚀 Building Separate FAISS Indices")
         print(f"{'='*70}")
-        
+
         try:
             # Load embeddings
             fashionclip_embs, style_embs, scene_embs = self._load_embeddings()
-            
+
             # Build indices
             fashionclip_index = self._build_single_index(fashionclip_embs, "FashionCLIP")
             style_index = self._build_single_index(style_embs, "Style")
             scene_index = self._build_single_index(scene_embs, "Scene")
-            
+
             # Save indices to disk
             print(f"\n💾 Saving FAISS indices...")
-            
+
             fashionclip_index_path = os.path.join(self.data_dir, "fashionclip.index")
             style_index_path = os.path.join(self.data_dir, "style.index")
             scene_index_path = os.path.join(self.data_dir, "scene.index")
-            
+
             faiss.write_index(fashionclip_index, fashionclip_index_path)
             faiss.write_index(style_index, style_index_path)
             faiss.write_index(scene_index, scene_index_path)
-            
+
             print(f"   ✓ fashionclip.index")
             print(f"   ✓ style.index")
             print(f"   ✓ scene.index")
-            
+
             # Print summary
             print(f"\n{'='*70}")
-            print(f"✅ FAISS Indices Built Successfully!")
+            print(f"✅ Separate FAISS Indices Built Successfully!")
             print(f"{'='*70}")
             print(f"\n📊 Index Statistics:")
             print(f"   - Total vectors per index: {fashionclip_index.ntotal}")
             print(f"   - Vector dimension: {fashionclip_index.d}")
             print(f"   - Index type: IndexFlatIP (exact cosine similarity)")
-            
+
             # Print file sizes
             print(f"\n📦 Index File Sizes:")
             total_size = 0
@@ -158,14 +235,34 @@ class VectorStoreBuilder:
                     size_mb = os.path.getsize(filepath) / (1024 * 1024)
                     print(f"   - {filename}: {size_mb:.2f} MB")
                     total_size += size_mb
-            
+
             print(f"\n💾 Total index size: {total_size:.2f} MB")
-            print(f"\n✨ Vector store ready for retrieval!")
+            print(f"\n✨ Separate vector stores ready for targeted retrieval!")
             print(f"{'='*70}\n")
-            
+
         except Exception as e:
-            print(f"\n❌ Error building indices: {e}")
+            print(f"\n❌ Error building separate indices: {e}")
             raise
+
+    def build_indices(self):
+        """
+        Build both unified and separate indices.
+
+        This gives maximum flexibility:
+        - Unified index for multimodal search
+        - Separate indices for targeted search
+        """
+        print(f"🔄 Building both unified and separate indices...")
+
+        # Build unified index first
+        self.build_unified_index()
+
+        # Then build separate indices
+        self.build_separate_indices()
+
+        print(f"\n🎯 All indices built! Choose your search strategy:")
+        print(f"   • Unified (1536-dim): Multimodal search across all embeddings")
+        print(f"   • Separate (512-dim each): Targeted search per modality")
 
 
 def main():
@@ -178,12 +275,24 @@ def main():
         default="data/processed",
         help="Directory containing embedding files (default: data/processed)"
     )
-    
+    parser.add_argument(
+        "--type",
+        choices=["unified", "separate", "both"],
+        default="both",
+        help="Type of index to build: unified (1536-dim), separate (3×512-dim), or both"
+    )
+
     args = parser.parse_args()
-    
+
     # Build vector store
     builder = VectorStoreBuilder(data_dir=args.data_dir)
-    builder.build_indices()
+
+    if args.type == "unified":
+        builder.build_unified_index()
+    elif args.type == "separate":
+        builder.build_separate_indices()
+    else:  # both
+        builder.build_indices()
 
 
 if __name__ == "__main__":

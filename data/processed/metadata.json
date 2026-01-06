@@ -47,8 +47,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "silver",
-      "charcoal"
+      "charcoal",
+      "silver"
     ],
     "garments_with_colors": [
       {
@@ -93,11 +93,11 @@
       "shoes"
     ],
     "all_colors": [
-      "silver",
-      "charcoal",
-      "gray",
+      "black",
       "coffee",
-      "black"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -264,11 +264,11 @@
       "t - shirt"
     ],
     "all_colors": [
-      "silver",
+      "coffee",
       "charcoal",
+      "silver",
       "gray",
-      "steel blue",
-      "coffee"
+      "steel blue"
     ],
     "garments_with_colors": [
       {

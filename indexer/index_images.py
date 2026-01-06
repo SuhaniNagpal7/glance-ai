@@ -204,11 +204,18 @@ class ImageIndexer:
         fashionclip_array = np.array(fashionclip_embeddings)
         style_array = np.array(style_embeddings)
         scene_array = np.array(scene_embeddings)
-        
-        # Save numpy arrays
-        np.save(os.path.join(output_dir, "fashionclip_embeddings.npy"), fashionclip_array)
-        np.save(os.path.join(output_dir, "style_embeddings.npy"), style_array)
-        np.save(os.path.join(output_dir, "scene_embeddings.npy"), scene_array)
+
+        # Create unified embeddings by concatenating all three
+        print(f"🔗 Creating unified embeddings...")
+        print(f"   Fashion-CLIP: {fashionclip_array.shape}")
+        print(f"   Style: {style_array.shape}")
+        print(f"   Scene: {scene_array.shape}")
+
+        unified_array = np.concatenate([fashionclip_array, style_array, scene_array], axis=1)
+        print(f"   ✓ Unified: {unified_array.shape}")
+
+        # Save unified numpy array
+        np.save(os.path.join(output_dir, "unified_embeddings.npy"), unified_array)
         
         # Save metadata
         with open(os.path.join(output_dir, "metadata.json"), 'w') as f:
@@ -223,14 +230,12 @@ class ImageIndexer:
         print(f"   ✗ Failed: {failed}")
         print(f"\n📁 Output: {output_dir}")
         print(f"\n📦 Embedding shapes:")
-        print(f"   - Fashion-CLIP: {fashionclip_array.shape}")
-        print(f"   - Style: {style_array.shape}")
-        print(f"   - Scene: {scene_array.shape}")
+        print(f"   - Unified: {unified_array.shape} (1536-dim: 512×3)")
+        print(f"   - Individual: {fashionclip_array.shape} each")
         
         # File sizes
         total_size = 0
-        for filename in ["fashionclip_embeddings.npy", "style_embeddings.npy", 
-                        "scene_embeddings.npy", "metadata.json"]:
+        for filename in ["unified_embeddings.npy", "metadata.json"]:
             filepath = os.path.join(output_dir, filename)
             if os.path.exists(filepath):
                 size = os.path.getsize(filepath) / (1024 * 1024)
