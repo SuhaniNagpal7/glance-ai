@@ -1,0 +1,683 @@
+{
+  "gym.jpg": {
+    "image_path": "data/raw_images\\gym.jpg",
+    "garments": [
+      "t - shirt"
+    ],
+    "all_colors": [
+      "black",
+      "gray"
+    ],
+    "garments_with_colors": [
+      {
+        "garment": "t - shirt",
+        "confidence": 0.3375453054904938,
+        "primary_color": "gray",
+        "primary_rgb": [
+          119,
+          102,
+          90
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              119,
+              102,
+              90
+            ],
+            "percentage": 73.86584741423451
+          },
+          {
+            "name": "black",
+            "rgb": [
+              54,
+              41,
+              30
+            ],
+            "percentage": 26.13415258576549
+          }
+        ]
+      }
+    ]
+  },
+  "home.jpg": {
+    "image_path": "data/raw_images\\home.jpg",
+    "garments": [
+      "t - shirt"
+    ],
+    "all_colors": [
+      "charcoal",
+      "silver"
+    ],
+    "garments_with_colors": [
+      {
+        "garment": "t - shirt",
+        "confidence": 0.295766144990921,
+        "primary_color": "silver",
+        "primary_rgb": [
+          159,
+          166,
+          169
+        ],
+        "colors": [
+          {
+            "name": "silver",
+            "rgb": [
+              159,
+              166,
+              169
+            ],
+            "percentage": 60.45093328405101
+          },
+          {
+            "name": "charcoal",
+            "rgb": [
+              86,
+              74,
+              67
+            ],
+            "percentage": 39.549066715948996
+          }
+        ]
+      }
+    ]
+  },
+  "image.jpg": {
+    "image_path": "data/raw_images\\image.jpg",
+    "garments": [
+      "dress",
+      "shoes",
+      "shoes",
+      "shoes",
+      "shoes"
+    ],
+    "all_colors": [
+      "coffee",
+      "black",
+      "gray",
+      "silver",
+      "charcoal"
+    ],
+    "garments_with_colors": [
+      {
+        "garment": "dress",
+        "confidence": 0.4720659554004669,
+        "primary_color": "gray",
+        "primary_rgb": [
+          156,
+          151,
+          148
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              156,
+              151,
+              148
+            ],
+            "percentage": 52.84226902824318
+          },
+          {
+            "name": "charcoal",
+            "rgb": [
+              44,
+              47,
+              51
+            ],
+            "percentage": 47.15773097175682
+          }
+        ]
+      },
+      {
+        "garment": "shoes",
+        "confidence": 0.3175751268863678,
+        "primary_color": "coffee",
+        "primary_rgb": [
+          113,
+          92,
+          82
+        ],
+        "colors": [
+          {
+            "name": "coffee",
+            "rgb": [
+              113,
+              92,
+              82
+            ],
+            "percentage": 60.25070097311562
+          },
+          {
+            "name": "silver",
+            "rgb": [
+              184,
+              167,
+              160
+            ],
+            "percentage": 39.74929902688438
+          }
+        ]
+      },
+      {
+        "garment": "shoes",
+        "confidence": 0.3136575520038605,
+        "primary_color": "silver",
+        "primary_rgb": [
+          188,
+          167,
+          157
+        ],
+        "colors": [
+          {
+            "name": "silver",
+            "rgb": [
+              188,
+              167,
+              157
+            ],
+            "percentage": 54.763406940063085
+          },
+          {
+            "name": "coffee",
+            "rgb": [
+              108,
+              88,
+              78
+            ],
+            "percentage": 45.23659305993691
+          }
+        ]
+      },
+      {
+        "garment": "shoes",
+        "confidence": 0.31126755475997925,
+        "primary_color": "charcoal",
+        "primary_rgb": [
+          55,
+          43,
+          40
+        ],
+        "colors": [
+          {
+            "name": "charcoal",
+            "rgb": [
+              55,
+              43,
+              40
+            ],
+            "percentage": 63.73626373626373
+          },
+          {
+            "name": "black",
+            "rgb": [
+              25,
+              20,
+              17
+            ],
+            "percentage": 36.26373626373626
+          }
+        ]
+      },
+      {
+        "garment": "shoes",
+        "confidence": 0.29369163513183594,
+        "primary_color": "black",
+        "primary_rgb": [
+          38,
+          32,
+          36
+        ],
+        "colors": [
+          {
+            "name": "black",
+            "rgb": [
+              38,
+              32,
+              36
+            ],
+            "percentage": 59.56580732700135
+          },
+          {
+            "name": "charcoal",
+            "rgb": [
+              74,
+              64,
+              63
+            ],
+            "percentage": 40.43419267299864
+          }
+        ]
+      }
+    ]
+  },
+  "img2.jpg": {
+    "image_path": "data/raw_images\\img2.jpg",
+    "garments": [
+      "shirt",
+      "pants trousers",
+      "sweater jacket",
+      "belt",
+      "coat blaze card",
+      "jumpsuit coat blazer cardigan",
+      "t - shirt"
+    ],
+    "all_colors": [
+      "coffee",
+      "silver",
+      "steel blue",
+      "gray",
+      "charcoal"
+    ],
+    "garments_with_colors": [
+      {
+        "garment": "shirt",
+        "confidence": 0.34638112783432007,
+        "primary_color": "steel blue",
+        "primary_rgb": [
+          99,
+          130,
+          173
+        ],
+        "colors": [
+          {
+            "name": "steel blue",
+            "rgb": [
+              99,
+              130,
+              173
+            ],
+            "percentage": 78.78856521542156
+          },
+          {
+            "name": "coffee",
+            "rgb": [
+              74,
+              49,
+              48
+            ],
+            "percentage": 21.211434784578444
+          }
+        ]
+      },
+      {
+        "garment": "pants trousers",
+        "confidence": 0.319120317697525,
+        "primary_color": "silver",
+        "primary_rgb": [
+          177,
+          174,
+          164
+        ],
+        "colors": [
+          {
+            "name": "silver",
+            "rgb": [
+              177,
+              174,
+              164
+            ],
+            "percentage": 69.34718567991185
+          },
+          {
+            "name": "steel blue",
+            "rgb": [
+              70,
+              92,
+              127
+            ],
+            "percentage": 30.65281432008815
+          }
+        ]
+      },
+      {
+        "garment": "sweater jacket",
+        "confidence": 0.4624061584472656,
+        "primary_color": "steel blue",
+        "primary_rgb": [
+          74,
+          102,
+          143
+        ],
+        "colors": [
+          {
+            "name": "steel blue",
+            "rgb": [
+              74,
+              102,
+              143
+            ],
+            "percentage": 64.4692188831285
+          },
+          {
+            "name": "silver",
+            "rgb": [
+              176,
+              170,
+              162
+            ],
+            "percentage": 35.53078111687149
+          }
+        ]
+      },
+      {
+        "garment": "belt",
+        "confidence": 0.2606828808784485,
+        "primary_color": "gray",
+        "primary_rgb": [
+          133,
+          147,
+          165
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              133,
+              147,
+              165
+            ],
+            "percentage": 58.07483520744474
+          },
+          {
+            "name": "charcoal",
+            "rgb": [
+              34,
+              36,
+              46
+            ],
+            "percentage": 41.92516479255525
+          }
+        ]
+      },
+      {
+        "garment": "coat blaze card",
+        "confidence": 0.3331248462200165,
+        "primary_color": "steel blue",
+        "primary_rgb": [
+          74,
+          102,
+          143
+        ],
+        "colors": [
+          {
+            "name": "steel blue",
+            "rgb": [
+              74,
+              102,
+              143
+            ],
+            "percentage": 64.2369646317129
+          },
+          {
+            "name": "silver",
+            "rgb": [
+              176,
+              170,
+              162
+            ],
+            "percentage": 35.76303536828711
+          }
+        ]
+      },
+      {
+        "garment": "jumpsuit coat blazer cardigan",
+        "confidence": 0.30571454763412476,
+        "primary_color": "steel blue",
+        "primary_rgb": [
+          74,
+          102,
+          143
+        ],
+        "colors": [
+          {
+            "name": "steel blue",
+            "rgb": [
+              74,
+              102,
+              143
+            ],
+            "percentage": 64.33660418804283
+          },
+          {
+            "name": "silver",
+            "rgb": [
+              176,
+              170,
+              162
+            ],
+            "percentage": 35.663395811957166
+          }
+        ]
+      },
+      {
+        "garment": "t - shirt",
+        "confidence": 0.2530380189418793,
+        "primary_color": "steel blue",
+        "primary_rgb": [
+          99,
+          130,
+          173
+        ],
+        "colors": [
+          {
+            "name": "steel blue",
+            "rgb": [
+              99,
+              130,
+              173
+            ],
+            "percentage": 79.08023219187329
+          },
+          {
+            "name": "coffee",
+            "rgb": [
+              73,
+              48,
+              47
+            ],
+            "percentage": 20.919767808126714
+          }
+        ]
+      }
+    ]
+  },
+  "sport.jpg": {
+    "image_path": "data/raw_images\\sport.jpg",
+    "garments": [
+      "shoes sneakers",
+      "jacket",
+      "glasses",
+      "pants trousers",
+      "hat",
+      "jeans"
+    ],
+    "all_colors": [
+      "black",
+      "gray"
+    ],
+    "garments_with_colors": [
+      {
+        "garment": "shoes sneakers",
+        "confidence": 0.4149923026561737,
+        "primary_color": "gray",
+        "primary_rgb": [
+          136,
+          133,
+          133
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              136,
+              133,
+              133
+            ],
+            "percentage": 83.54430379746836
+          },
+          {
+            "name": "black",
+            "rgb": [
+              19,
+              18,
+              22
+            ],
+            "percentage": 16.455696202531644
+          }
+        ]
+      },
+      {
+        "garment": "jacket",
+        "confidence": 0.32601192593574524,
+        "primary_color": "gray",
+        "primary_rgb": [
+          148,
+          137,
+          132
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              148,
+              137,
+              132
+            ],
+            "percentage": 64.74542093765754
+          },
+          {
+            "name": "black",
+            "rgb": [
+              28,
+              26,
+              29
+            ],
+            "percentage": 35.25457906234246
+          }
+        ]
+      },
+      {
+        "garment": "glasses",
+        "confidence": 0.33186590671539307,
+        "primary_color": "gray",
+        "primary_rgb": [
+          108,
+          89,
+          81
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              108,
+              89,
+              81
+            ],
+            "percentage": 65.58044806517312
+          },
+          {
+            "name": "black",
+            "rgb": [
+              41,
+              30,
+              29
+            ],
+            "percentage": 34.419551934826885
+          }
+        ]
+      },
+      {
+        "garment": "pants trousers",
+        "confidence": 0.3579348027706146,
+        "primary_color": "gray",
+        "primary_rgb": [
+          147,
+          142,
+          140
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              147,
+              142,
+              140
+            ],
+            "percentage": 50.43724279835391
+          },
+          {
+            "name": "black",
+            "rgb": [
+              20,
+              19,
+              24
+            ],
+            "percentage": 49.56275720164609
+          }
+        ]
+      },
+      {
+        "garment": "hat",
+        "confidence": 0.30725377798080444,
+        "primary_color": "gray",
+        "primary_rgb": [
+          115,
+          103,
+          94
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              115,
+              103,
+              94
+            ],
+            "percentage": 69.08077994428969
+          },
+          {
+            "name": "black",
+            "rgb": [
+              48,
+              36,
+              35
+            ],
+            "percentage": 30.919220055710305
+          }
+        ]
+      },
+      {
+        "garment": "jeans",
+        "confidence": 0.29857492446899414,
+        "primary_color": "gray",
+        "primary_rgb": [
+          148,
+          142,
+          139
+        ],
+        "colors": [
+          {
+            "name": "gray",
+            "rgb": [
+              148,
+              142,
+              139
+            ],
+            "percentage": 51.460957178841305
+          },
+          {
+            "name": "black",
+            "rgb": [
+              20,
+              19,
+              24
+            ],
+            "percentage": 48.53904282115869
+          }
+        ]
+      }
+    ]
+  }
+}
