@@ -10,11 +10,12 @@ Standalone services for extracting fashion attributes:
 """
 
 from .clip_embedder import get_embedding, FashionClipEmbedder
-from .color_detector import detect_color, ColorDetector
+from .color_detector import detect_color, get_color_embedding, ColorDetector
 from .garment_embedder import (
     detect_garments,
     detect_and_save_garment_crops,
     detect_garments_with_colors,
+    get_garment_embedding,
     GroundingDINODetector
 )
 from .scene_classifier import (
@@ -34,11 +35,13 @@ __all__ = [
     'FashionClipEmbedder',
     # Color Detector
     'detect_color',
+    'get_color_embedding',
     'ColorDetector',
     # Garment Embedder
     'detect_garments',
     'detect_and_save_garment_crops',
     'detect_garments_with_colors',
+    'get_garment_embedding',
     'GroundingDINODetector',
     # Scene Classifier
     'get_scene_embedding',

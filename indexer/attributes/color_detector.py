@@ -12,6 +12,7 @@ import torch.nn as nn
 from torchvision import transforms, models
 from sklearn.cluster import KMeans
 from skimage.color import rgb2lab, lab2rgb, rgb2hsv
+from transformers import CLIPProcessor, CLIPModel
 from typing import List, Dict, Tuple
 
 
@@ -451,9 +452,84 @@ class ColorDetector:
             'pearl': np.array([234, 224, 200]),
         }
 
+    def get_color_embedding(self, color_name: str) -> np.ndarray:
+        """
+        Get CLIP embedding for a color description.
+        Enables semantic matching (e.g., "red" matches "crimson", "scarlet", "burgundy").
+
+        Args:
+            color_name: Color description (e.g., "red", "navy blue", "charcoal gray")
+
+        Returns:
+            Normalized 512-dimensional embedding as numpy array
+
+        Raises:
+            ValueError: If color_name is empty or invalid
+        """
+        if not color_name or not isinstance(color_name, str):
+            raise ValueError("color_name must be a non-empty string")
+        
+        if len(color_name.strip()) == 0:
+            raise ValueError("color_name cannot be empty or whitespace only")
+
+        # Load CLIP model for embeddings (lazy load)
+        if not hasattr(self, '_clip_model'):
+            try:
+                print("Loading CLIP model for color embeddings...")
+                self._clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
+                self._clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+                self._clip_device = "cuda" if torch.cuda.is_available() else "cpu"
+                if self._clip_device == "cuda":
+                    self._clip_model = self._clip_model.to(self._clip_device)
+                self._clip_model.eval()
+                print(f"CLIP model loaded on {self._clip_device}")
+            except Exception as e:
+                raise RuntimeError(f"Failed to load CLIP model for color embeddings: {e}")
+
+        try:
+            # Create prompt for color
+            prompt = f"a {color_name} colored object"
+            
+            # Process text with CLIP
+            inputs = self._clip_processor(text=[prompt], return_tensors="pt", padding=True)
+            inputs = {k: v.to(self._clip_device) for k, v in inputs.items()}
+
+            with torch.no_grad():
+                text_features = self._clip_model.get_text_features(**inputs)
+
+            # Convert to numpy and normalize
+            embedding = text_features.cpu().numpy().flatten()
+            embedding = embedding / np.linalg.norm(embedding)
+
+            return embedding
+
+        except Exception as e:
+            raise ValueError(f"Failed to create color embedding for '{color_name}': {e}")
+
 
 # Global instance
 _color_detector = None
+
+def get_color_embedding(color_name: str) -> np.ndarray:
+    """
+    Get CLIP embedding for a color description.
+    Enables semantic matching for color queries.
+
+    Args:
+        color_name: Color description (e.g., "red", "navy blue", "charcoal")
+
+    Returns:
+        Normalized 512-dimensional embedding
+
+    Example:
+        emb = get_color_embedding("red")
+        # Can match against "crimson", "scarlet", "burgundy", etc.
+    """
+    global _color_detector
+    if _color_detector is None:
+        _color_detector = ColorDetector()
+    return _color_detector.get_color_embedding(color_name)
+
 
 def detect_color(image_path: str, n_colors: int = 3) -> Dict:
     """

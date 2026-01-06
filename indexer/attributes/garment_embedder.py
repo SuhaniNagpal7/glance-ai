@@ -5,9 +5,10 @@ Simple garment detection: Input image → Output garment types.
 """
 
 import os
+import numpy as np
 from PIL import Image
 import torch
-from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
+from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, CLIPProcessor, CLIPModel
 from typing import List, Dict, Tuple
 
 
@@ -361,6 +362,60 @@ class GroundingDINODetector:
         ]
         return " . ".join(items) + " ."
 
+    def get_garment_embedding(self, garment_name: str) -> np.ndarray:
+        """
+        Get CLIP embedding for a garment description.
+        Enables semantic matching (e.g., "shirt" matches "t-shirt", "blouse", "top").
+
+        Args:
+            garment_name: Garment description (e.g., "red shirt", "blue jeans", "dress")
+
+        Returns:
+            Normalized 512-dimensional embedding as numpy array
+
+        Raises:
+            ValueError: If garment_name is empty or invalid
+        """
+        if not garment_name or not isinstance(garment_name, str):
+            raise ValueError("garment_name must be a non-empty string")
+        
+        if len(garment_name.strip()) == 0:
+            raise ValueError("garment_name cannot be empty or whitespace only")
+
+        # Load CLIP model for embeddings (lazy load)
+        if not hasattr(self, '_clip_model'):
+            try:
+                print("Loading CLIP model for garment embeddings...")
+                self._clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
+                self._clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+                self._clip_device = "cuda" if torch.cuda.is_available() else "cpu"
+                if self._clip_device == "cuda":
+                    self._clip_model = self._clip_model.to(self._clip_device)
+                self._clip_model.eval()
+                print(f"CLIP model loaded on {self._clip_device}")
+            except Exception as e:
+                raise RuntimeError(f"Failed to load CLIP model for garment embeddings: {e}")
+
+        try:
+            # Create prompt for garment
+            prompt = f"a photo of a {garment_name}"
+            
+            # Process text with CLIP
+            inputs = self._clip_processor(text=[prompt], return_tensors="pt", padding=True)
+            inputs = {k: v.to(self._clip_device) for k, v in inputs.items()}
+
+            with torch.no_grad():
+                text_features = self._clip_model.get_text_features(**inputs)
+
+            # Convert to numpy and normalize
+            embedding = text_features.cpu().numpy().flatten()
+            embedding = embedding / np.linalg.norm(embedding)
+
+            return embedding
+
+        except Exception as e:
+            raise ValueError(f"Failed to create garment embedding for '{garment_name}': {e}")
+
 
 # Global instance
 _detector = None
@@ -410,6 +465,27 @@ def detect_and_save_garment_crops(image_path: str, output_dir: str = None) -> Li
     if _detector is None:
         _detector = GroundingDINODetector()
     return _detector.detect_and_save_garment_crops(image_path, output_dir)
+
+
+def get_garment_embedding(garment_name: str) -> np.ndarray:
+    """
+    Get CLIP embedding for a garment description.
+    Enables semantic matching for garment queries.
+
+    Args:
+        garment_name: Garment description (e.g., "red shirt", "blue jeans")
+
+    Returns:
+        Normalized 512-dimensional embedding
+
+    Example:
+        emb = get_garment_embedding("red shirt")
+        # Can match against "crimson top", "scarlet blouse", etc.
+    """
+    global _detector
+    if _detector is None:
+        _detector = GroundingDINODetector()
+    return _detector.get_garment_embedding(garment_name)
 
 
 def detect_garments_with_colors(
