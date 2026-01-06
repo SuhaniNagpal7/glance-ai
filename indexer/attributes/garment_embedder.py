@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 import torch
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, CLIPProcessor, CLIPModel
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Union
 
 
 class GroundingDINODetector:
@@ -473,7 +473,7 @@ def get_garment_embedding(garment_name: str) -> np.ndarray:
     Enables semantic matching for garment queries.
 
     Args:
-        garment_name: Garment description (e.g., "red shirt", "blue jeans")
+        garment_name: Garment description (e.g., "red shirt", "blue jeans", or just "shirt")
 
     Returns:
         Normalized 512-dimensional embedding
@@ -481,11 +481,44 @@ def get_garment_embedding(garment_name: str) -> np.ndarray:
     Example:
         emb = get_garment_embedding("red shirt")
         # Can match against "crimson top", "scarlet blouse", etc.
+        
+        emb = get_garment_embedding("shirt")
+        # Can match against "t-shirt", "blouse", "top", etc.
     """
     global _detector
     if _detector is None:
         _detector = GroundingDINODetector()
     return _detector.get_garment_embedding(garment_name)
+
+
+def get_garment_embeddings(garment_names: List[str]) -> np.ndarray:
+    """
+    Get CLIP embeddings for multiple garment names (without color info).
+    Useful when you only have garment types from detection.
+
+    Args:
+        garment_names: List of garment type names (e.g., ['dress', 'shoes', 'hat'])
+
+    Returns:
+        Array of shape (n_garments, 512) with normalized embeddings
+
+    Example:
+        garments = detect_garments("image.jpg")  # Returns: ['dress', 'shoes']
+        embeddings = get_garment_embeddings(garments)  # Returns: (2, 512) array
+    """
+    global _detector
+    if _detector is None:
+        _detector = GroundingDINODetector()
+    
+    if not garment_names:
+        return np.array([]).reshape(0, 512)
+    
+    embeddings = []
+    for garment_name in garment_names:
+        emb = _detector.get_garment_embedding(garment_name)
+        embeddings.append(emb)
+    
+    return np.array(embeddings)
 
 
 def detect_garments_with_colors(

@@ -531,6 +531,41 @@ def get_color_embedding(color_name: str) -> np.ndarray:
     return _color_detector.get_color_embedding(color_name)
 
 
+def get_color_embeddings(color_names: List[str]) -> np.ndarray:
+    """
+    Get CLIP embeddings for multiple color names (without garment info).
+    Useful when you only have color names from detection.
+
+    Args:
+        color_names: List of color names (e.g., ['red', 'blue', 'black'])
+
+    Returns:
+        Array of shape (n_colors, 512) with normalized embeddings
+
+    Example:
+        # From detect_color result
+        color_info = detect_color("crop.jpg")
+        colors = [c['name'] for c in color_info['colors']]  # ['red', 'blue', 'black']
+        embeddings = get_color_embeddings(colors)  # Returns: (3, 512) array
+        
+        # Or just from color names
+        embeddings = get_color_embeddings(['red', 'blue'])
+    """
+    global _color_detector
+    if _color_detector is None:
+        _color_detector = ColorDetector()
+    
+    if not color_names:
+        return np.array([]).reshape(0, 512)
+    
+    embeddings = []
+    for color_name in color_names:
+        emb = _color_detector.get_color_embedding(color_name)
+        embeddings.append(emb)
+    
+    return np.array(embeddings)
+
+
 def detect_color(image_path: str, n_colors: int = 3) -> Dict:
     """
     Detect dominant color(s) in a garment image.
