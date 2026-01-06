@@ -1,0 +1,190 @@
+"""
+Vector Store Builder
+
+Builds FAISS vector indices from saved embeddings for efficient similarity search.
+This script runs AFTER the main indexer has created the embedding files.
+"""
+
+import os
+import argparse
+import numpy as np
+import faiss
+from typing import Tuple
+
+
+class VectorStoreBuilder:
+    """
+    Builds FAISS vector indices from numpy embeddings.
+    
+    Converts pre-computed embeddings into efficient FAISS indices
+    for fast similarity search during retrieval.
+    """
+    
+    def __init__(self, data_dir: str = "data/processed"):
+        """
+        Initialize Vector Store Builder.
+        
+        Args:
+            data_dir: Directory containing saved embeddings (.npy files)
+        """
+        self.data_dir = data_dir
+        
+        # Verify data directory exists
+        if not os.path.exists(data_dir):
+            raise FileNotFoundError(f"Data directory not found: {data_dir}")
+        
+        print(f"🔧 Vector Store Builder initialized")
+        print(f"📁 Data directory: {data_dir}")
+    
+    def _load_embeddings(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        Load all embedding arrays from disk.
+        
+        Returns:
+            Tuple of (fashionclip_embeddings, style_embeddings, scene_embeddings)
+        """
+        print(f"\n📥 Loading embeddings...")
+        
+        # Load embeddings
+        fashionclip_path = os.path.join(self.data_dir, "fashionclip_embeddings.npy")
+        style_path = os.path.join(self.data_dir, "style_embeddings.npy")
+        scene_path = os.path.join(self.data_dir, "scene_embeddings.npy")
+        
+        # Check if files exist
+        for path, name in [(fashionclip_path, "FashionCLIP"), 
+                           (style_path, "Style"), 
+                           (scene_path, "Scene")]:
+            if not os.path.exists(path):
+                raise FileNotFoundError(f"{name} embeddings not found: {path}")
+        
+        # Load as float32 (FAISS requirement)
+        fashionclip_embs = np.load(fashionclip_path).astype('float32')
+        style_embs = np.load(style_path).astype('float32')
+        scene_embs = np.load(scene_path).astype('float32')
+        
+        print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
+        print(f"   ✓ Style: {style_embs.shape}")
+        print(f"   ✓ Scene: {scene_embs.shape}")
+        
+        return fashionclip_embs, style_embs, scene_embs
+    
+    def _build_single_index(
+        self, 
+        embeddings: np.ndarray, 
+        name: str
+    ) -> faiss.IndexFlatIP:
+        """
+        Build a FAISS index for a single embedding type.
+        
+        Args:
+            embeddings: Numpy array of embeddings (n_samples, dimension)
+            name: Name of the embedding type (for logging)
+            
+        Returns:
+            FAISS IndexFlatIP index
+        """
+        print(f"\n🔨 Building {name} index...")
+        
+        # Get dimension
+        n_samples, dimension = embeddings.shape
+        print(f"   Vectors: {n_samples}, Dimension: {dimension}")
+        
+        # Normalize embeddings for cosine similarity
+        # After normalization, inner product = cosine similarity
+        faiss.normalize_L2(embeddings)
+        print(f"   ✓ Embeddings normalized (L2)")
+        
+        # Create FAISS index (IndexFlatIP = Inner Product for exact search)
+        index = faiss.IndexFlatIP(dimension)
+        
+        # Add embeddings to index
+        index.add(embeddings)
+        print(f"   ✓ Added {index.ntotal} vectors to index")
+        
+        return index
+    
+    def build_indices(self):
+        """
+        Build all FAISS indices and save them to disk.
+        
+        Creates three FAISS indices:
+        - fashionclip.index: Main retrieval index
+        - style.index: Style/aesthetic matching
+        - scene.index: Scene/location matching
+        """
+        print(f"\n{'='*70}")
+        print(f"🚀 Building FAISS Vector Indices")
+        print(f"{'='*70}")
+        
+        try:
+            # Load embeddings
+            fashionclip_embs, style_embs, scene_embs = self._load_embeddings()
+            
+            # Build indices
+            fashionclip_index = self._build_single_index(fashionclip_embs, "FashionCLIP")
+            style_index = self._build_single_index(style_embs, "Style")
+            scene_index = self._build_single_index(scene_embs, "Scene")
+            
+            # Save indices to disk
+            print(f"\n💾 Saving FAISS indices...")
+            
+            fashionclip_index_path = os.path.join(self.data_dir, "fashionclip.index")
+            style_index_path = os.path.join(self.data_dir, "style.index")
+            scene_index_path = os.path.join(self.data_dir, "scene.index")
+            
+            faiss.write_index(fashionclip_index, fashionclip_index_path)
+            faiss.write_index(style_index, style_index_path)
+            faiss.write_index(scene_index, scene_index_path)
+            
+            print(f"   ✓ fashionclip.index")
+            print(f"   ✓ style.index")
+            print(f"   ✓ scene.index")
+            
+            # Print summary
+            print(f"\n{'='*70}")
+            print(f"✅ FAISS Indices Built Successfully!")
+            print(f"{'='*70}")
+            print(f"\n📊 Index Statistics:")
+            print(f"   - Total vectors per index: {fashionclip_index.ntotal}")
+            print(f"   - Vector dimension: {fashionclip_index.d}")
+            print(f"   - Index type: IndexFlatIP (exact cosine similarity)")
+            
+            # Print file sizes
+            print(f"\n📦 Index File Sizes:")
+            total_size = 0
+            for filename in ["fashionclip.index", "style.index", "scene.index"]:
+                filepath = os.path.join(self.data_dir, filename)
+                if os.path.exists(filepath):
+                    size_mb = os.path.getsize(filepath) / (1024 * 1024)
+                    print(f"   - {filename}: {size_mb:.2f} MB")
+                    total_size += size_mb
+            
+            print(f"\n💾 Total index size: {total_size:.2f} MB")
+            print(f"\n✨ Vector store ready for retrieval!")
+            print(f"{'='*70}\n")
+            
+        except Exception as e:
+            print(f"\n❌ Error building indices: {e}")
+            raise
+
+
+def main():
+    """Main execution function."""
+    parser = argparse.ArgumentParser(
+        description="Build FAISS vector indices from saved embeddings"
+    )
+    parser.add_argument(
+        "--data-dir",
+        default="data/processed",
+        help="Directory containing embedding files (default: data/processed)"
+    )
+    
+    args = parser.parse_args()
+    
+    # Build vector store
+    builder = VectorStoreBuilder(data_dir=args.data_dir)
+    builder.build_indices()
+
+
+if __name__ == "__main__":
+    main()

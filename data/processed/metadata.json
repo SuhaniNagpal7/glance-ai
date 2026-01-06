@@ -47,8 +47,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "charcoal",
-      "silver"
+      "silver",
+      "charcoal"
     ],
     "garments_with_colors": [
       {
@@ -93,11 +93,11 @@
       "shoes"
     ],
     "all_colors": [
-      "coffee",
-      "black",
-      "gray",
       "silver",
-      "charcoal"
+      "charcoal",
+      "gray",
+      "coffee",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -264,11 +264,11 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
       "silver",
-      "steel blue",
+      "charcoal",
       "gray",
-      "charcoal"
+      "steel blue",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -408,7 +408,7 @@
               102,
               143
             ],
-            "percentage": 64.2369646317129
+            "percentage": 64.21816709563608
           },
           {
             "name": "silver",
@@ -417,7 +417,7 @@
               170,
               162
             ],
-            "percentage": 35.76303536828711
+            "percentage": 35.78183290436392
           }
         ]
       },
