@@ -107,6 +107,33 @@ class FashionClipEmbedder:
 
         return embeddings
 
+    def get_text_embedding(self, text_query: str) -> np.ndarray:
+        """
+        Generate Fashion-CLIP embedding for text query.
+
+        Args:
+            text_query: Natural language text (e.g., "person wearing red shirt")
+
+        Returns:
+            Normalized 512-dimensional embedding vector
+        """
+        if not text_query or not isinstance(text_query, str):
+            raise ValueError("text_query must be a non-empty string")
+
+        try:
+            with torch.no_grad():
+                # Encode text using Fashion-CLIP
+                text_features = self.model.encode_text([text_query], batch_size=1)[0]
+
+            # Normalize
+            text_embedding = np.array(text_features)
+            text_embedding = text_embedding / np.linalg.norm(text_embedding)
+
+            return text_embedding
+
+        except Exception as e:
+            raise ValueError(f"Failed to process text query '{text_query}': {e}")
+
 
 # Global instance
 _embedder = None
@@ -114,17 +141,33 @@ _embedder = None
 def get_embedding(image_path: Union[str, List[str]]) -> np.ndarray:
     """
     Get embeddings for one or more images.
-    
+
     Args:
         image_path: Single path or list of paths
-    
+
     Returns:
         Single embedding or batch of embeddings
     """
     global _embedder
     if _embedder is None:
         _embedder = FashionClipEmbedder()
-    
+
     if isinstance(image_path, list):
         return _embedder.embed_batch(image_path)
     return _embedder.embed(image_path)
+
+
+def get_text_embedding(text_query: str) -> np.ndarray:
+    """
+    Get Fashion-CLIP text embedding for a query.
+
+    Args:
+        text_query: Natural language text query
+
+    Returns:
+        Normalized 512-dimensional text embedding
+    """
+    global _embedder
+    if _embedder is None:
+        _embedder = FashionClipEmbedder()
+    return _embedder.get_text_embedding(text_query)
