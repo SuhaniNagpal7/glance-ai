@@ -23,11 +23,11 @@ class FashionSearchEngine:
                  metadata_path: str = "data/processed/metadata.json",
 
                  # Re-ranker weights
-                 fashion_weight: float = 0.3,
-                 style_weight: float = 0.2,
-                 scene_weight: float = 0.2,
-                 color_weight: float = 0.15,
-                 garment_weight: float = 0.15,
+                 fashion_weight: float = 0.45,
+                 style_weight: float = 0.0,
+                 scene_weight: float = 0.10,
+                 color_weight: float = 0.25,
+                 garment_weight: float = 0.20,
 
                  # Formatter settings
                  max_garments_display: int = 3,
