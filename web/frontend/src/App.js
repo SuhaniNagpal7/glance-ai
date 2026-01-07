@@ -51,21 +51,21 @@ function App() {
           </p>
 
           <section className="search-section">
-            <form onSubmit={handleSearch} className="search-form">
-              <div className="search-container">
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Describe what you're looking for... (e.g., 'red dress', 'blue shirt', 'casual wear')"
-                  className="search-input"
-                  disabled={loading}
-                />
-                <button
-                  type="submit"
-                  className="search-button"
-                  disabled={loading || !query.trim()}
-                >
+        <form onSubmit={handleSearch} className="search-form">
+          <div className="search-container">
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Describe what you're looking for... (e.g., 'red dress', 'blue shirt', 'casual wear')"
+              className="search-input"
+              disabled={loading}
+            />
+            <button
+              type="submit"
+              className="search-button"
+              disabled={loading || !query.trim()}
+            >
                   {loading ? (
                     <div className="loading-spinner"></div>
                   ) : (
@@ -76,29 +76,29 @@ function App() {
                       Search
                     </>
                   )}
-                </button>
-              </div>
-            </form>
+            </button>
+          </div>
+        </form>
 
-            {error && (
+        {error && (
               <div className="status-message error-message">
                 {error}
-              </div>
-            )}
+          </div>
+        )}
 
-            {results.length > 0 && (
-              <div className="results-summary">
+        {results.length > 0 && (
+          <div className="results-summary">
                 {results.length} result{results.length !== 1 ? 's' : ''} found
-              </div>
-            )}
+          </div>
+        )}
           </section>
         </div>
       </header>
 
       <main className="results-section">
         <div className="results-container">
-          {results.map((result) => (
-            <div key={result.rank} className="result-card">
+        {results.map((result) => (
+          <div key={result.rank} className="result-card">
               <img
                 src={result.image_base64}
                 alt={result.image_name}
@@ -107,7 +107,7 @@ function App() {
               />
             </div>
           ))}
-        </div>
+          </div>
       </main>
     </div>
   );
