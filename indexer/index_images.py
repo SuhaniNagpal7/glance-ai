@@ -103,23 +103,29 @@ class ImageIndexer:
             # Extract style embedding
             if self.verbose:
                 print(f"  Extracting style embedding...")
-            result['style_embedding'] = get_style_embedding(image_path)
-            
+            style_emb = get_style_embedding(image_path)
+            result['style_embedding'] = style_emb
+            result['metadata']['style_embedding'] = style_emb.tolist()  # Store in metadata for re-ranker
+
         except Exception as e:
             if self.verbose:
                 print(f"  ⚠️  Style embedding error: {e}")
             result['style_embedding'] = np.zeros(512)
-        
+            result['metadata']['style_embedding'] = np.zeros(512).tolist()
+
         try:
             # Extract scene embedding
             if self.verbose:
                 print(f"  Extracting scene embedding...")
-            result['scene_embedding'] = get_scene_embedding(image_path)
-            
+            scene_emb = get_scene_embedding(image_path)
+            result['scene_embedding'] = scene_emb
+            result['metadata']['scene_embedding'] = scene_emb.tolist()  # Store in metadata for re-ranker
+
         except Exception as e:
             if self.verbose:
                 print(f"  ⚠️  Scene embedding error: {e}")
             result['scene_embedding'] = np.zeros(512)
+            result['metadata']['scene_embedding'] = np.zeros(512).tolist()
         
         # Ensure all embeddings are numpy arrays
         for key in ['fashionclip_embedding', 'style_embedding', 'scene_embedding']:

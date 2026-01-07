@@ -1,0 +1,251 @@
+"""
+Fashion Search Engine Pipeline
+
+Main orchestration layer that combines retriever, re-ranker, and formatter
+into a complete end-to-end search system.
+"""
+
+from typing import List, Dict, Optional, Union
+from .retriever import FashionRetriever, get_retriever
+from .reranker import FashionReRanker, get_reranker
+from .results import ResultFormatter, get_formatter, format_search_results
+
+
+class FashionSearchEngine:
+    """
+    Complete fashion image search engine that orchestrates all components.
+    """
+
+    def __init__(self,
+                 # Retriever settings
+                 index_path: str = "data/processed/unified.index",
+                 embeddings_path: str = "data/processed/unified_embeddings.npy",
+                 metadata_path: str = "data/processed/metadata.json",
+
+                 # Re-ranker weights
+                 fashion_weight: float = 0.3,
+                 style_weight: float = 0.2,
+                 scene_weight: float = 0.2,
+                 color_weight: float = 0.15,
+                 garment_weight: float = 0.15,
+
+                 # Formatter settings
+                 max_garments_display: int = 3,
+                 max_colors_display: int = 3,
+
+                 # Pipeline settings
+                 default_top_k_candidates: int = 100,
+                 default_top_k_results: int = 20,
+                 verbose: bool = False):
+        """
+        Initialize the complete search engine.
+
+        Args:
+            index_path: Path to FAISS index
+            embeddings_path: Path to embeddings file
+            metadata_path: Path to metadata file
+            fashion_weight: Weight for Fashion-CLIP similarity
+            style_weight: Weight for style similarity
+            scene_weight: Weight for scene similarity
+            color_weight: Weight for color similarity
+            garment_weight: Weight for garment similarity
+            max_garments_display: Max garments to show in results
+            max_colors_display: Max colors to show in results
+            default_top_k_candidates: Default candidates for re-ranking
+            default_top_k_results: Default results to return
+            verbose: Whether to print progress information
+        """
+        self.verbose = verbose
+        self.default_top_k_candidates = default_top_k_candidates
+        self.default_top_k_results = default_top_k_results
+
+        if self.verbose:
+            print("🔧 Initializing Fashion Search Engine...")
+
+        # Initialize components
+        self.retriever = FashionRetriever(
+            index_path=index_path,
+            embeddings_path=embeddings_path,
+            metadata_path=metadata_path
+        )
+
+        self.reranker = FashionReRanker(
+            fashion_weight=fashion_weight,
+            style_weight=style_weight,
+            scene_weight=scene_weight,
+            color_weight=color_weight,
+            garment_weight=garment_weight
+        )
+
+        self.formatter = ResultFormatter(
+            max_garments_display=max_garments_display,
+            max_colors_display=max_colors_display
+        )
+
+        if self.verbose:
+            print("✅ Fashion Search Engine ready!")
+            print(f"   Indexed images: {self.retriever.get_image_count()}")
+            print(f"   Re-ranker weights: {self.reranker.get_weights()}")
+
+    def search(self,
+               query: str,
+               top_k_candidates: Optional[int] = None,
+               top_k_results: Optional[int] = None,
+               include_explanations: bool = True,
+               reranker_weights: Optional[Dict[str, float]] = None) -> Dict[str, any]:
+        """
+        Perform complete fashion image search.
+
+        Args:
+            query: Natural language search query
+            top_k_candidates: Number of candidates for re-ranking (default: 50)
+            top_k_results: Number of final results to return (default: 10)
+            include_explanations: Whether to include explanations
+            reranker_weights: Optional custom weights for re-ranking
+
+        Returns:
+            Dictionary containing search results and metadata
+        """
+        if not query or not isinstance(query, str):
+            raise ValueError("Query must be a non-empty string")
+
+        # Set defaults
+        top_k_candidates = top_k_candidates or self.default_top_k_candidates
+        top_k_results = top_k_results or self.default_top_k_results
+
+        if self.verbose:
+            print(f"🔍 Searching for: '{query}'")
+            print(f"   Candidates: {top_k_candidates}, Results: {top_k_results}")
+
+        # Phase 1: Initial retrieval
+        if self.verbose:
+            print("   📊 Phase 1: Initial retrieval...")
+        candidates = self.retriever.search(query, top_k=top_k_candidates)
+
+        if not candidates:
+            return self._create_empty_response(query)
+
+        if self.verbose:
+            print(f"   ✅ Found {len(candidates)} candidates")
+
+        # Phase 2: Re-ranking
+        if self.verbose:
+            print("   🔄 Phase 2: Re-ranking...")
+
+        # Apply custom weights if provided
+        if reranker_weights:
+            original_weights = self.reranker.get_weights()
+            self.reranker.set_weights(**reranker_weights)
+
+        reranked = self.reranker.rerank(query, candidates)
+
+        # Restore original weights
+        if reranker_weights:
+            self.reranker.set_weights(**original_weights)
+
+        if self.verbose:
+            print("   ✅ Re-ranked results")
+
+        # Phase 3: Formatting
+        if self.verbose:
+            print("   🎨 Phase 3: Formatting results...")
+        formatted_results = self.formatter.format_results(
+            reranked,
+            top_k=top_k_results,
+            include_explanations=include_explanations
+        )
+
+        if self.verbose:
+            print("   ✅ Formatted results")
+
+        # Create complete response
+        response = {
+            'query': query,
+            'total_candidates': len(candidates),
+            'total_results': len(formatted_results),
+            'results': formatted_results,
+            'search_metadata': {
+                'timestamp': formatted_results[0]['timestamp'] if formatted_results else None,
+                'engine_version': '1.0.0',
+                'components': {
+                    'retriever': 'Fashion-CLIP + FAISS',
+                    'reranker': 'Multi-attribute weighted fusion',
+                    'formatter': 'Explanation generator'
+                },
+                'weights_used': self.reranker.get_weights(),
+                'index_info': self.retriever.get_index_info()
+            }
+        }
+
+        # Add summary statistics
+        if formatted_results:
+            response['summary'] = self.formatter.get_summary_stats(formatted_results)
+
+        if self.verbose:
+            print(f"🎯 Search complete! Returned {len(formatted_results)} results")
+
+        return response
+
+    def _create_empty_response(self, query: str) -> Dict[str, any]:
+        """Create response when no results are found."""
+        return {
+            'query': query,
+            'total_candidates': 0,
+            'total_results': 0,
+            'results': [],
+            'search_metadata': {
+                'timestamp': None,
+                'engine_version': '1.0.0',
+                'components': {
+                    'retriever': 'Fashion-CLIP + FAISS',
+                    'reranker': 'Multi-attribute weighted fusion',
+                    'formatter': 'Explanation generator'
+                },
+                'weights_used': self.reranker.get_weights(),
+                'index_info': self.retriever.get_index_info()
+            },
+            'summary': {'total_results': 0}
+        }
+
+    def update_weights(self, **weights):
+        """Update re-ranker weights."""
+        self.reranker.set_weights(**weights)
+        if self.verbose:
+            print(f"Updated weights: {self.reranker.get_weights()}")
+
+    def get_engine_info(self) -> Dict[str, any]:
+        """Get information about the search engine."""
+        return {
+            'indexed_images': self.retriever.get_image_count(),
+            'index_info': self.retriever.get_index_info(),
+            'reranker_weights': self.reranker.get_weights(),
+            'default_settings': {
+                'candidates': self.default_top_k_candidates,
+                'results': self.default_top_k_results
+            }
+        }
+
+
+# Global instance for easy access
+_engine = None
+
+def get_search_engine(**kwargs) -> FashionSearchEngine:
+    """Get global search engine instance (singleton pattern)."""
+    global _engine
+    if _engine is None:
+        _engine = FashionSearchEngine(**kwargs)
+    return _engine
+
+def search_fashion(query: str, **kwargs) -> Dict[str, any]:
+    """
+    Convenience function for fashion search.
+
+    Args:
+        query: Search query
+        **kwargs: Additional search parameters
+
+    Returns:
+        Complete search response
+    """
+    engine = get_search_engine()
+    return engine.search(query, **kwargs)
