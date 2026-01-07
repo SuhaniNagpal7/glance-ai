@@ -163,7 +163,7 @@ class GroundingDINODetector:
         if output_dir is None:
             project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
             output_dir = os.path.join(project_root, "garment_crops")
-        
+
         # Create output directory
         os.makedirs(output_dir, exist_ok=True)
 

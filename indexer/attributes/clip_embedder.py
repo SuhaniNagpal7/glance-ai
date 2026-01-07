@@ -141,17 +141,17 @@ _embedder = None
 def get_embedding(image_path: Union[str, List[str]]) -> np.ndarray:
     """
     Get embeddings for one or more images.
-
+    
     Args:
         image_path: Single path or list of paths
-
+    
     Returns:
         Single embedding or batch of embeddings
     """
     global _embedder
     if _embedder is None:
         _embedder = FashionClipEmbedder()
-
+    
     if isinstance(image_path, list):
         return _embedder.embed_batch(image_path)
     return _embedder.embed(image_path)
