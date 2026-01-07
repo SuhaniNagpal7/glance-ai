@@ -53,9 +53,10 @@ class VectorStoreBuilder:
             n_samples, total_dim = unified_embs.shape
 
             # Split back into individual embeddings (each 512-dim)
-            fashionclip_embs = unified_embs[:, :512]
-            style_embs = unified_embs[:, 512:1024]
-            scene_embs = unified_embs[:, 1024:1536]
+            # Use np.ascontiguousarray to ensure C-contiguous (required by FAISS)
+            fashionclip_embs = np.ascontiguousarray(unified_embs[:, :512], dtype=np.float32)
+            style_embs = np.ascontiguousarray(unified_embs[:, 512:1024], dtype=np.float32)
+            scene_embs = np.ascontiguousarray(unified_embs[:, 1024:1536], dtype=np.float32)
 
             print(f"   ✓ Unified: {unified_embs.shape} → split into 3×512-dim")
             print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
@@ -77,10 +78,10 @@ class VectorStoreBuilder:
             if not os.path.exists(path):
                 raise FileNotFoundError(f"{name} embeddings not found: {path}")
 
-        # Load as float32 (FAISS requirement)
-        fashionclip_embs = np.load(fashionclip_path).astype('float32')
-        style_embs = np.load(style_path).astype('float32')
-        scene_embs = np.load(scene_path).astype('float32')
+        # Load as float32 and ensure C-contiguous (FAISS requirement)
+        fashionclip_embs = np.ascontiguousarray(np.load(fashionclip_path).astype('float32'))
+        style_embs = np.ascontiguousarray(np.load(style_path).astype('float32'))
+        scene_embs = np.ascontiguousarray(np.load(scene_path).astype('float32'))
 
         print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
         print(f"   ✓ Style: {style_embs.shape}")
@@ -108,6 +109,9 @@ class VectorStoreBuilder:
         # Get dimension
         n_samples, dimension = embeddings.shape
         print(f"   Vectors: {n_samples}, Dimension: {dimension}")
+        
+        # Ensure array is C-contiguous (required by FAISS)
+        embeddings = np.ascontiguousarray(embeddings, dtype=np.float32)
         
         # Normalize embeddings for cosine similarity
         # After normalization, inner product = cosine similarity
@@ -145,7 +149,11 @@ class VectorStoreBuilder:
             print(f"   Scene: {scene_embs.shape}")
 
             # Concatenate along feature dimension (axis=1)
-            unified_embs = np.concatenate([fashionclip_embs, style_embs, scene_embs], axis=1)
+            # Ensure C-contiguous for FAISS
+            unified_embs = np.ascontiguousarray(
+                np.concatenate([fashionclip_embs, style_embs, scene_embs], axis=1),
+                dtype=np.float32
+            )
             print(f"   ✓ Unified: {unified_embs.shape}")
 
             # Build single unified index

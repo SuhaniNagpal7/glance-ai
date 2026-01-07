@@ -12,16 +12,22 @@ from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection, CLI
 from typing import List, Dict, Tuple, Union
 
 
+import threading
+
 class GroundingDINODetector:
     """Zero-shot garment detector using Grounding DINO."""
 
     _instance = None
+    _lock = threading.Lock()  # Thread-safe singleton
 
     def __new__(cls):
-        """Singleton pattern to ensure model loads only once."""
+        """Thread-safe singleton pattern to ensure model loads only once."""
         if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._instance._initialized = False
+            with cls._lock:
+                # Double-check locking pattern
+                if cls._instance is None:
+                    cls._instance = super().__new__(cls)
+                    cls._instance._initialized = False
         return cls._instance
 
     def __init__(self):
@@ -43,10 +49,38 @@ class GroundingDINODetector:
             self.processor = AutoProcessor.from_pretrained(model_id)
             self.model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id)
 
-            # Move to GPU if available
+            # Move to GPU if available (fix for meta tensor issue)
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
-            self.model = self.model.to(self.device)
+            try:
+                self.model = self.model.to(self.device)
+            except RuntimeError as e:
+                if "meta tensor" in str(e).lower():
+                    # Fallback: ensure model is fully loaded before moving
+                    # This happens when model is loaded in parallel threads
+                    import gc
+                    gc.collect()
+                    torch.cuda.empty_cache() if torch.cuda.is_available() else None
+                    # Try loading again
+                    self.model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id)
+                    self.model = self.model.to(self.device)
+                else:
+                    raise
+            
             self.model.eval()
+            
+            # Use half precision (FP16) on GPU for 2x speedup with minimal accuracy loss
+            if self.device == "cuda" and torch.cuda.is_available():
+                try:
+                    self.model = self.model.half()  # FP16
+                    print("   Using FP16 (half precision) for faster inference")
+                except Exception as e:
+                    print(f"   Warning: Could not enable FP16: {e}")
+            
+            # Add lock for thread-safe inference
+            self._inference_lock = threading.Lock()
+            
+            # Optimization: max image size for detection (speeds up significantly)
+            self.max_detection_size = 800  # Resize to max 800px on longest side
 
             self._initialized = True
             print(f"Grounding DINO loaded on {self.device}")
@@ -77,6 +111,14 @@ class GroundingDINODetector:
         try:
             # Load image
             image = Image.open(image_path).convert("RGB")
+            original_size = image.size  # Save for post-processing
+            
+            # OPTIMIZATION: Resize image for faster detection (minimal accuracy loss)
+            # Resize to max 800px on longest side - speeds up 2-4x
+            if max(image.size) > self.max_detection_size:
+                ratio = self.max_detection_size / max(image.size)
+                new_size = (int(image.size[0] * ratio), int(image.size[1] * ratio))
+                image = image.resize(new_size, Image.Resampling.LANCZOS)
             
             # Prepare inputs
             inputs = self.processor(
@@ -84,18 +126,22 @@ class GroundingDINODetector:
                 text=text_prompt, 
                 return_tensors="pt"
             ).to(self.device)
+            
+            # Convert to half precision if model is FP16
+            if hasattr(self.model, 'dtype') and self.model.dtype == torch.float16:
+                inputs = {k: v.half() if v.dtype == torch.float32 else v for k, v in inputs.items()}
 
-            # Run detection
-            with torch.no_grad():
+            # Run detection (thread-safe)
+            with self._inference_lock, torch.no_grad():
                 outputs = self.model(**inputs)
 
-            # Post-process results
+            # Post-process results (use original size for accurate box coordinates)
             results = self.processor.post_process_grounded_object_detection(
                 outputs,
                 inputs.input_ids,
                 box_threshold=0.25,
                 text_threshold=0.20,
-                target_sizes=[image.size[::-1]]
+                target_sizes=[original_size[::-1]]  # Use original size
             )[0]
 
             # Extract unique garment labels (use text_labels for v4.51+)
@@ -173,25 +219,38 @@ class GroundingDINODetector:
         try:
             # Load image
             image = Image.open(image_path).convert("RGB")
+            original_size = image.size  # Save for post-processing and cropping
+            
+            # OPTIMIZATION: Resize image for faster detection (minimal accuracy loss)
+            # Resize to max 800px on longest side - speeds up 2-4x
+            detection_image = image
+            if max(image.size) > self.max_detection_size:
+                ratio = self.max_detection_size / max(image.size)
+                new_size = (int(image.size[0] * ratio), int(image.size[1] * ratio))
+                detection_image = image.resize(new_size, Image.Resampling.LANCZOS)
             
             # Prepare inputs
             inputs = self.processor(
-                images=image, 
+                images=detection_image, 
                 text=text_prompt, 
                 return_tensors="pt"
             ).to(self.device)
+            
+            # Convert to half precision if model is FP16
+            if hasattr(self.model, 'dtype') and self.model.dtype == torch.float16:
+                inputs = {k: v.half() if v.dtype == torch.float32 else v for k, v in inputs.items()}
 
-            # Run detection
-            with torch.no_grad():
+            # Run detection (thread-safe)
+            with self._inference_lock, torch.no_grad():
                 outputs = self.model(**inputs)
 
-            # Post-process results
+            # Post-process results (use original size for accurate box coordinates)
             results = self.processor.post_process_grounded_object_detection(
                 outputs,
                 inputs.input_ids,
                 box_threshold=0.25,
                 text_threshold=0.20,
-                target_sizes=[image.size[::-1]]
+                target_sizes=[original_size[::-1]]  # Use original size
             )[0]
 
             # Extract boxes, scores, and labels
@@ -404,6 +463,7 @@ class GroundingDINODetector:
             inputs = self._clip_processor(text=[prompt], return_tensors="pt", padding=True)
             inputs = {k: v.to(self._clip_device) for k, v in inputs.items()}
 
+            # CLIP inference doesn't need lock (separate model)
             with torch.no_grad():
                 text_features = self._clip_model.get_text_features(**inputs)
 
