@@ -1,7 +1,7 @@
 """
 Fashion Search API
 
-FastAPI backend for the fashion search engine.
+FastAPI backend providing REST endpoints for the fashion search engine.
 """
 
 from fastapi import FastAPI, HTTPException
@@ -50,7 +50,7 @@ class SearchResponse(BaseModel):
     summary: Optional[Dict[str, Any]] = None
 
 def image_to_base64(image_path: str) -> str:
-    """Convert image to base64 string for frontend display."""
+    """Convert image to base64 string for web display with resizing."""
     try:
         with Image.open(image_path) as img:
             # Convert to RGB if necessary
@@ -94,23 +94,23 @@ def format_results_for_frontend(results: List[Dict]) -> List[Dict]:
                     if os.path.exists(abs_path):
                         image_path = abs_path
             
-            # Get base64 encoded image
+        # Get base64 encoded image
             image_b64 = image_to_base64(image_path) if image_path and os.path.exists(image_path) else ""
 
-            formatted_result = {
+        formatted_result = {
                 'rank': result.get('rank', 0),
                 'image_name': result.get('image_name', os.path.basename(image_path) if image_path else ''),
                 'image_path': image_path,
-                'image_base64': image_b64,
+            'image_base64': image_b64,
                 'confidence_score': result.get('confidence_score', 0.0),
                 'similarity_score': result.get('similarity_score', 0.0),
-                'explanation': result.get('explanation', ''),
+            'explanation': result.get('explanation', ''),
                 'detected_attributes': result.get('detected_attributes', {}),
-                'attribute_breakdown': result.get('attribute_breakdown', {}),
-                'match_reasons': result.get('match_reasons', {})
-            }
+            'attribute_breakdown': result.get('attribute_breakdown', {}),
+            'match_reasons': result.get('match_reasons', {})
+        }
 
-            formatted.append(formatted_result)
+        formatted.append(formatted_result)
         except Exception as e:
             print(f"⚠️  Error formatting result: {e}")
             print(f"   Result keys: {result.keys() if isinstance(result, dict) else 'Not a dict'}")
@@ -120,9 +120,7 @@ def format_results_for_frontend(results: List[Dict]) -> List[Dict]:
 
 @app.post("/api/search", response_model=SearchResponse)
 async def search_fashion_images(request: SearchRequest):
-    """
-    Search for fashion images based on natural language query.
-    """
+    """Search for fashion images using natural language query."""
     try:
         if not request.query.strip():
             raise HTTPException(status_code=400, detail="Query cannot be empty")

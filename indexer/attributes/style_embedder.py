@@ -1,8 +1,8 @@
 """
-CLIP Style Embedding Service
+CLIP Style Embedder
 
-Open-ended style embedding service using OpenAI CLIP.
-Creates embeddings that can match any style description (vintage, formal, streetwear, etc.).
+Generates 512-dimensional embeddings for fashion style analysis using OpenAI CLIP.
+Supports open-ended style matching (vintage, formal, streetwear, etc.).
 """
 
 import numpy as np
@@ -12,7 +12,7 @@ from transformers import CLIPProcessor, CLIPModel
 
 
 class CLIPStyleEmbedder:
-    """CLIP-based style embedder for open-ended style matching."""
+    """Singleton CLIP embedder for fashion style analysis and semantic matching."""
 
     _instance = None
 
@@ -46,17 +46,13 @@ class CLIPStyleEmbedder:
 
     def get_style_embedding(self, image_path: str) -> np.ndarray:
         """
-        Extract style embedding from an image.
+        Extract style embedding from fashion image using CLIP.
 
         Args:
             image_path: Path to image file
 
         Returns:
-            Normalized 512-dimensional style embedding as numpy array
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            Normalized 512-dim style embedding for semantic style matching
         """
         if not image_path or not isinstance(image_path, str):
             raise ValueError("image_path must be a non-empty string")
@@ -88,16 +84,13 @@ class CLIPStyleEmbedder:
 
     def match_style_query(self, text_query: str) -> np.ndarray:
         """
-        Create embedding for style text query.
+        Generate CLIP embedding for style text query.
 
         Args:
-            text_query: Style description (e.g., "casual weekend style", "bohemian aesthetic")
+            text_query: Style description (e.g., "casual weekend", "formal")
 
         Returns:
-            Normalized 512-dimensional text embedding as numpy array
-
-        Raises:
-            ValueError: If query is empty or invalid
+            Normalized 512-dim text embedding for style similarity matching
         """
         if not text_query or not isinstance(text_query, str):
             raise ValueError("text_query must be a non-empty string")
@@ -141,13 +134,13 @@ _style_embedder = None
 
 def get_style_embedding(image_path: str) -> np.ndarray:
     """
-    Get CLIP style embedding for an image.
+    Get CLIP style embedding using singleton embedder.
 
     Args:
         image_path: Path to image file
 
     Returns:
-        Normalized 512-dimensional style embedding
+        Normalized 512-dim style embedding
     """
     global _style_embedder
     if _style_embedder is None:
@@ -156,13 +149,13 @@ def get_style_embedding(image_path: str) -> np.ndarray:
 
 def match_style_query(text_query: str) -> np.ndarray:
     """
-    Get CLIP style embedding for a text query.
+    Get CLIP style embedding for text query using singleton embedder.
 
     Args:
-        text_query: Style description
+        text_query: Style description (e.g., "casual", "formal")
 
     Returns:
-        Normalized 512-dimensional text embedding
+        Normalized 512-dim text embedding
     """
     global _style_embedder
     if _style_embedder is None:

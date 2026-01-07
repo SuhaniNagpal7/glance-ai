@@ -1,7 +1,7 @@
 """
-Grounding DINO Garment Detector
+Grounding DINO Garment Detector with CLIP embeddings.
 
-Simple garment detection: Input image → Output garment types.
+Detects garments using zero-shot object detection and provides CLIP embeddings for semantic matching.
 """
 
 import os
@@ -15,7 +15,7 @@ from typing import List, Dict, Tuple, Union
 import threading
 
 class GroundingDINODetector:
-    """Zero-shot garment detector using Grounding DINO."""
+    """Thread-safe singleton for zero-shot garment detection using Grounding DINO with CLIP embeddings."""
 
     _instance = None
     _lock = threading.Lock()  # Thread-safe singleton
@@ -90,17 +90,13 @@ class GroundingDINODetector:
 
     def detect_garments(self, image_path: str) -> List[str]:
         """
-        Detect garment types in an image.
+        Detect garment types in image using zero-shot object detection.
 
         Args:
             image_path: Path to image file
 
         Returns:
-            List of detected garment type names (e.g., ['shirt', 'pants', 'shoes'])
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            List of detected garment type names
         """
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
@@ -181,26 +177,14 @@ class GroundingDINODetector:
         output_dir: str = None
     ) -> List[Dict]:
         """
-        Detect garments and save cropped images of each detected garment.
+        Detect garments and save cropped images for each detection.
 
         Args:
             image_path: Path to input image
-            output_dir: Directory to save cropped garment images (default: "garment_crops")
+            output_dir: Directory to save cropped images (default: "garment_crops")
 
         Returns:
-            List of dictionaries with garment info:
-            [
-                {
-                    'garment': 'dress',
-                    'crop_path': 'garment_crops/image_dress_0.jpg',
-                    'confidence': 0.92
-                },
-                ...
-            ]
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            List of dicts with garment type, crop path, and confidence score
         """
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
@@ -331,33 +315,16 @@ class GroundingDINODetector:
         n_colors: int = 3
     ) -> List[Dict]:
         """
-        Detect garments, crop them, and detect colors - all in one step.
+        Detect garments, crop them, and analyze colors in one pipeline.
 
         Args:
             image_path: Path to input image
-            output_dir: Directory to save cropped garment images (default: "garment_crops")
-            n_colors: Number of dominant colors to detect per garment (default: 3)
+            output_dir: Directory to save crops (default: "garment_crops")
+            n_colors: Number of dominant colors per garment
 
         Returns:
-            List of dictionaries with garment and color info:
-            [
-                {
-                    'garment': 'dress',
-                    'confidence': 0.92,
-                    'primary_color': 'black',
-                    'primary_rgb': [41, 46, 49],
-                    'colors': [
-                        {'name': 'black', 'rgb': [41, 46, 49], 'percentage': 38.6},
-                        ...
-                    ]
-                },
-                ...
-            ]
-            Note: Cropped images are automatically deleted after color detection.
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            List of dicts with garment and color information.
+            Crops are automatically deleted after color detection.
         """
         # Import color detector here to avoid circular imports
         from .color_detector import detect_color
@@ -423,17 +390,13 @@ class GroundingDINODetector:
 
     def get_garment_embedding(self, garment_name: str) -> np.ndarray:
         """
-        Get CLIP embedding for a garment description.
-        Enables semantic matching (e.g., "shirt" matches "t-shirt", "blouse", "top").
+        Generate CLIP embedding for garment description to enable semantic matching.
 
         Args:
-            garment_name: Garment description (e.g., "red shirt", "blue jeans", "dress")
+            garment_name: Garment description (e.g., "red shirt", "dress")
 
         Returns:
-            Normalized 512-dimensional embedding as numpy array
-
-        Raises:
-            ValueError: If garment_name is empty or invalid
+            Normalized 512-dim CLIP embedding for garment similarity
         """
         if not garment_name or not isinstance(garment_name, str):
             raise ValueError("garment_name must be a non-empty string")
@@ -500,26 +463,14 @@ def detect_garments(image_path: str) -> List[str]:
     return _detector.detect_garments(image_path)
 def detect_and_save_garment_crops(image_path: str, output_dir: str = None) -> List[Dict]:
     """
-    Detect garments and save cropped images of each detected garment.
+    Detect garments and save cropped images using singleton detector.
 
     Args:
         image_path: Path to input image
-        output_dir: Directory to save cropped garment images (default: "garment_crops")
+        output_dir: Directory to save crops (default: "garment_crops")
 
     Returns:
-        List of dictionaries with garment info:
-        [
-            {
-                'garment': 'dress',
-                'crop_path': 'garment_crops/image_dress_0.jpg',
-                'confidence': 0.92
-            },
-            ...
-        ]
-
-    Example:
-        crops = detect_and_save_garment_crops("image.jpg")
-        # Saves cropped images and returns info about saved crops
+        List of dicts with garment type, crop path, and confidence
     """
     global _detector
     if _detector is None:
@@ -529,21 +480,13 @@ def detect_and_save_garment_crops(image_path: str, output_dir: str = None) -> Li
 
 def get_garment_embedding(garment_name: str) -> np.ndarray:
     """
-    Get CLIP embedding for a garment description.
-    Enables semantic matching for garment queries.
+    Get CLIP embedding for garment semantic matching.
 
     Args:
-        garment_name: Garment description (e.g., "red shirt", "blue jeans", or just "shirt")
+        garment_name: Garment description (e.g., "red shirt", "dress")
 
     Returns:
-        Normalized 512-dimensional embedding
-
-    Example:
-        emb = get_garment_embedding("red shirt")
-        # Can match against "crimson top", "scarlet blouse", etc.
-        
-        emb = get_garment_embedding("shirt")
-        # Can match against "t-shirt", "blouse", "top", etc.
+        Normalized 512-dim embedding for garment similarity
     """
     global _detector
     if _detector is None:
@@ -553,18 +496,13 @@ def get_garment_embedding(garment_name: str) -> np.ndarray:
 
 def get_garment_embeddings(garment_names: List[str]) -> np.ndarray:
     """
-    Get CLIP embeddings for multiple garment names (without color info).
-    Useful when you only have garment types from detection.
+    Get CLIP embeddings for multiple garment names.
 
     Args:
-        garment_names: List of garment type names (e.g., ['dress', 'shoes', 'hat'])
+        garment_names: List of garment descriptions
 
     Returns:
         Array of shape (n_garments, 512) with normalized embeddings
-
-    Example:
-        garments = detect_garments("image.jpg")  # Returns: ['dress', 'shoes']
-        embeddings = get_garment_embeddings(garments)  # Returns: (2, 512) array
     """
     global _detector
     if _detector is None:
@@ -587,36 +525,16 @@ def detect_garments_with_colors(
     n_colors: int = 3
 ) -> List[Dict]:
     """
-    Detect garments, crop them, and detect colors - all in one step.
+    Detect garments, crop them, and analyze colors in one pipeline.
 
     Args:
         image_path: Path to input image
-        output_dir: Directory to save cropped garment images (default: "garment_crops")
-        n_colors: Number of dominant colors to detect per garment (default: 3)
+        output_dir: Directory to save crops (default: "garment_crops")
+        n_colors: Number of dominant colors per garment
 
     Returns:
-        List of dictionaries with garment and color info:
-        [
-            {
-                'garment': 'dress',
-                'confidence': 0.92,
-                'primary_color': 'black',
-                'primary_rgb': [41, 46, 49],
-                'colors': [
-                    {'name': 'black', 'rgb': [41, 46, 49], 'percentage': 38.6},
-                    {'name': 'gray', 'rgb': [120, 120, 120], 'percentage': 34.4},
-                    ...
-                ]
-            },
-            ...
-        ]
-        Note: Cropped images are automatically deleted after color detection.
-
-    Example:
-        results = detect_garments_with_colors("image.jpg")
-        # Returns combined garment and color information
-        for item in results:
-            print(f"{item['garment']}: {item['primary_color']}")
+        List of dicts with garment and color information.
+        Crops are automatically deleted after color detection.
     """
     global _detector
     if _detector is None:

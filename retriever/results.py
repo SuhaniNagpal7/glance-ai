@@ -1,8 +1,7 @@
 """
 Fashion Search Results Formatter
 
-Formats and enriches search results with explanations, confidence scores,
-and clean metadata presentation.
+Formats and enriches search results with explanations, confidence scores, and clean metadata.
 """
 
 import os
@@ -11,17 +10,15 @@ from datetime import datetime
 
 
 class ResultFormatter:
-    """
-    Formats search results with explanations and metadata enrichment.
-    """
+    """Formats search results with explanations and metadata enrichment."""
 
     def __init__(self, max_garments_display: int = 3, max_colors_display: int = 3):
         """
-        Initialize result formatter.
+        Initialize result formatter with display limits.
 
         Args:
-            max_garments_display: Maximum garments to show in results
-            max_colors_display: Maximum colors to show in results
+            max_garments_display: Max garments to show in results
+            max_colors_display: Max colors to show in results
         """
         self.max_garments = max_garments_display
         self.max_colors = max_colors_display
@@ -31,15 +28,15 @@ class ResultFormatter:
                       top_k: int = 10,
                       include_explanations: bool = True) -> List[Dict]:
         """
-        Format and enrich search results.
+        Format and enrich search results with metadata and explanations.
 
         Args:
             results: Re-ranked search results from re-ranker
             top_k: Number of top results to return
-            include_explanations: Whether to generate explanations
+            include_explanations: Generate natural language explanations
 
         Returns:
-            Formatted results with explanations and clean metadata
+            Formatted results with confidence scores and attribute breakdowns
         """
         if not results:
             return []

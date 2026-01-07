@@ -1,7 +1,7 @@
 """
-ResNet-based Color Detector for Garment Images
+Color Detection using ResNet + K-means clustering in LAB color space.
 
-Uses ResNet for feature extraction and color analysis to detect dominant colors.
+Extracts dominant colors from garment images with perceptual uniformity and saturation weighting.
 """
 
 import os
@@ -17,7 +17,7 @@ from typing import List, Dict, Tuple
 
 
 class ColorDetector:
-    """Color detection using ResNet features and K-means clustering."""
+    """Singleton color detector using LAB color space and K-means clustering with saturation weighting."""
 
     _instance = None
 
@@ -71,27 +71,14 @@ class ColorDetector:
 
     def detect_color(self, image_path: str, n_colors: int = 3) -> Dict:
         """
-        Detect dominant color(s) in a garment image.
+        Detect dominant colors in garment image using LAB color space clustering.
 
         Args:
             image_path: Path to cropped garment image
-            n_colors: Number of dominant colors to detect (default: 3)
+            n_colors: Number of dominant colors to detect
 
         Returns:
-            Dictionary with color information:
-            {
-                'primary_color': 'red',
-                'primary_rgb': [255, 0, 0],
-                'colors': [
-                    {'name': 'red', 'rgb': [255, 0, 0], 'percentage': 45.2},
-                    {'name': 'blue', 'rgb': [0, 0, 255], 'percentage': 30.1},
-                    ...
-                ]
-            }
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            Dict with primary color and color breakdown by percentage
         """
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
@@ -454,17 +441,13 @@ class ColorDetector:
 
     def get_color_embedding(self, color_name: str) -> np.ndarray:
         """
-        Get CLIP embedding for a color description.
-        Enables semantic matching (e.g., "red" matches "crimson", "scarlet", "burgundy").
+        Generate CLIP embedding for color description to enable semantic matching.
 
         Args:
-            color_name: Color description (e.g., "red", "navy blue", "charcoal gray")
+            color_name: Color description (e.g., "red", "navy blue")
 
         Returns:
-            Normalized 512-dimensional embedding as numpy array
-
-        Raises:
-            ValueError: If color_name is empty or invalid
+            Normalized 512-dim CLIP embedding for semantic color matching
         """
         if not color_name or not isinstance(color_name, str):
             raise ValueError("color_name must be a non-empty string")
@@ -512,18 +495,13 @@ _color_detector = None
 
 def get_color_embedding(color_name: str) -> np.ndarray:
     """
-    Get CLIP embedding for a color description.
-    Enables semantic matching for color queries.
+    Get CLIP embedding for color semantic matching.
 
     Args:
-        color_name: Color description (e.g., "red", "navy blue", "charcoal")
+        color_name: Color description (e.g., "red", "navy blue")
 
     Returns:
-        Normalized 512-dimensional embedding
-
-    Example:
-        emb = get_color_embedding("red")
-        # Can match against "crimson", "scarlet", "burgundy", etc.
+        Normalized 512-dim embedding for color similarity
     """
     global _color_detector
     if _color_detector is None:
@@ -533,23 +511,13 @@ def get_color_embedding(color_name: str) -> np.ndarray:
 
 def get_color_embeddings(color_names: List[str]) -> np.ndarray:
     """
-    Get CLIP embeddings for multiple color names (without garment info).
-    Useful when you only have color names from detection.
+    Get CLIP embeddings for multiple color names.
 
     Args:
-        color_names: List of color names (e.g., ['red', 'blue', 'black'])
+        color_names: List of color descriptions
 
     Returns:
         Array of shape (n_colors, 512) with normalized embeddings
-
-    Example:
-        # From detect_color result
-        color_info = detect_color("crop.jpg")
-        colors = [c['name'] for c in color_info['colors']]  # ['red', 'blue', 'black']
-        embeddings = get_color_embeddings(colors)  # Returns: (3, 512) array
-        
-        # Or just from color names
-        embeddings = get_color_embeddings(['red', 'blue'])
     """
     global _color_detector
     if _color_detector is None:
@@ -568,26 +536,14 @@ def get_color_embeddings(color_names: List[str]) -> np.ndarray:
 
 def detect_color(image_path: str, n_colors: int = 3) -> Dict:
     """
-    Detect dominant color(s) in a garment image.
+    Detect dominant colors in garment image using singleton color detector.
 
     Args:
         image_path: Path to cropped garment image
-        n_colors: Number of dominant colors to detect (default: 3)
+        n_colors: Number of dominant colors to detect
 
     Returns:
-        Dictionary with color information:
-        {
-            'primary_color': 'red',
-            'primary_rgb': [255, 0, 0],
-            'colors': [
-                {'name': 'red', 'rgb': [255, 0, 0], 'percentage': 45.2},
-                ...
-            ]
-        }
-
-    Example:
-        color_info = detect_color("garment_crops/image_dress_0.jpg")
-        # Returns: {'primary_color': 'red', 'primary_rgb': [255, 0, 0], ...}
+        Dict with primary color and color breakdown by percentage
     """
     global _color_detector
     if _color_detector is None:

@@ -1,8 +1,8 @@
 """
-Main Image Indexer Script
+Fashion Image Indexer
 
-Indexes fashion images by extracting all attributes and embeddings.
-OPTIMIZED with batch processing for faster indexing.
+Extracts multimodal embeddings and attributes from fashion images for semantic search.
+Optimized with batch processing and parallel execution for performance.
 """
 
 import os
@@ -24,20 +24,16 @@ from .attributes.scene_classifier import get_scene_embedding, CLIPSceneEmbedder
 
 
 class ImageIndexer:
-    """
-    Fashion Image Indexer
-    
-    Extracts all attributes and embeddings from fashion images for indexing.
-    """
+    """Fashion image indexer with batch processing and parallel garment detection."""
     
     def __init__(self, verbose: bool = False, batch_size: int = 32, fast_mode: bool = False) -> None:
         """
-        Initialize the Fashion Indexer.
-        
+        Initialize fashion indexer with pre-loaded models.
+
         Args:
-            verbose: Whether to print detailed progress
-            batch_size: Batch size for embedding extraction (default: 32)
-            fast_mode: If True, use faster settings (fewer colors, lower thresholds)
+            verbose: Enable detailed progress logging
+            batch_size: Batch size for embedding extraction
+            fast_mode: Use faster settings with fewer colors
         """
         self.verbose = verbose
         self.batch_size = batch_size
@@ -60,13 +56,13 @@ class ImageIndexer:
     
     def index_image(self, image_path: str) -> Dict:
         """
-        Index a single image by extracting all attributes and embeddings.
-        
+        Extract multimodal embeddings and attributes from single image.
+
         Args:
-            image_path: Path to the image file
-            
+            image_path: Path to image file
+
         Returns:
-            Dictionary containing all extracted attributes
+            Dict with embeddings, garments, colors, and metadata
         """
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
@@ -303,11 +299,11 @@ class ImageIndexer:
     
     def index_dataset(self, image_dir: str, output_dir: str) -> None:
         """
-        Index all images in a directory (OPTIMIZED with batch processing).
-        
+        Index all images in directory with batch processing and parallel garment detection.
+
         Args:
             image_dir: Directory containing images to index
-            output_dir: Directory to save indexed data
+            output_dir: Directory to save embeddings and metadata
         """
         if not os.path.exists(image_dir):
             raise FileNotFoundError(f"Image directory not found: {image_dir}")

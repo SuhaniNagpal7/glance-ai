@@ -1,5 +1,7 @@
 """
-Fashion-CLIP Image Embedder
+Fashion-CLIP Embedder
+
+Generates 512-dimensional embeddings for fashion images and text queries using Fashion-CLIP.
 """
 
 import os
@@ -11,7 +13,7 @@ from typing import List, Union
 
 
 class FashionClipEmbedder:
-    """Fashion-CLIP embedder with automatic caching."""
+    """Singleton Fashion-CLIP embedder with automatic model caching and GPU support."""
 
     _instance = None
 
@@ -46,7 +48,7 @@ class FashionClipEmbedder:
             raise RuntimeError(f"Failed to load Fashion-CLIP model: {e}")
 
     def embed(self, image_path: str) -> np.ndarray:
-        """Generate embedding for single image."""
+        """Generate normalized 512-dim embedding for a single fashion image."""
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
 
@@ -61,14 +63,15 @@ class FashionClipEmbedder:
 
     def embed_batch(self, image_paths: List[str], batch_size: int = 32) -> np.ndarray:
         """
-        Generate embeddings for multiple images (MUCH FASTER).
+        Generate embeddings for multiple images in batches for efficiency.
 
         Args:
             image_paths: List of image file paths
-            batch_size: Images to process simultaneously
+            batch_size: Number of images to process simultaneously
 
         Returns:
-            Array of shape (n_images, 512) - same order as input, with failed images as zero vectors
+            Array of shape (n_images, 512) with normalized embeddings.
+            Failed images return zero vectors while maintaining input order.
         """
         # Pre-allocate with zeros to maintain input-output correspondence
         embeddings = np.zeros((len(image_paths), 512))
@@ -109,13 +112,13 @@ class FashionClipEmbedder:
 
     def get_text_embedding(self, text_query: str) -> np.ndarray:
         """
-        Generate Fashion-CLIP embedding for text query.
+        Generate normalized 512-dim embedding for fashion text query.
 
         Args:
-            text_query: Natural language text (e.g., "person wearing red shirt")
+            text_query: Natural language description (e.g., "red dress")
 
         Returns:
-            Normalized 512-dimensional embedding vector
+            Normalized embedding vector for text-image similarity matching
         """
         if not text_query or not isinstance(text_query, str):
             raise ValueError("text_query must be a non-empty string")
@@ -140,13 +143,13 @@ _embedder = None
 
 def get_embedding(image_path: Union[str, List[str]]) -> np.ndarray:
     """
-    Get embeddings for one or more images.
-    
+    Get Fashion-CLIP embeddings for images using singleton embedder.
+
     Args:
-        image_path: Single path or list of paths
-    
+        image_path: Single image path or list of paths
+
     Returns:
-        Single embedding or batch of embeddings
+        Single embedding array or batch array (n_images, 512)
     """
     global _embedder
     if _embedder is None:
@@ -159,13 +162,13 @@ def get_embedding(image_path: Union[str, List[str]]) -> np.ndarray:
 
 def get_text_embedding(text_query: str) -> np.ndarray:
     """
-    Get Fashion-CLIP text embedding for a query.
+    Get Fashion-CLIP text embedding for semantic fashion queries.
 
     Args:
-        text_query: Natural language text query
+        text_query: Natural language fashion description
 
     Returns:
-        Normalized 512-dimensional text embedding
+        Normalized 512-dim embedding vector
     """
     global _embedder
     if _embedder is None:

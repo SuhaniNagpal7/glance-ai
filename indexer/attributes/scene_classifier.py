@@ -1,8 +1,8 @@
 """
-CLIP Scene Embedding Service
+CLIP Scene Embedder
 
-Open-ended scene embedding using OpenAI CLIP.
-Can match against ANY scene description without predefined categories.
+Generates 512-dimensional embeddings for scene/location analysis using OpenAI CLIP.
+Supports open-ended scene matching without predefined categories.
 """
 
 import numpy as np
@@ -13,7 +13,7 @@ from typing import Dict
 
 
 class CLIPSceneEmbedder:
-    """CLIP-based open-ended scene embedder."""
+    """Singleton CLIP embedder for scene/location analysis and semantic matching."""
 
     _instance = None
 
@@ -49,26 +49,13 @@ class CLIPSceneEmbedder:
 
     def get_scene_embedding(self, image_path: str) -> np.ndarray:
         """
-        Get scene/location embedding from image.
-        
-        This embedding can match against ANY scene description:
-        - "modern office"
-        - "park bench"  
-        - "city street"
-        - "beach"
-        - "coffee shop"
-        - "wedding venue"
-        etc.
+        Extract scene/location embedding from image using CLIP.
 
         Args:
             image_path: Path to image file
 
         Returns:
-            Normalized 512-dimensional scene embedding
-
-        Raises:
-            FileNotFoundError: If image doesn't exist
-            ValueError: If image processing fails
+            Normalized 512-dim scene embedding for semantic scene matching
         """
         if not image_path or not isinstance(image_path, str):
             raise ValueError("image_path must be a non-empty string")
@@ -96,22 +83,13 @@ class CLIPSceneEmbedder:
 
     def match_scene_query(self, scene_description: str) -> np.ndarray:
         """
-        Create embedding for any scene/location description.
+        Generate CLIP embedding for scene/location text query.
 
         Args:
-            scene_description: Any scene description
-                Examples:
-                - "inside a modern office"
-                - "sitting on a park bench"
-                - "on a city street"
-                - "at the beach"
-                - "in a coffee shop"
+            scene_description: Scene description (e.g., "park", "office", "beach")
 
         Returns:
-            Normalized 512-dimensional embedding for the scene description
-
-        Raises:
-            ValueError: If description is empty or invalid
+            Normalized 512-dim text embedding for scene similarity matching
         """
         if not scene_description or not isinstance(scene_description, str):
             raise ValueError("scene_description must be a non-empty string")
@@ -147,14 +125,13 @@ _scene_embedder = None
 
 def get_scene_embedding(image_path: str) -> np.ndarray:
     """
-    Get scene embedding from an image.
-    Can match against any scene description.
+    Get CLIP scene embedding using singleton embedder.
 
     Args:
         image_path: Path to image file
 
     Returns:
-        Normalized scene embedding
+        Normalized 512-dim scene embedding
     """
     global _scene_embedder
     if _scene_embedder is None:
@@ -163,13 +140,13 @@ def get_scene_embedding(image_path: str) -> np.ndarray:
 
 def match_scene_query(scene_description: str) -> np.ndarray:
     """
-    Get embedding for any scene description.
+    Get CLIP scene embedding for text query using singleton embedder.
 
     Args:
-        scene_description: Scene description
+        scene_description: Scene description (e.g., "park", "office")
 
     Returns:
-        Normalized embedding for the description
+        Normalized 512-dim text embedding
     """
     global _scene_embedder
     if _scene_embedder is None:

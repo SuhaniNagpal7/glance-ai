@@ -1,7 +1,7 @@
 """
-Fashion Re-ranker (FIXED VERSION)
+Fashion Re-ranker
 
-Multi-attribute re-ranking with proper weight distribution and metadata handling.
+Multi-attribute re-ranking with weighted fusion of fashion, color, garment, scene, and style similarities.
 """
 
 import numpy as np
@@ -9,32 +9,23 @@ from typing import List, Dict, Optional
 
 
 class FashionReRanker:
-    """
-    Re-ranks search results using multi-attribute similarity scoring.
-    
-    OPTIMIZED WEIGHTS for fashion retrieval:
-    - Fashion-CLIP (45%): Strong baseline
-    - Color (25%): Critical for color queries
-    - Garment (20%): Critical for compositional queries  
-    - Scene (10%): Context boost
-    - Style (0%): Disabled (redundant with Fashion-CLIP)
-    """
+    """Multi-attribute re-ranker with weighted fusion scoring for fashion queries."""
 
     def __init__(self,
-                 fashion_weight: float = 0.40,   # Main retrieval
-                 color_weight: float = 0.15,     # Color matching
-                 garment_weight: float = 0.20,   # Garment matching
-                 scene_weight: float = 0.15,     # Scene/context matching
-                 style_weight: float = 0.10):    # Style matching (ENABLED)
+                 fashion_weight: float = 0.40,
+                 color_weight: float = 0.15,
+                 garment_weight: float = 0.20,
+                 scene_weight: float = 0.15,
+                 style_weight: float = 0.10):
         """
-        Initialize re-ranker with optimized scoring weights.
+        Initialize re-ranker with configurable attribute weights.
 
         Args:
-            fashion_weight: Weight for Fashion-CLIP similarity (0-1)
-            color_weight: Weight for color similarity (0-1)
-            garment_weight: Weight for garment similarity (0-1)
-            scene_weight: Weight for scene similarity (0-1)
-            style_weight: Weight for style similarity (0-1)
+            fashion_weight: Weight for Fashion-CLIP similarity
+            color_weight: Weight for color matching
+            garment_weight: Weight for garment matching
+            scene_weight: Weight for scene matching
+            style_weight: Weight for style matching
         """
         total_weight = fashion_weight + color_weight + garment_weight + scene_weight + style_weight
         if abs(total_weight - 1.0) > 1e-6:
@@ -57,15 +48,15 @@ class FashionReRanker:
 
     def rerank(self, query: str, candidates: List[Dict], embeddings_cache: Optional[np.ndarray] = None) -> List[Dict]:
         """
-        Re-rank candidates using multi-attribute scoring.
+        Re-rank candidates using weighted multi-attribute similarity fusion.
 
         Args:
-            query: Original search query
-            candidates: List of candidate results from initial retrieval
-            embeddings_cache: Optional cache of embeddings for scene/style extraction
+            query: Search query for attribute extraction
+            candidates: Candidate results from initial retrieval
+            embeddings_cache: Optional embeddings for scene/style similarity
 
         Returns:
-            Re-ranked list of candidates with additional scoring
+            Re-ranked candidates sorted by final score
         """
         if not candidates:
             return candidates

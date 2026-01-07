@@ -1,7 +1,7 @@
 """
 Fashion Retriever
 
-Initial retrieval component using Fashion-CLIP + FAISS for fast candidate selection.
+Fast initial retrieval using unified embeddings and FAISS for candidate selection.
 """
 
 import os
@@ -13,20 +13,18 @@ from indexer.attributes import get_text_embedding, match_style_query, match_scen
 
 
 class FashionRetriever:
-    """
-    Fast initial retrieval using Fashion-CLIP embeddings and FAISS index.
-    """
+    """FAISS-based retriever for fast candidate selection using unified embeddings."""
 
     def __init__(self,
                  index_path: str = "data/processed/unified.index",
                  embeddings_path: str = "data/processed/unified_embeddings.npy",
                  metadata_path: str = "data/processed/metadata.json"):
         """
-        Initialize the retriever with pre-computed index and metadata.
+        Initialize retriever with FAISS index, embeddings, and metadata.
 
         Args:
             index_path: Path to FAISS index file
-            embeddings_path: Path to numpy embeddings file
+            embeddings_path: Path to embeddings numpy file
             metadata_path: Path to metadata JSON file
         """
         self.index_path = index_path
@@ -72,14 +70,14 @@ class FashionRetriever:
 
     def search(self, query: str, top_k: int = 50) -> List[Dict]:
         """
-        Search for similar images using text query.
+        Search for similar images using unified query embedding.
 
         Args:
             query: Natural language query (e.g., "red dress in office")
-            top_k: Number of top results to return
+            top_k: Number of candidate results to return
 
         Returns:
-            List of dictionaries with search results
+            List of dicts with image metadata and similarity scores
         """
         if not query or not isinstance(query, str):
             raise ValueError("Query must be a non-empty string")

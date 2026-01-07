@@ -1,8 +1,7 @@
 """
 Fashion Search Engine Pipeline
 
-Main orchestration layer that combines retriever, re-ranker, and formatter
-into a complete end-to-end search system.
+Orchestrates retriever, re-ranker, and formatter into complete end-to-end search system.
 """
 
 from typing import List, Dict, Optional, Union
@@ -12,9 +11,7 @@ from .results import ResultFormatter, get_formatter, format_search_results
 
 
 class FashionSearchEngine:
-    """
-    Complete fashion image search engine that orchestrates all components.
-    """
+    """Complete fashion search engine orchestrating retrieval, re-ranking, and formatting."""
 
     def __init__(self,
                  # Retriever settings
@@ -38,22 +35,22 @@ class FashionSearchEngine:
                  default_top_k_results: int = 20,
                  verbose: bool = False):
         """
-        Initialize the complete search engine.
+        Initialize complete search engine with all components.
 
         Args:
-            index_path: Path to FAISS index
-            embeddings_path: Path to embeddings file
-            metadata_path: Path to metadata file
+            index_path: Path to FAISS index file
+            embeddings_path: Path to embeddings numpy file
+            metadata_path: Path to metadata JSON file
             fashion_weight: Weight for Fashion-CLIP similarity
             style_weight: Weight for style similarity
             scene_weight: Weight for scene similarity
             color_weight: Weight for color similarity
             garment_weight: Weight for garment similarity
-            max_garments_display: Max garments to show in results
-            max_colors_display: Max colors to show in results
+            max_garments_display: Max garments to display in results
+            max_colors_display: Max colors to display in results
             default_top_k_candidates: Default candidates for re-ranking
-            default_top_k_results: Default results to return
-            verbose: Whether to print progress information
+            default_top_k_results: Default final results count
+            verbose: Enable detailed progress logging
         """
         self.verbose = verbose
         self.default_top_k_candidates = default_top_k_candidates
@@ -94,17 +91,17 @@ class FashionSearchEngine:
                include_explanations: bool = True,
                reranker_weights: Optional[Dict[str, float]] = None) -> Dict[str, any]:
         """
-        Perform complete fashion image search.
+        Perform complete fashion image search with retrieval and re-ranking.
 
         Args:
             query: Natural language search query
-            top_k_candidates: Number of candidates for re-ranking (default: 50)
-            top_k_results: Number of final results to return (default: 10)
-            include_explanations: Whether to include explanations
-            reranker_weights: Optional custom weights for re-ranking
+            top_k_candidates: Number of candidates for re-ranking
+            top_k_results: Number of final results to return
+            include_explanations: Include natural language explanations
+            reranker_weights: Optional custom re-ranker weights
 
         Returns:
-            Dictionary containing search results and metadata
+            Dict with search results, metadata, and statistics
         """
         if not query or not isinstance(query, str):
             raise ValueError("Query must be a non-empty string")
