@@ -21,11 +21,11 @@ class FashionReRanker:
     """
 
     def __init__(self,
-                 fashion_weight: float = 0.45,   # Increased from 0.3
-                 color_weight: float = 0.25,     # Increased from 0.15
-                 garment_weight: float = 0.20,   # Increased from 0.15
-                 scene_weight: float = 0.10,     # Decreased from 0.2
-                 style_weight: float = 0.0):     # Disabled (was 0.2)
+                 fashion_weight: float = 0.40,   # Main retrieval
+                 color_weight: float = 0.15,     # Color matching
+                 garment_weight: float = 0.20,   # Garment matching
+                 scene_weight: float = 0.15,     # Scene/context matching
+                 style_weight: float = 0.10):    # Style matching (ENABLED)
         """
         Initialize re-ranker with optimized scoring weights.
 
@@ -55,19 +55,24 @@ class FashionReRanker:
         print(f"   Scene:        {scene_weight:.2f}")
         print(f"   Style:        {style_weight:.2f}")
 
-    def rerank(self, query: str, candidates: List[Dict]) -> List[Dict]:
+    def rerank(self, query: str, candidates: List[Dict], embeddings_cache: Optional[np.ndarray] = None) -> List[Dict]:
         """
         Re-rank candidates using multi-attribute scoring.
 
         Args:
             query: Original search query
             candidates: List of candidate results from initial retrieval
+            embeddings_cache: Optional cache of embeddings for scene/style extraction
 
         Returns:
             Re-ranked list of candidates with additional scoring
         """
         if not candidates:
             return candidates
+        
+        # Cache embeddings for scene/style similarity computation
+        if embeddings_cache is not None:
+            self._embeddings_cache = embeddings_cache
 
         # Pre-compute query embeddings for efficiency
         query_embeddings = self._get_query_embeddings(query)
@@ -144,19 +149,19 @@ class FashionReRanker:
         """
         query_lower = query.lower()
         
-        # Expanded color vocabulary with synonyms
+        # Expanded color vocabulary with synonyms and modifiers
         color_map = {
-            'red': ['red', 'crimson', 'scarlet', 'burgundy', 'maroon'],
-            'blue': ['blue', 'navy', 'azure', 'cobalt', 'teal'],
-            'green': ['green', 'olive', 'emerald', 'lime'],
-            'yellow': ['yellow', 'golden', 'lemon', 'amber'],
-            'black': ['black', 'charcoal', 'ebony'],
-            'white': ['white', 'ivory', 'cream', 'pearl'],
-            'gray': ['gray', 'grey', 'silver', 'slate'],
-            'brown': ['brown', 'tan', 'beige', 'khaki', 'coffee'],
-            'pink': ['pink', 'rose', 'coral', 'salmon'],
-            'purple': ['purple', 'violet', 'lavender', 'plum'],
-            'orange': ['orange', 'rust', 'copper', 'peach']
+            'red': ['red', 'crimson', 'scarlet', 'burgundy', 'maroon', 'cherry', 'ruby'],
+            'blue': ['blue', 'navy', 'azure', 'cobalt', 'teal', 'sapphire', 'steel blue'],
+            'green': ['green', 'olive', 'emerald', 'lime', 'sage', 'mint'],
+            'yellow': ['yellow', 'golden', 'lemon', 'amber', 'bright yellow', 'sunny', 'canary'],
+            'black': ['black', 'charcoal', 'ebony', 'jet'],
+            'white': ['white', 'ivory', 'cream', 'pearl', 'snow'],
+            'gray': ['gray', 'grey', 'silver', 'slate', 'ash'],
+            'brown': ['brown', 'tan', 'beige', 'khaki', 'coffee', 'chocolate', 'camel'],
+            'pink': ['pink', 'rose', 'coral', 'salmon', 'blush'],
+            'purple': ['purple', 'violet', 'lavender', 'plum', 'mauve'],
+            'orange': ['orange', 'rust', 'copper', 'peach', 'apricot']
         }
         
         # Garment vocabulary with variations
@@ -173,14 +178,23 @@ class FashionReRanker:
             'scarf': ['scarf'],
             'hat': ['hat', 'cap', 'beanie'],
             'shoes': ['shoes', 'sneakers', 'boots', 'sandals', 'heels'],
-            'coat': ['coat', 'raincoat', 'overcoat', 'parka']
+            'coat': ['coat', 'raincoat', 'overcoat', 'parka', 'rain coat']  # Added rain coat variation
         }
         
-        # Extract colors
+        # Extract colors (handle modifiers like "bright yellow")
         found_colors = []
         for base_color, synonyms in color_map.items():
-            if any(syn in query_lower for syn in synonyms):
+            # Check for exact matches first
+            for syn in synonyms:
+                if syn in query_lower:
+                    found_colors.append(base_color)
+                    break
+            # Also check for base color with modifiers (e.g., "bright yellow" -> "yellow")
+            if base_color in query_lower:
                 found_colors.append(base_color)
+        
+        # Remove duplicates while preserving order
+        found_colors = list(dict.fromkeys(found_colors))
         
         # Extract garments
         found_garments = []
@@ -211,22 +225,34 @@ class FashionReRanker:
         if not query_colors:
             return 0.5  # Neutral score when no colors in query
         
-        # FIXED: Extract colors from structured metadata
-        garment_items = candidate['metadata'].get('garments', [])
+        # Extract colors from structured metadata
+        metadata = candidate.get('metadata', {})
+        
+        # Try garments_with_colors first (structured format)
+        garment_items = metadata.get('garments_with_colors', [])
         
         # Collect all detected colors
         detected_colors = []
-        for item in garment_items:
-            # Add primary color
-            primary = item.get('primary_color', '').lower()
-            if primary:
-                detected_colors.append(primary)
-            
-            # Add all colors
-            for color_info in item.get('colors', []):
-                color_name = color_info.get('name', '').lower()
-                if color_name:
-                    detected_colors.append(color_name)
+        
+        # If we have structured garment items with colors
+        if garment_items and isinstance(garment_items[0] if garment_items else None, dict):
+            for item in garment_items:
+                # Add primary color
+                primary = item.get('primary_color', '').lower()
+                if primary and primary != 'unknown':
+                    detected_colors.append(primary)
+                
+                # Add all colors
+                for color_info in item.get('colors', []):
+                    if isinstance(color_info, dict):
+                        color_name = color_info.get('name', '').lower()
+                        if color_name:
+                            detected_colors.append(color_name)
+        
+        # Fallback: try all_colors list (simple format)
+        if not detected_colors:
+            all_colors = metadata.get('all_colors', [])
+            detected_colors = [c.lower() for c in all_colors if isinstance(c, str)]
         
         if not detected_colors:
             return 0.0  # No colors detected
@@ -261,12 +287,26 @@ class FashionReRanker:
         if not query_garments:
             return 0.5  # Neutral score when no garments in query
         
-        # FIXED: Extract garments from structured metadata
-        garment_items = candidate['metadata'].get('garments', [])
-        detected_garments = [
-            item.get('garment', '').lower() 
-            for item in garment_items
-        ]
+        # Extract garments from structured metadata
+        metadata = candidate.get('metadata', {})
+        
+        # Try garments_with_colors first (structured format)
+        garment_items = metadata.get('garments_with_colors', [])
+        
+        if garment_items and isinstance(garment_items[0] if garment_items else None, dict):
+            # Structured format: list of dicts with 'garment' key
+            detected_garments = [
+                item.get('garment', '').lower() 
+                for item in garment_items
+                if isinstance(item, dict) and item.get('garment')
+            ]
+        else:
+            # Fallback: simple list of garment names
+            detected_garments = [
+                g.lower() 
+                for g in metadata.get('garments', [])
+                if isinstance(g, str)
+            ]
         
         if not detected_garments:
             return 0.0  # No garments detected
@@ -291,22 +331,36 @@ class FashionReRanker:
         """
         Compute scene similarity using embeddings.
         
-        NOTE: Scene embedding should be in the unified embedding at index 1024:1536
+        Uses scene embeddings from metadata if available, otherwise extracts from unified embedding.
         """
-        # Extract scene embedding from unified embedding
-        # Format: [fashion(512), style(512), scene(512)]
         try:
-            # Get the full unified embedding from retriever
-            candidate_idx = candidate.get('index', -1)
-            if candidate_idx == -1:
-                return 0.5
+            # Try to get scene embedding from metadata first
+            metadata = candidate.get('metadata', {})
+            if 'scene_embedding' in metadata:
+                scene_emb = np.array(metadata['scene_embedding'], dtype=np.float32)
+                if scene_emb.shape[0] == query_scene_emb.shape[0]:
+                    # Compute cosine similarity
+                    similarity = np.dot(query_scene_emb, scene_emb) / (
+                        np.linalg.norm(query_scene_emb) * np.linalg.norm(scene_emb)
+                    )
+                    return float(max(0.0, min(1.0, similarity)))
             
-            # Scene embedding is at positions 1024:1536
-            # This should be loaded from your embeddings array
-            # For now, return neutral score if not available
+            # Fallback: extract from unified embedding if available
+            candidate_idx = candidate.get('index', -1)
+            if candidate_idx != -1 and hasattr(self, '_embeddings_cache'):
+                # Scene embedding is at positions 1024:1536 in unified embedding
+                unified_emb = self._embeddings_cache[candidate_idx]
+                if unified_emb.shape[0] >= 1536:
+                    scene_emb = unified_emb[1024:1536]
+                    similarity = np.dot(query_scene_emb, scene_emb) / (
+                        np.linalg.norm(query_scene_emb) * np.linalg.norm(scene_emb)
+                    )
+                    return float(max(0.0, min(1.0, similarity)))
+            
+            # Default neutral score if no embedding available
             return 0.5
             
-        except Exception:
+        except Exception as e:
             return 0.5
 
     def _compute_style_similarity(
@@ -317,11 +371,37 @@ class FashionReRanker:
         """
         Compute style similarity using embeddings.
         
-        NOTE: Style embedding should be in the unified embedding at index 512:1024
+        Uses style embeddings from metadata if available, otherwise extracts from unified embedding.
         """
-        # Similar to scene similarity
-        # Extract from unified embedding at positions 512:1024
-        return 0.5
+        try:
+            # Try to get style embedding from metadata first
+            metadata = candidate.get('metadata', {})
+            if 'style_embedding' in metadata:
+                style_emb = np.array(metadata['style_embedding'], dtype=np.float32)
+                if style_emb.shape[0] == query_style_emb.shape[0]:
+                    # Compute cosine similarity
+                    similarity = np.dot(query_style_emb, style_emb) / (
+                        np.linalg.norm(query_style_emb) * np.linalg.norm(style_emb)
+                    )
+                    return float(max(0.0, min(1.0, similarity)))
+            
+            # Fallback: extract from unified embedding if available
+            candidate_idx = candidate.get('index', -1)
+            if candidate_idx != -1 and hasattr(self, '_embeddings_cache'):
+                # Style embedding is at positions 512:1024 in unified embedding
+                unified_emb = self._embeddings_cache[candidate_idx]
+                if unified_emb.shape[0] >= 1024:
+                    style_emb = unified_emb[512:1024]
+                    similarity = np.dot(query_style_emb, style_emb) / (
+                        np.linalg.norm(query_style_emb) * np.linalg.norm(style_emb)
+                    )
+                    return float(max(0.0, min(1.0, similarity)))
+            
+            # Default neutral score if no embedding available
+            return 0.5
+            
+        except Exception as e:
+            return 0.5
 
     def get_weights(self) -> Dict[str, float]:
         """Get current scoring weights."""

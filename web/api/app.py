@@ -78,23 +78,43 @@ def format_results_for_frontend(results: List[Dict]) -> List[Dict]:
     formatted = []
 
     for result in results:
-        # Get base64 encoded image
-        image_b64 = image_to_base64(result['image_path'])
+        try:
+            # Get image path (handle both absolute and relative paths)
+            image_path = result.get('image_path', '')
+            
+            # Convert relative paths to absolute
+            if image_path and not os.path.isabs(image_path):
+                # Try relative to project root
+                abs_path = os.path.join(project_root, image_path)
+                if os.path.exists(abs_path):
+                    image_path = abs_path
+                # Try relative to data/raw_images
+                elif image_path.startswith('data/raw_images/'):
+                    abs_path = os.path.join(project_root, image_path)
+                    if os.path.exists(abs_path):
+                        image_path = abs_path
+            
+            # Get base64 encoded image
+            image_b64 = image_to_base64(image_path) if image_path and os.path.exists(image_path) else ""
 
-        formatted_result = {
-            'rank': result['rank'],
-            'image_name': result['image_name'],
-            'image_path': result['image_path'],
-            'image_base64': image_b64,
-            'confidence_score': result['confidence_score'],
-            'similarity_score': result['similarity_score'],
-            'explanation': result.get('explanation', ''),
-            'detected_attributes': result['detected_attributes'],
-            'attribute_breakdown': result.get('attribute_breakdown', {}),
-            'match_reasons': result.get('match_reasons', {})
-        }
+            formatted_result = {
+                'rank': result.get('rank', 0),
+                'image_name': result.get('image_name', os.path.basename(image_path) if image_path else ''),
+                'image_path': image_path,
+                'image_base64': image_b64,
+                'confidence_score': result.get('confidence_score', 0.0),
+                'similarity_score': result.get('similarity_score', 0.0),
+                'explanation': result.get('explanation', ''),
+                'detected_attributes': result.get('detected_attributes', {}),
+                'attribute_breakdown': result.get('attribute_breakdown', {}),
+                'match_reasons': result.get('match_reasons', {})
+            }
 
-        formatted.append(formatted_result)
+            formatted.append(formatted_result)
+        except Exception as e:
+            print(f"⚠️  Error formatting result: {e}")
+            print(f"   Result keys: {result.keys() if isinstance(result, dict) else 'Not a dict'}")
+            continue
 
     return formatted
 
@@ -128,6 +148,10 @@ async def search_fashion_images(request: SearchRequest):
         return response
 
     except Exception as e:
+        import traceback
+        error_trace = traceback.format_exc()
+        print(f"❌ Search error: {str(e)}")
+        print(f"Traceback:\n{error_trace}")
         raise HTTPException(status_code=500, detail=f"Search failed: {str(e)}")
 
 @app.get("/api/health")

@@ -23,11 +23,11 @@ class FashionSearchEngine:
                  metadata_path: str = "data/processed/metadata.json",
 
                  # Re-ranker weights
-                 fashion_weight: float = 0.45,
-                 style_weight: float = 0.0,
-                 scene_weight: float = 0.10,
-                 color_weight: float = 0.25,
-                 garment_weight: float = 0.20,
+                 fashion_weight: float = 0.40,
+                 style_weight: float = 0.10,  # ENABLED for style queries
+                 scene_weight: float = 0.15,  # Increased for scene queries
+                 color_weight: float = 0.20,
+                 garment_weight: float = 0.15,
 
                  # Formatter settings
                  max_garments_display: int = 3,
@@ -137,7 +137,8 @@ class FashionSearchEngine:
             original_weights = self.reranker.get_weights()
             self.reranker.set_weights(**reranker_weights)
 
-        reranked = self.reranker.rerank(query, candidates)
+        # Pass embeddings cache for scene/style similarity
+        reranked = self.reranker.rerank(query, candidates, embeddings_cache=self.retriever.embeddings)
 
         # Restore original weights
         if reranker_weights:
