@@ -6,27 +6,62 @@ function App() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [searchMode, setSearchMode] = useState('text'); // 'text' or 'image'
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+
+  const handleImageSelect = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setSelectedImage(file);
+      setSearchMode('image');
+      setQuery(''); // Clear text query when image is selected
+
+      // Create image preview
+      const reader = new FileReader();
+      reader.onload = (e) => setImagePreview(e.target.result);
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    if (!query.trim()) return;
+
+    // Check if we have either text query or selected image
+    if (searchMode === 'text' && !query.trim()) return;
+    if (searchMode === 'image' && !selectedImage) return;
 
     setLoading(true);
     setError('');
     setResults([]);
 
     try {
-      const response = await fetch('http://localhost:8000/api/search', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          query: query,
-          top_k_results: 12,
-          include_explanations: true
-        }),
-      });
+      let response;
+
+      if (searchMode === 'text') {
+        // Text search
+        response = await fetch('http://localhost:8000/api/search', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            query: query,
+            top_k_results: 12,
+            include_explanations: true
+          }),
+        });
+      } else {
+        // Image search
+        const formData = new FormData();
+        formData.append('file', selectedImage);
+        formData.append('top_k_results', '12');
+
+        response = await fetch('http://localhost:8000/api/search-by-image', {
+          method: 'POST',
+          body: formData,
+        });
+      }
 
       if (!response.ok) {
         throw new Error(`Search failed: ${response.statusText}`);
@@ -41,6 +76,14 @@ function App() {
     }
   };
 
+  const clearImage = () => {
+    setSelectedImage(null);
+    setImagePreview(null);
+    setSearchMode('text');
+    setResults([]);
+    setError('');
+  };
+
   return (
     <div className="App">
       <header className="App-header">
@@ -53,18 +96,57 @@ function App() {
           <section className="search-section">
         <form onSubmit={handleSearch} className="search-form">
           <div className="search-container">
+            {searchMode === 'text' ? (
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Describe what you're looking for... (e.g., 'red dress', 'blue shirt', 'casual wear')"
+                className="search-input"
+                disabled={loading}
+              />
+            ) : (
+              <div className="image-search-container">
+                {imagePreview ? (
+                  <div className="image-preview">
+                    <img src={imagePreview} alt="Selected" className="preview-image" />
+                    <button type="button" onClick={clearImage} className="clear-image-btn">
+                      ✕
+                    </button>
+                  </div>
+                ) : (
+                  <div className="image-placeholder">
+                    <span>Click icon to upload image</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Hidden file input */}
             <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Describe what you're looking for... (e.g., 'red dress', 'blue shirt', 'casual wear')"
-              className="search-input"
-              disabled={loading}
+              type="file"
+              accept="image/*"
+              onChange={handleImageSelect}
+              style={{ display: 'none' }}
+              id="image-upload"
             />
+
+            {/* Image upload icon */}
+            <button
+              type="button"
+              onClick={() => document.getElementById('image-upload').click()}
+              className={`upload-icon-btn ${searchMode === 'image' ? 'active' : ''}`}
+              title="Upload image for visual search"
+            >
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </button>
+
             <button
               type="submit"
               className="search-button"
-              disabled={loading || !query.trim()}
+              disabled={loading || (searchMode === 'text' && !query.trim()) || (searchMode === 'image' && !selectedImage)}
             >
                   {loading ? (
                     <div className="loading-spinner"></div>
@@ -73,7 +155,7 @@ function App() {
                       <svg className="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                       </svg>
-                      Search
+                      {searchMode === 'text' ? 'Search' : 'Find Similar'}
                     </>
                   )}
             </button>

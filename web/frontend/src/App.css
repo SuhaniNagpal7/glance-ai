@@ -87,6 +87,100 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+/* Image Search Components */
+.image-search-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px;
+}
+
+.image-placeholder {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.image-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 120px;
+  height: 52px;
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.clear-image-btn {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.clear-image-btn:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.1);
+}
+
+.upload-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-icon-btn:hover {
+  background: var(--color-accent);
+  color: white;
+  transform: scale(1.05);
+}
+
+.upload-icon-btn.active {
+  background: var(--color-accent);
+  color: white;
+}
+
+.upload-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
 .search-container:focus-within {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-md);
@@ -263,6 +357,15 @@ body {
   .search-container {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .image-search-container {
+    width: 100%;
+  }
+
+  .upload-icon-btn {
+    width: 100%;
+    height: 48px;
   }
 
   .search-button {
