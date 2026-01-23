@@ -20,12 +20,8 @@ class FashionSearchEngine:
                  unified_embeddings_path: str = "data/processed/unified_embeddings.npy",
                  metadata_path: str = "data/processed/metadata.json",
 
-                 # Re-ranker weights
-                 fashion_weight: float = 0.40,
-                 style_weight: float = 0.10,  # ENABLED for style queries
-                 scene_weight: float = 0.15,  # Increased for scene queries
-                 color_weight: float = 0.20,
-                 garment_weight: float = 0.15,
+                 # Re-ranker settings (dynamic weighting, no Fashion-CLIP)
+                 dynamic_weighting: bool = True,
 
                  # Formatter settings
                  max_garments_display: int = 3,
@@ -42,11 +38,7 @@ class FashionSearchEngine:
             index_path: Path to fashion-only FAISS index file
             unified_embeddings_path: Path to unified embeddings numpy file
             metadata_path: Path to metadata JSON file
-            fashion_weight: Weight for Fashion-CLIP similarity
-            style_weight: Weight for style similarity
-            scene_weight: Weight for scene similarity
-            color_weight: Weight for color similarity
-            garment_weight: Weight for garment similarity
+            dynamic_weighting: Whether to use dynamic weighting (no Fashion-CLIP in re-ranking)
             max_garments_display: Max garments to display in results
             max_colors_display: Max colors to display in results
             default_top_k_candidates: Default candidates for re-ranking
@@ -68,11 +60,7 @@ class FashionSearchEngine:
         )
 
         self.reranker = FashionReRanker(
-            fashion_weight=fashion_weight,
-            style_weight=style_weight,
-            scene_weight=scene_weight,
-            color_weight=color_weight,
-            garment_weight=garment_weight
+            dynamic_weighting=True     # Enable smart dynamic weighting (no Fashion-CLIP)
         )
 
         self.formatter = ResultFormatter(
@@ -83,7 +71,8 @@ class FashionSearchEngine:
         if self.verbose:
             print("✅ Fashion Search Engine ready!")
             print(f"   Indexed images: {self.retriever.get_image_count()}")
-            print(f"   Re-ranker weights: {self.reranker.get_weights()}")
+            print(f"   Dynamic re-ranking: ENABLED")
+            print(f"   Fashion-CLIP: Used only for initial retrieval")
 
     def search(self,
                query: str,
@@ -160,8 +149,16 @@ class FashionSearchEngine:
             original_weights = self.reranker.get_weights()
             self.reranker.set_weights(**reranker_weights)
 
-        # Pass embeddings cache for scene/style similarity
-        reranked = self.reranker.rerank(query, candidates, embeddings_cache=self.retriever.unified_embeddings)
+        # Parse query attributes for reranker
+        query_attrs_dict = None
+        if query_attributes:
+            # query_attributes is already a QueryAttributes object, convert to dict
+            query_attrs_dict = query_attributes.__dict__
+
+        # Pass embeddings cache and query attributes for scene/style similarity
+        reranked = self.reranker.rerank(query, candidates,
+                                       embeddings_cache=self.retriever.unified_embeddings,
+                                       query_attributes=query_attrs_dict)
 
         # Restore original weights
         if reranker_weights:
@@ -195,11 +192,12 @@ class FashionSearchEngine:
                 'engine_version': '1.0.0',
                 'components': {
                     'retriever': 'Fashion-CLIP + FAISS',
-                    'reranker': 'Multi-attribute weighted fusion',
+                    'reranker': 'Dynamic multi-attribute fusion (no Fashion-CLIP)',
                     'formatter': 'Explanation generator',
                     'query_processor': 'Fashion Query Processor'
                 },
-                'weights_used': self.reranker.get_weights(),
+                'dynamic_weighting': True,
+                'fashion_clip_in_reranking': False,
                 'index_info': self.retriever.get_index_info()
             }
         }

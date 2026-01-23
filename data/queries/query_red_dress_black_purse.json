@@ -1,0 +1,32 @@
+{
+  "query": "red dress black purse",
+  "colors": [
+    "red",
+    "black"
+  ],
+  "garments": [
+    "dress",
+    "bag"
+  ],
+  "color_garment_pairs": [
+    {
+      "color": "red",
+      "garment": "dress",
+      "phrase": "red dress"
+    },
+    {
+      "color": "black",
+      "garment": "bag",
+      "phrase": "black purse"
+    }
+  ],
+  "scenes": [],
+  "styles": [],
+  "confidence_scores": {
+    "colors": 0.7999999999999999,
+    "garments": 0.9,
+    "color_garment_pairs": 0.9,
+    "scenes": 0.0,
+    "styles": 0.0
+  }
+}

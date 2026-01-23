@@ -9,44 +9,36 @@ from typing import List, Dict, Optional
 
 
 class FashionReRanker:
-    """Multi-attribute re-ranker with weighted fusion scoring for fashion queries."""
+    """Smart multi-attribute re-ranker with dynamic weighting based on query content."""
 
     def __init__(self,
-                 fashion_weight: float = 0.40,
-                 color_weight: float = 0.15,
-                 garment_weight: float = 0.20,
-                 scene_weight: float = 0.15,
-                 style_weight: float = 0.10):
+                 base_fashion_weight: float = 0.30,
+                 dynamic_weighting: bool = True):
         """
-        Initialize re-ranker with configurable attribute weights.
+        Initialize smart re-ranker with dynamic weighting.
 
         Args:
-            fashion_weight: Weight for Fashion-CLIP similarity
-            color_weight: Weight for color matching
-            garment_weight: Weight for garment matching
-            scene_weight: Weight for scene matching
-            style_weight: Weight for style matching
+            base_fashion_weight: Base weight for Fashion-CLIP (always present)
+            dynamic_weighting: Whether to dynamically adjust weights based on query
         """
-        total_weight = fashion_weight + color_weight + garment_weight + scene_weight + style_weight
-        if abs(total_weight - 1.0) > 1e-6:
-            raise ValueError(f"Weights must sum to 1.0, got {total_weight}")
+        # No base_fashion_weight since Fashion-CLIP is excluded from re-ranking
+        self.dynamic_weighting = dynamic_weighting
 
+        # Initialize with zero weights (will be set by dynamic weighting)
         self.weights = {
-            'fashion': fashion_weight,
-            'color': color_weight,
-            'garment': garment_weight,
-            'scene': scene_weight,
-            'style': style_weight
+            'fashion': 0.0,  # No Fashion-CLIP in re-ranking
+            'color': 0.0,
+            'garment': 0.0,
+            'color_garment_pairs': 0.0,
+            'scene': 0.0,
+            'style': 0.0
         }
 
-        print(f"✅ Re-ranker initialized with OPTIMIZED weights:")
-        print(f"   Fashion-CLIP: {fashion_weight:.2f}")
-        print(f"   Color:        {color_weight:.2f}")
-        print(f"   Garment:      {garment_weight:.2f}")
-        print(f"   Scene:        {scene_weight:.2f}")
-        print(f"   Style:        {style_weight:.2f}")
+        print(f"✅ Smart Re-ranker initialized:")
+        print(f"   Dynamic weighting: ENABLED")
+        print(f"   Fashion-CLIP: EXCLUDED from re-ranking (already used for initial retrieval)")
 
-    def rerank(self, query: str, candidates: List[Dict], embeddings_cache: Optional[np.ndarray] = None) -> List[Dict]:
+    def rerank(self, query: str, candidates: List[Dict], embeddings_cache: Optional[np.ndarray] = None, query_attributes: Optional[Dict] = None) -> List[Dict]:
         """
         Re-rank candidates using weighted multi-attribute similarity fusion.
 
@@ -54,52 +46,71 @@ class FashionReRanker:
             query: Search query for attribute extraction
             candidates: Candidate results from initial retrieval
             embeddings_cache: Optional embeddings for scene/style similarity
+            query_attributes: Pre-processed query attributes (if available)
 
         Returns:
             Re-ranked candidates sorted by final score
         """
         if not candidates:
             return candidates
-        
+
         # Cache embeddings for scene/style similarity computation
         if embeddings_cache is not None:
             self._embeddings_cache = embeddings_cache
 
         # Pre-compute query embeddings for efficiency
         query_embeddings = self._get_query_embeddings(query)
-        
-        # Extract query attributes
-        query_attrs = self._extract_query_attributes(query)
+
+        # Use provided query attributes or extract them
+        if query_attributes:
+            query_attrs = query_attributes
+        else:
+            query_attrs = self._extract_query_attributes(query)
+
+        # Calculate dynamic weights based on query content
+        if self.dynamic_weighting:
+            dynamic_weights = self._calculate_dynamic_weights(query_attrs, query_embeddings)
+            # Override static weights with dynamic ones
+            original_weights = self.weights.copy()
+            self.weights = dynamic_weights
 
         reranked_candidates = []
 
         for candidate in candidates:
-            # Start with original Fashion-CLIP similarity
+            # Start with zero scores (no Fashion-CLIP in re-ranking)
             scores = {
-                'fashion': candidate['similarity'],
+                'fashion': 0.0,  # Not used in re-ranking
                 'color': 0.0,
                 'garment': 0.0,
+                'color_garment_pairs': 0.0,
                 'scene': 0.0,
                 'style': 0.0
             }
 
-            # Compute additional attribute similarities
+            # Compute color-garment pair similarity (highest priority)
+            if self.weights.get('color_garment_pairs', 0) > 0:
+                scores['color_garment_pairs'] = self._compute_color_garment_pair_similarity(
+                    query_attrs.get('color_garment_pairs', []),
+                    candidate
+                )
+
+            # Compute individual attribute similarities
             scores['color'] = self._compute_color_similarity(
-                query_attrs['colors'], 
+                query_attrs['colors'],
                 candidate
             )
             scores['garment'] = self._compute_garment_similarity(
-                query_attrs['garments'], 
+                query_attrs['garments'],
                 candidate
             )
             scores['scene'] = self._compute_scene_similarity(
-                query_embeddings['scene'], 
+                query_embeddings['scene'],
                 candidate
             )
-            
+
             if self.weights['style'] > 0:
                 scores['style'] = self._compute_style_similarity(
-                    query_embeddings['style'], 
+                    query_embeddings['style'],
                     candidate
                 )
 
@@ -117,6 +128,10 @@ class FashionReRanker:
             reranked_result['query_attributes'] = query_attrs  # For debugging
 
             reranked_candidates.append(reranked_result)
+
+        # Restore original weights if they were dynamically changed
+        if self.dynamic_weighting:
+            self.weights = original_weights
 
         # Sort by re-ranked score (descending)
         reranked_candidates.sort(key=lambda x: x['rerank_score'], reverse=True)
@@ -393,6 +408,176 @@ class FashionReRanker:
             
         except Exception as e:
             return 0.5
+
+    def _compute_color_garment_pair_similarity(
+        self,
+        query_pairs: List[Dict[str, str]],
+        candidate: Dict
+    ) -> float:
+        """
+        Compute color-garment pair similarity with HIGHEST priority.
+
+        This checks for exact matches like "red dress" where both color and garment match.
+        Much more specific than individual color/garment matching.
+
+        Args:
+            query_pairs: List of {'color': str, 'garment': str, 'phrase': str}
+            candidate: Candidate result with metadata
+
+        Returns:
+            Score between 0 and 1 (1.0 = perfect match for all pairs)
+        """
+        if not query_pairs:
+            return 0.0
+
+        # Extract candidate garments with colors
+        metadata = candidate.get('metadata', {})
+        candidate_garments_colors = metadata.get('garments_with_colors', [])
+
+        if not candidate_garments_colors:
+            return 0.0
+
+        # Check each query pair against candidate garments
+        matches = 0
+        total_pairs = len(query_pairs)
+
+        for query_pair in query_pairs:
+            query_color = query_pair['color']
+            query_garment = query_pair['garment']
+
+            # Look for exact color-garment match in candidate
+            pair_matched = False
+            for candidate_item in candidate_garments_colors:
+                candidate_garment = candidate_item.get('garment', '').lower()
+                candidate_colors = []
+
+                # Get primary color
+                primary_color = candidate_item.get('primary_color', '').lower()
+                if primary_color and primary_color != 'unknown':
+                    candidate_colors.append(primary_color)
+
+                # Get all colors from the colors list
+                for color_info in candidate_item.get('colors', []):
+                    if isinstance(color_info, dict):
+                        color_name = color_info.get('name', '').lower()
+                        if color_name:
+                            candidate_colors.append(color_name)
+
+                # Check if this candidate garment matches the query garment
+                garment_match = False
+                for garment_synonym in [query_garment, f"{query_garment}s"]:  # Handle plural
+                    if garment_synonym in candidate_garment or candidate_garment in garment_synonym:
+                        garment_match = True
+                        break
+
+                # Check if any candidate color matches the query color
+                color_match = False
+                if garment_match:
+                    for candidate_color in candidate_colors:
+                        if query_color in candidate_color or candidate_color in query_color:
+                            color_match = True
+                            break
+
+                if garment_match and color_match:
+                    pair_matched = True
+                    break
+
+            if pair_matched:
+                matches += 1
+
+        # Return match ratio (perfect score if all pairs match)
+        similarity = matches / total_pairs if total_pairs > 0 else 0.0
+        return max(0.0, min(1.0, similarity))
+
+    def _calculate_dynamic_weights(self, query_attrs: Dict, query_embeddings: Dict) -> Dict[str, float]:
+        """
+        Calculate dynamic weights based on query content.
+
+        Smart weighting strategy:
+        - Color-garment PAIRS get highest priority (if present)
+        - Individual colors/garments get secondary priority
+        - Scene/style get contextual weights
+        - Fashion-CLIP always gets base weight
+
+        Args:
+            query_attrs: Extracted query attributes (colors, garments, etc.)
+            query_embeddings: Query embeddings for scene/style
+
+        Returns:
+            Dict of normalized weights summing to 1.0
+        """
+        weights = {}
+
+        # No base Fashion-CLIP weight - initial retrieval already filtered by Fashion-CLIP
+        weights['fashion'] = 0.0
+
+        # All weight (1.0) goes to dynamic attributes based on query content
+        remaining_weight = 1.0
+
+        # Priority 1: Color-Garment PAIRS (highest priority if present)
+        has_color_garment_pairs = len(query_attrs.get('color_garment_pairs', [])) > 0
+        has_individual_colors = len(query_attrs.get('colors', [])) > 0
+        has_individual_garments = len(query_attrs.get('garments', [])) > 0
+        has_scenes = len(query_attrs.get('scenes', [])) > 0
+        has_styles = len(query_attrs.get('styles', [])) > 0
+
+        active_attributes = []
+
+        if has_color_garment_pairs:
+            # If we have specific pairs like "blue tie", prioritize them heavily
+            active_attributes.append(('color_garment_pairs', 0.40))
+            # Still give some weight to individual matching as backup
+            if has_individual_colors:
+                active_attributes.append(('color', 0.10))
+            if has_individual_garments:
+                active_attributes.append(('garment', 0.10))
+        else:
+            # No pairs found - use smart hierarchy
+            if has_individual_garments and has_individual_colors:
+                # Both garments and colors present (like "blue tie")
+                # PRIORITY: Garments first (0.35), then colors (0.25)
+                active_attributes.append(('garment', 0.35))  # Higher priority for garments
+                active_attributes.append(('color', 0.25))    # Secondary priority for colors
+            elif has_individual_garments:
+                # Only garments (like "tie") - show garments primarily
+                active_attributes.append(('garment', 0.50))  # High priority for garment matching
+            elif has_individual_colors:
+                # Only colors (like "blue") - show color matching
+                active_attributes.append(('color', 0.50))    # High priority for color matching
+
+        # Contextual attributes (scene and style)
+        if has_scenes:
+            active_attributes.append(('scene', 0.15))
+        if has_styles:
+            active_attributes.append(('style', 0.15))
+
+        # If no specific attributes found, distribute remaining weight to scene/style
+        if not active_attributes:
+            # Query might be general like "fashion" or "outfit" - focus on style/scene
+            active_attributes = [('scene', 0.20), ('style', 0.20)]
+
+        # Normalize weights to sum to remaining_weight
+        total_active_weight = sum(weight for _, weight in active_attributes)
+        if total_active_weight > 0:
+            scale_factor = remaining_weight / total_active_weight
+            for attr, weight in active_attributes:
+                weights[attr] = weight * scale_factor
+        else:
+            # Fallback: distribute evenly
+            weights['color'] = remaining_weight * 0.2
+            weights['garment'] = remaining_weight * 0.2
+            weights['scene'] = remaining_weight * 0.3
+            weights['style'] = remaining_weight * 0.3
+
+        # Ensure all weights are set
+        for attr in ['color', 'garment', 'scene', 'style']:
+            if attr not in weights:
+                weights[attr] = 0.0
+
+        # Debug logging
+        print(f"🔄 Dynamic weights for query: {weights}")
+
+        return weights
 
     def get_weights(self) -> Dict[str, float]:
         """Get current scoring weights."""
