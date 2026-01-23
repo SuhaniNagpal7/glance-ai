@@ -13,27 +13,27 @@ from indexer.attributes import get_text_embedding, match_style_query, match_scen
 
 
 class FashionRetriever:
-    """FAISS-based retriever for fast candidate selection using unified embeddings."""
+    """FAISS-based retriever for fast candidate selection using fashion-only embeddings."""
 
     def __init__(self,
-                 index_path: str = "data/processed/unified.index",
-                 embeddings_path: str = "data/processed/unified_embeddings.npy",
+                 index_path: str = "data/processed/fashion.index",
+                 unified_embeddings_path: str = "data/processed/unified_embeddings.npy",
                  metadata_path: str = "data/processed/metadata.json"):
         """
         Initialize retriever with FAISS index, embeddings, and metadata.
 
         Args:
-            index_path: Path to FAISS index file
-            embeddings_path: Path to embeddings numpy file
+            index_path: Path to fashion-only FAISS index file
+            unified_embeddings_path: Path to unified embeddings for reranker access
             metadata_path: Path to metadata JSON file
         """
         self.index_path = index_path
-        self.embeddings_path = embeddings_path
+        self.unified_embeddings_path = unified_embeddings_path
         self.metadata_path = metadata_path
 
         # Load components
         self.index = self._load_index()
-        self.embeddings = self._load_embeddings()
+        self.unified_embeddings = self._load_unified_embeddings()
         self.metadata = self._load_metadata()
         self.image_paths = list(self.metadata.keys())
 
@@ -48,13 +48,13 @@ class FashionRetriever:
         print(f"Loaded FAISS index with {index.ntotal} vectors, dimension {index.d}")
         return index
 
-    def _load_embeddings(self) -> np.ndarray:
-        """Load embeddings array from file."""
-        if not os.path.exists(self.embeddings_path):
-            raise FileNotFoundError(f"Embeddings not found at {self.embeddings_path}")
+    def _load_unified_embeddings(self) -> np.ndarray:
+        """Load unified embeddings array from file (for reranker access)."""
+        if not os.path.exists(self.unified_embeddings_path):
+            raise FileNotFoundError(f"Unified embeddings not found at {self.unified_embeddings_path}")
 
-        embeddings = np.load(self.embeddings_path)
-        print(f"Loaded embeddings: shape {embeddings.shape}, dtype {embeddings.dtype}")
+        embeddings = np.load(self.unified_embeddings_path)
+        print(f"Loaded unified embeddings: shape {embeddings.shape}, dtype {embeddings.dtype}")
         return embeddings
 
     def _load_metadata(self) -> Dict:
@@ -82,13 +82,8 @@ class FashionRetriever:
         if not query or not isinstance(query, str):
             raise ValueError("Query must be a non-empty string")
 
-        # Generate unified query embedding (1536-dim: Fashion-CLIP + Style + Scene)
-        fashion_emb = get_text_embedding(query)
-        style_emb = match_style_query(query)  # For style matching
-        scene_emb = match_scene_query(query)  # For scene matching
-
-        # Concatenate to match unified embedding format
-        query_embedding = np.concatenate([fashion_emb, style_emb, scene_emb])
+        # Generate fashion-only query embedding (512-dim: Fashion-CLIP only)
+        query_embedding = get_text_embedding(query)
         query_embedding = query_embedding.astype(np.float32)
 
         # Ensure embedding is properly shaped for FAISS
@@ -131,8 +126,8 @@ class FashionRetriever:
             'total_images': len(self.image_paths),
             'embedding_dimension': self.index.d,
             'index_type': type(self.index).__name__,
-            'embeddings_shape': self.embeddings.shape,
-            'embeddings_dtype': str(self.embeddings.dtype)
+            'unified_embeddings_shape': self.unified_embeddings.shape,
+            'unified_embeddings_dtype': str(self.unified_embeddings.dtype)
         }
 
 

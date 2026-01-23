@@ -15,8 +15,8 @@ class FashionSearchEngine:
 
     def __init__(self,
                  # Retriever settings
-                 index_path: str = "data/processed/unified.index",
-                 embeddings_path: str = "data/processed/unified_embeddings.npy",
+                 index_path: str = "data/processed/fashion.index",
+                 unified_embeddings_path: str = "data/processed/unified_embeddings.npy",
                  metadata_path: str = "data/processed/metadata.json",
 
                  # Re-ranker weights
@@ -38,8 +38,8 @@ class FashionSearchEngine:
         Initialize complete search engine with all components.
 
         Args:
-            index_path: Path to FAISS index file
-            embeddings_path: Path to embeddings numpy file
+            index_path: Path to fashion-only FAISS index file
+            unified_embeddings_path: Path to unified embeddings numpy file
             metadata_path: Path to metadata JSON file
             fashion_weight: Weight for Fashion-CLIP similarity
             style_weight: Weight for style similarity
@@ -62,7 +62,7 @@ class FashionSearchEngine:
         # Initialize components
         self.retriever = FashionRetriever(
             index_path=index_path,
-            embeddings_path=embeddings_path,
+            unified_embeddings_path=unified_embeddings_path,
             metadata_path=metadata_path
         )
 
@@ -135,7 +135,7 @@ class FashionSearchEngine:
             self.reranker.set_weights(**reranker_weights)
 
         # Pass embeddings cache for scene/style similarity
-        reranked = self.reranker.rerank(query, candidates, embeddings_cache=self.retriever.embeddings)
+        reranked = self.reranker.rerank(query, candidates, embeddings_cache=self.retriever.unified_embeddings)
 
         # Restore original weights
         if reranker_weights:

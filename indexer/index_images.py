@@ -406,7 +406,12 @@ class ImageIndexer:
 
         # Save unified numpy array
         np.save(os.path.join(output_dir, "unified_embeddings.npy"), unified_array)
-        
+
+        # Save individual embeddings for separate retrieval
+        np.save(os.path.join(output_dir, "fashionclip_embeddings.npy"), fashionclip_array)
+        np.save(os.path.join(output_dir, "style_embeddings.npy"), style_array)
+        np.save(os.path.join(output_dir, "scene_embeddings.npy"), scene_array)
+ 
         # Save metadata
         with open(os.path.join(output_dir, "metadata.json"), 'w') as f:
             json.dump(metadata_dict, f, indent=2)

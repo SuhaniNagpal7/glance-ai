@@ -1078,9 +1078,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
       "camel",
       "salmon",
+      "black",
       "red"
     ],
     "garments_with_colors": [
@@ -2241,8 +2241,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "sage",
-      "charcoal"
+      "charcoal",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -3342,8 +3342,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -4449,11 +4449,11 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "black",
       "sky blue",
-      "black"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -5734,8 +5734,8 @@
       "jeans"
     ],
     "all_colors": [
-      "teal",
-      "charcoal"
+      "charcoal",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -8061,10 +8061,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -9243,7 +9243,7 @@
               61,
               45
             ],
-            "percentage": 100.0
+            "percentage": 99.99999999999999
           }
         ]
       }
@@ -10284,8 +10284,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "camel",
-      "charcoal"
+      "charcoal",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -11384,8 +11384,8 @@
       "shirt jacket"
     ],
     "all_colors": [
-      "camel",
-      "charcoal"
+      "charcoal",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -12456,10 +12456,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
       "salmon",
-      "red",
-      "tan"
+      "tan",
+      "black",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -13589,9 +13589,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -14696,9 +14696,9 @@
       "glasses"
     ],
     "all_colors": [
+      "black",
       "burgundy",
       "gray",
-      "black",
       "red"
     ],
     "garments_with_colors": [
@@ -15956,11 +15956,11 @@
       "blouse sweater"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "black",
-      "lilac"
+      "lilac",
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -16070,7 +16070,7 @@
               136,
               159
             ],
-            "percentage": 51.4415021062687
+            "percentage": 51.44776610238502
           },
           {
             "name": "black",
@@ -16079,7 +16079,7 @@
               29,
               36
             ],
-            "percentage": 48.55849789373131
+            "percentage": 48.55223389761498
           }
         ]
       },
@@ -18372,9 +18372,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -19504,9 +19504,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
       "royal blue",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -20609,9 +20609,9 @@
       "scarf"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -21806,9 +21806,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -23061,8 +23061,8 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -24251,8 +24251,8 @@
       "shorts"
     ],
     "all_colors": [
-      "sage",
-      "coffee"
+      "coffee",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -25328,10 +25328,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -27681,9 +27681,9 @@
       "shoes sneakers"
     ],
     "all_colors": [
+      "gray",
       "black",
-      "coffee",
-      "gray"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -28783,8 +28783,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -30918,9 +30918,9 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -32020,8 +32020,8 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -33121,9 +33121,9 @@
       "t - shirt dress"
     ],
     "all_colors": [
-      "black",
       "gray",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -34223,10 +34223,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "plum",
       "coffee",
-      "tan"
+      "tan",
+      "black",
+      "plum"
     ],
     "garments_with_colors": [
       {
@@ -35327,9 +35327,9 @@
       "skirt"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "gray",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -36510,7 +36510,7 @@
               51,
               56
             ],
-            "percentage": 66.42846046294858
+            "percentage": 66.43156750038838
           },
           {
             "name": "silver",
@@ -36519,7 +36519,7 @@
               192,
               187
             ],
-            "percentage": 33.57153953705142
+            "percentage": 33.568432499611625
           }
         ]
       }
@@ -39698,10 +39698,10 @@
       "bag"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -40891,8 +40891,8 @@
       "t - shirt cardigan"
     ],
     "all_colors": [
-      "black",
-      "khaki"
+      "khaki",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -41993,9 +41993,9 @@
       "jeans"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -44226,8 +44226,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "brown",
-      "silver"
+      "silver",
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -45328,9 +45328,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
       "pink",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -46460,8 +46460,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "salmon"
+      "salmon",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -47566,10 +47566,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "black",
+      "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -48826,8 +48826,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -50107,8 +50107,8 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -51209,9 +51209,9 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "black",
       "pink",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -53378,10 +53378,10 @@
       "skirt"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "gray",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -54573,8 +54573,8 @@
       "dress"
     ],
     "all_colors": [
-      "apricot",
       "tan",
+      "apricot",
       "camel",
       "coffee",
       "emerald"
@@ -55744,14 +55744,14 @@
       "bag"
     ],
     "all_colors": [
+      "steel blue",
       "sage",
-      "olive",
-      "salmon",
       "red",
       "charcoal",
+      "salmon",
+      "olive",
       "camel",
-      "coffee",
-      "steel blue"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -55951,7 +55951,7 @@
               54,
               58
             ],
-            "percentage": 58.7991718426501
+            "percentage": 58.77579643358044
           },
           {
             "name": "camel",
@@ -55960,7 +55960,7 @@
               126,
               76
             ],
-            "percentage": 41.200828157349896
+            "percentage": 41.224203566419554
           }
         ]
       },
@@ -57064,9 +57064,9 @@
     ],
     "all_colors": [
       "white",
+      "charcoal",
       "cherry",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -58226,10 +58226,10 @@
       "shorts"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -59332,10 +59332,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "apricot",
+      "charcoal",
       "steel blue",
       "tan",
-      "charcoal"
+      "apricot"
     ],
     "garments_with_colors": [
       {
@@ -60550,12 +60550,12 @@
       "coat card"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "sky blue",
+      "steel blue",
       "black",
-      "steel blue"
+      "sky blue",
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -61055,7 +61055,7 @@
               64,
               86
             ],
-            "percentage": 85.16139114128453
+            "percentage": 85.15618217491709
           },
           {
             "name": "gray",
@@ -61064,7 +61064,7 @@
               160,
               185
             ],
-            "percentage": 14.83860885871547
+            "percentage": 14.843817825082908
           }
         ]
       },
@@ -62405,10 +62405,10 @@
       "skirt"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "steel blue",
-      "lilac",
-      "silver"
+      "black",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -63516,10 +63516,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
-      "coffee",
+      "charcoal",
       "tan",
-      "charcoal"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -63689,7 +63689,7 @@
               154,
               147
             ],
-            "percentage": 66.16262437322183
+            "percentage": 66.17205551800562
           },
           {
             "name": "coffee",
@@ -63698,7 +63698,7 @@
               54,
               45
             ],
-            "percentage": 33.83737562677817
+            "percentage": 33.82794448199437
           }
         ]
       },
@@ -64863,10 +64863,10 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -66086,8 +66086,8 @@
       "sneakers"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -68288,8 +68288,8 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -69396,10 +69396,10 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -70709,8 +70709,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -71811,10 +71811,10 @@
       "pants trousers"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "sage",
       "coffee",
-      "charcoal"
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -72947,9 +72947,9 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -74139,9 +74139,9 @@
       "jacket"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "salmon",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -75242,9 +75242,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -76378,9 +76378,9 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
+      "charcoal",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -77569,8 +77569,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -78641,8 +78641,8 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "coffee",
-      "charcoal"
+      "charcoal",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -78683,7 +78683,7 @@
               101,
               117
             ],
-            "percentage": 76.32902298850574
+            "percentage": 76.35057471264368
           },
           {
             "name": "coffee",
@@ -78692,7 +78692,7 @@
               78,
               66
             ],
-            "percentage": 23.670977011494255
+            "percentage": 23.649425287356323
           }
         ]
       },
@@ -81924,8 +81924,8 @@
       "dress"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -82997,9 +82997,9 @@
       "pants"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -84164,10 +84164,10 @@
       "shoes"
     ],
     "all_colors": [
+      "charcoal",
       "burgundy",
-      "coffee",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -85423,10 +85423,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -86711,10 +86711,10 @@
       "bag"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "camel",
-      "charcoal"
+      "charcoal",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -86764,7 +86764,7 @@
               92,
               74
             ],
-            "percentage": 66.28016295832028
+            "percentage": 66.35403142767605
           },
           {
             "name": "black",
@@ -86773,7 +86773,7 @@
               31,
               29
             ],
-            "percentage": 33.719837041679725
+            "percentage": 33.645968572323945
           }
         ]
       },
@@ -87966,8 +87966,8 @@
     ],
     "all_colors": [
       "charcoal",
-      "teal",
-      "gray"
+      "gray",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -89097,10 +89097,10 @@
       "sneakers"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "coffee",
       "pearl",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -90202,8 +90202,8 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -92499,10 +92499,10 @@
       "bag"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
+      "charcoal",
       "salmon",
-      "charcoal"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -93725,9 +93725,9 @@
       "blouse"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "coffee",
-      "camel"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -94917,9 +94917,9 @@
       "dress"
     ],
     "all_colors": [
+      "gray",
       "black",
-      "coffee",
-      "gray"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -96023,9 +96023,9 @@
       "blouse sweater"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -97248,8 +97248,8 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -98441,11 +98441,11 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "black",
       "sky blue",
-      "black"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -99606,9 +99606,9 @@
       "pants shorts"
     ],
     "all_colors": [
-      "gray",
+      "charcoal",
       "tan",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -100738,8 +100738,8 @@
       "coat cardigan"
     ],
     "all_colors": [
-      "cherry",
-      "silver"
+      "silver",
+      "cherry"
     ],
     "garments_with_colors": [
       {
@@ -101843,10 +101843,10 @@
       "coat"
     ],
     "all_colors": [
-      "camel",
-      "sage",
+      "charcoal",
       "gray",
-      "charcoal"
+      "camel",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -103067,10 +103067,10 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "pink",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -104201,10 +104201,10 @@
       "scarf"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "steel blue",
-      "gray"
+      "black",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -105333,8 +105333,8 @@
       "hat"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -106405,9 +106405,9 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -108577,9 +108577,9 @@
       "coat blazer"
     ],
     "all_colors": [
-      "silver",
       "tan",
       "charcoal",
+      "silver",
       "black",
       "coffee"
     ],
@@ -113166,9 +113166,9 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -114272,9 +114272,9 @@
       "hat"
     ],
     "all_colors": [
-      "silver",
       "tan",
       "charcoal",
+      "silver",
       "camel",
       "coffee"
     ],
@@ -115499,9 +115499,9 @@
       "blouse sweater hoodie"
     ],
     "all_colors": [
-      "black",
+      "camel",
       "gray",
-      "camel"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -115641,7 +115641,7 @@
               31,
               29
             ],
-            "percentage": 65.3916615777494
+            "percentage": 65.3888858046966
           },
           {
             "name": "gray",
@@ -115650,7 +115650,7 @@
               137,
               122
             ],
-            "percentage": 34.6083384222506
+            "percentage": 34.611114195303394
           }
         ]
       }
@@ -116692,9 +116692,9 @@
       "jeans"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "tan",
-      "charcoal"
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -117823,8 +117823,8 @@
       "dress"
     ],
     "all_colors": [
-      "pearl",
-      "charcoal"
+      "charcoal",
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -118894,8 +118894,8 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -121085,10 +121085,10 @@
       "hoodie"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -122433,9 +122433,9 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -123684,8 +123684,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "indigo"
+      "indigo",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -124755,9 +124755,9 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -125859,8 +125859,8 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -127021,10 +127021,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -128155,8 +128155,8 @@
     ],
     "all_colors": [
       "camel",
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -129256,9 +129256,9 @@
       "hat cap"
     ],
     "all_colors": [
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -131494,10 +131494,10 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -133900,10 +133900,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -137842,11 +137842,11 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "gray",
+      "steel blue",
       "charcoal",
+      "gray",
       "black",
-      "coffee",
-      "steel blue"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -139095,8 +139095,8 @@
       "bag"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -140167,8 +140167,8 @@
       "jumps coat cardigan"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -141299,8 +141299,8 @@
       "shirt blouse sweater"
     ],
     "all_colors": [
-      "plum",
       "teal",
+      "plum",
       "lilac"
     ],
     "garments_with_colors": [
@@ -142430,8 +142430,8 @@
       "dress"
     ],
     "all_colors": [
-      "camel",
-      "indigo"
+      "indigo",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -143500,8 +143500,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -144574,8 +144574,8 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -147940,9 +147940,9 @@
       "sweater"
     ],
     "all_colors": [
-      "red",
+      "gray",
       "coffee",
-      "gray"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -150231,8 +150231,8 @@
       "shirt t - shirt blouse"
     ],
     "all_colors": [
-      "red",
-      "tan"
+      "tan",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -151303,10 +151303,10 @@
       "jacket"
     ],
     "all_colors": [
-      "burgundy",
-      "coffee",
+      "gray",
       "black",
-      "gray"
+      "burgundy",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -152441,12 +152441,12 @@
       "blouse sweater"
     ],
     "all_colors": [
-      "teal",
-      "gray",
-      "silver",
       "tan",
       "sky blue",
-      "camel"
+      "teal",
+      "camel",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -153698,9 +153698,9 @@
       "pants trousers shorts"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -153750,7 +153750,7 @@
               41,
               59
             ],
-            "percentage": 75.98320340597601
+            "percentage": 75.97931530550748
           },
           {
             "name": "gray",
@@ -153759,7 +153759,7 @@
               127,
               117
             ],
-            "percentage": 24.01679659402399
+            "percentage": 24.020684694492505
           }
         ]
       },
@@ -154860,9 +154860,9 @@
       "shoes"
     ],
     "all_colors": [
+      "black",
       "burgundy",
-      "tan",
-      "black"
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -155965,10 +155965,10 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
       "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -157159,8 +157159,8 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -158259,8 +158259,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -159333,12 +159333,12 @@
       "shoes"
     ],
     "all_colors": [
-      "silver",
+      "apricot",
       "tan",
       "charcoal",
+      "silver",
       "black",
-      "coffee",
-      "apricot"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -160527,8 +160527,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -161599,9 +161599,9 @@
       "pants"
     ],
     "all_colors": [
+      "charcoal",
       "peach",
-      "tan",
-      "charcoal"
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -162732,8 +162732,8 @@
       "hoodie"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -163867,10 +163867,10 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "coffee",
-      "charcoal"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -166132,11 +166132,11 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "lilac",
-      "khaki"
+      "charcoal",
+      "khaki",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -167475,8 +167475,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -168554,10 +168554,10 @@
       "jumpsuit coat blazer cardigan"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
       "camel",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -173102,8 +173102,8 @@
       "pants jeans"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -174173,8 +174173,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "red",
-      "tan"
+      "tan",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -175274,9 +175274,9 @@
       "glasses"
     ],
     "all_colors": [
-      "black",
       "gray",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -176375,8 +176375,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -177447,9 +177447,9 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "pink",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -178587,12 +178587,12 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "salmon",
       "tan",
       "charcoal",
-      "black",
+      "salmon",
       "camel",
+      "gray",
+      "black",
       "coffee"
     ],
     "garments_with_colors": [
@@ -178721,7 +178721,7 @@
         "confidence": 0.3730825185775757,
         "primary_color": "charcoal",
         "primary_rgb": [
-          37,
+          36,
           38,
           49
         ],
@@ -178729,20 +178729,20 @@
           {
             "name": "charcoal",
             "rgb": [
-              37,
+              36,
               38,
               49
             ],
-            "percentage": 65.57557687321753
+            "percentage": 65.5399274047187
           },
           {
             "name": "gray",
             "rgb": [
-              146,
+              145,
               152,
               165
             ],
-            "percentage": 34.42442312678247
+            "percentage": 34.460072595281304
           }
         ]
       },
@@ -179933,10 +179933,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -181035,8 +181035,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -182106,8 +182106,8 @@
       "bag"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -184344,11 +184344,11 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
       "camel",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -184519,7 +184519,7 @@
               44,
               62
             ],
-            "percentage": 64.63047597815182
+            "percentage": 64.61747111061568
           },
           {
             "name": "camel",
@@ -184528,7 +184528,7 @@
               144,
               123
             ],
-            "percentage": 35.36952402184818
+            "percentage": 35.38252888938431
           }
         ]
       },
@@ -185602,9 +185602,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -186799,10 +186799,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "pink",
       "charcoal",
-      "silver"
+      "silver",
+      "pink",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -188053,8 +188053,8 @@
       "shirt blouse"
     ],
     "all_colors": [
-      "apricot",
-      "salmon"
+      "salmon",
+      "apricot"
     ],
     "garments_with_colors": [
       {
@@ -189185,10 +189185,10 @@
       "jeans"
     ],
     "all_colors": [
-      "camel",
-      "tan",
       "white",
-      "silver"
+      "silver",
+      "tan",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -190326,11 +190326,11 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "salmon",
-      "charcoal",
-      "camel",
       "black",
+      "charcoal",
+      "salmon",
+      "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -192704,8 +192704,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -193776,9 +193776,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
+      "gray",
+      "black",
       "silver"
     ],
     "garments_with_colors": [
@@ -194912,10 +194912,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -196109,11 +196109,11 @@
       "t - shirt"
     ],
     "all_colors": [
+      "lilac",
+      "white",
       "rose",
       "silver",
-      "white",
-      "coffee",
-      "lilac"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -197333,8 +197333,8 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -198435,9 +198435,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -199567,8 +199567,8 @@
       "coat"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -201705,9 +201705,9 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -202898,10 +202898,10 @@
       "shoes sneakers"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "brown",
       "coffee",
-      "charcoal"
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -205167,8 +205167,8 @@
     ],
     "all_colors": [
       "charcoal",
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -206359,9 +206359,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -209693,10 +209693,10 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -210802,9 +210802,9 @@
       "jeans"
     ],
     "all_colors": [
+      "charcoal",
       "gray",
       "teal",
-      "charcoal",
       "silver"
     ],
     "garments_with_colors": [
@@ -210975,16 +210975,16 @@
               197,
               203
             ],
-            "percentage": 68.67004500513838
+            "percentage": 68.68894480078434
           },
           {
             "name": "charcoal",
             "rgb": [
               45,
-              65,
+              64,
               62
             ],
-            "percentage": 31.32995499486162
+            "percentage": 31.31105519921566
           }
         ]
       },
@@ -212084,8 +212084,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -213154,8 +213154,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -214227,10 +214227,10 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -215390,10 +215390,10 @@
       "shorts"
     ],
     "all_colors": [
-      "camel",
+      "silver",
       "gray",
       "black",
-      "silver"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -216502,10 +216502,10 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "black",
+      "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -217879,9 +217879,9 @@
       "jeans"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -219070,8 +219070,8 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -220141,9 +220141,9 @@
       "dress"
     ],
     "all_colors": [
-      "black",
       "camel",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -221243,8 +221243,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -223414,8 +223414,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "teal",
       "charcoal",
+      "teal",
       "sky blue"
     ],
     "garments_with_colors": [
@@ -224515,8 +224515,8 @@
       "dress"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -226726,9 +226726,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
       "camel",
+      "gray",
       "black",
       "coffee"
     ],
@@ -226858,19 +226858,19 @@
         "confidence": 0.3602171242237091,
         "primary_color": "gray",
         "primary_rgb": [
-          146,
+          145,
           148,
-          140
+          139
         ],
         "colors": [
           {
             "name": "gray",
             "rgb": [
-              146,
+              145,
               148,
-              140
+              139
             ],
-            "percentage": 69.09230583840453
+            "percentage": 69.1661143580165
           },
           {
             "name": "charcoal",
@@ -226879,7 +226879,7 @@
               47,
               50
             ],
-            "percentage": 30.907694161595465
+            "percentage": 30.83388564198349
           }
         ]
       },
@@ -228071,8 +228071,8 @@
       "coat cardigan"
     ],
     "all_colors": [
-      "brown",
-      "charcoal"
+      "charcoal",
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -229203,9 +229203,9 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -231370,9 +231370,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
+      "gray",
+      "black",
       "silver"
     ],
     "garments_with_colors": [
@@ -233537,9 +233537,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "camel",
       "gray",
-      "camel"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -234640,8 +234640,8 @@
       "blouse sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -236840,8 +236840,8 @@
       "dress"
     ],
     "all_colors": [
-      "camel",
-      "silver"
+      "silver",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -237912,8 +237912,8 @@
     ],
     "all_colors": [
       "white",
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -239020,10 +239020,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -240343,9 +240343,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
+      "gray",
+      "black",
       "silver"
     ],
     "garments_with_colors": [
@@ -241748,9 +241748,9 @@
       "jeans"
     ],
     "all_colors": [
+      "charcoal",
       "burgundy",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -243996,11 +243996,11 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "camel",
       "black",
+      "charcoal",
+      "silver",
+      "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -245577,8 +245577,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -245688,7 +245688,7 @@
               145,
               152
             ],
-            "percentage": 55.306766359104884
+            "percentage": 55.30278926715453
           },
           {
             "name": "charcoal",
@@ -245697,7 +245697,7 @@
               47,
               48
             ],
-            "percentage": 44.69323364089511
+            "percentage": 44.69721073284548
           }
         ]
       },
@@ -246830,9 +246830,9 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -247993,8 +247993,8 @@
       "dress"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -249075,12 +249075,12 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
-      "charcoal",
+      "steel blue",
       "sky blue",
+      "charcoal",
+      "gray",
       "black",
-      "coffee",
-      "steel blue"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -249340,7 +249340,7 @@
               48,
               58
             ],
-            "percentage": 72.91276522985231
+            "percentage": 72.91439365565307
           },
           {
             "name": "gray",
@@ -249349,7 +249349,7 @@
               131,
               147
             ],
-            "percentage": 27.0872347701477
+            "percentage": 27.085606344346917
           }
         ]
       },
@@ -250512,8 +250512,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -251673,8 +251673,8 @@
       "pants"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -252775,10 +252775,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
       "camel",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -253913,9 +253913,9 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -255171,9 +255171,9 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -256457,8 +256457,8 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -259814,8 +259814,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "lilac",
-      "silver"
+      "silver",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -260928,10 +260928,10 @@
       "dress"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "coffee",
       "black",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -262056,9 +262056,9 @@
       "sneakers"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -263283,10 +263283,10 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "brown",
       "charcoal",
+      "brown",
+      "silver",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -264543,9 +264543,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -265828,9 +265828,9 @@
       "pants shorts"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -266960,8 +266960,8 @@
       "scarf"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -268063,9 +268063,9 @@
       "jumpsuit"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "pearl",
-      "charcoal"
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -269225,8 +269225,8 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -270327,8 +270327,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -271458,9 +271458,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "black",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -273662,9 +273662,9 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -274793,8 +274793,8 @@
       "dress"
     ],
     "all_colors": [
-      "burgundy",
-      "gray"
+      "gray",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -275869,10 +275869,10 @@
     ],
     "all_colors": [
       "sage",
-      "gray",
-      "silver",
       "charcoal",
-      "camel"
+      "silver",
+      "camel",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -277092,8 +277092,8 @@
       "cardigan"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -278203,10 +278203,10 @@
       "shoes"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -279607,9 +279607,9 @@
       "cap"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -280739,10 +280739,10 @@
       "shorts"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
       "pearl",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -281845,10 +281845,10 @@
       "bag"
     ],
     "all_colors": [
-      "black",
-      "burgundy",
+      "charcoal",
       "silver",
-      "charcoal"
+      "burgundy",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -283042,9 +283042,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -284269,9 +284269,9 @@
       "shirt t - shirt"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -286554,8 +286554,8 @@
       "dress"
     ],
     "all_colors": [
-      "lime",
-      "khaki"
+      "khaki",
+      "lime"
     ],
     "garments_with_colors": [
       {
@@ -287624,8 +287624,8 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -288696,10 +288696,10 @@
       "skirt"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "tan",
-      "charcoal"
+      "black",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -291012,14 +291012,14 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
+      "steel blue",
+      "black",
+      "sky blue",
+      "charcoal",
       "silver",
       "indigo",
-      "charcoal",
-      "sky blue",
-      "black",
-      "coffee",
-      "steel blue"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -292679,8 +292679,8 @@
       "hoodie jacket"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -293755,9 +293755,9 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -296107,8 +296107,8 @@
       "dress"
     ],
     "all_colors": [
-      "red",
-      "camel"
+      "camel",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -297184,9 +297184,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -298468,9 +298468,9 @@
       "skirt"
     ],
     "all_colors": [
-      "pearl",
       "charcoal",
-      "silver"
+      "silver",
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -299629,8 +299629,8 @@
       "jacket"
     ],
     "all_colors": [
-      "steel blue",
-      "silver"
+      "silver",
+      "steel blue"
     ],
     "garments_with_colors": [
       {
@@ -300705,9 +300705,9 @@
     ],
     "all_colors": [
       "charcoal",
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -301930,9 +301930,9 @@
       "trousers"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -303124,9 +303124,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -304285,8 +304285,8 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -305358,9 +305358,9 @@
       "skirt"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "coffee",
-      "camel"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -306522,9 +306522,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -308853,9 +308853,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "salmon",
       "charcoal",
+      "salmon",
+      "gray",
       "silver"
     ],
     "garments_with_colors": [
@@ -310135,8 +310135,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "camel",
-      "charcoal"
+      "charcoal",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -311206,10 +311206,10 @@
       "boots"
     ],
     "all_colors": [
-      "burgundy",
-      "coffee",
       "gray",
-      "black"
+      "black",
+      "burgundy",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -312315,10 +312315,10 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -313605,10 +313605,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -314924,10 +314924,10 @@
       "shirt t - shirt"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -316209,10 +316209,10 @@
       "jumpsuit"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "coffee",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -317379,11 +317379,11 @@
       "jumpsuit blazer"
     ],
     "all_colors": [
-      "silver",
       "tan",
       "charcoal",
-      "black",
-      "camel"
+      "silver",
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -318692,8 +318692,8 @@
       "dress"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -319769,10 +319769,10 @@
       "sweater blazer cardigan"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "black",
+      "silver",
       "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -319823,16 +319823,16 @@
               71,
               53
             ],
-            "percentage": 80.45752189812059
+            "percentage": 80.4490177736202
           },
           {
             "name": "silver",
             "rgb": [
-              216,
+              215,
               202,
               203
             ],
-            "percentage": 19.54247810187941
+            "percentage": 19.550982226379794
           }
         ]
       },
@@ -321059,10 +321059,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
+      "black",
       "teal",
       "camel",
-      "black",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -321083,7 +321083,7 @@
               141,
               115
             ],
-            "percentage": 70.49546589564989
+            "percentage": 70.52175055854909
           },
           {
             "name": "coffee",
@@ -321092,7 +321092,7 @@
               59,
               47
             ],
-            "percentage": 29.50453410435011
+            "percentage": 29.478249441450917
           }
         ]
       },
@@ -322346,9 +322346,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -328068,10 +328068,10 @@
       "dress"
     ],
     "all_colors": [
-      "burgundy",
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "burgundy",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -330265,10 +330265,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
+      "silver",
       "black",
-      "silver"
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -331370,9 +331370,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -332534,10 +332534,10 @@
       "shoes"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "coffee",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -333698,9 +333698,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -334838,10 +334838,10 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "gray",
+      "black",
       "tan",
       "camel",
-      "black",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -336168,9 +336168,9 @@
       "hoodie"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -337392,10 +337392,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
       "salmon",
-      "red",
-      "tan"
+      "tan",
+      "black",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -338562,9 +338562,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -338674,16 +338674,16 @@
               58,
               49
             ],
-            "percentage": 72.8915857605178
+            "percentage": 72.8705501618123
           },
           {
             "name": "gray",
             "rgb": [
               136,
               152,
-              158
+              157
             ],
-            "percentage": 27.108414239482197
+            "percentage": 27.129449838187703
           }
         ]
       },
@@ -338704,7 +338704,7 @@
               58,
               49
             ],
-            "percentage": 73.07605177993528
+            "percentage": 73.06472491909385
           },
           {
             "name": "gray",
@@ -338713,7 +338713,7 @@
               151,
               157
             ],
-            "percentage": 26.923948220064727
+            "percentage": 26.935275080906152
           }
         ]
       },
@@ -338764,7 +338764,7 @@
               58,
               49
             ],
-            "percentage": 73.06472491909385
+            "percentage": 73.0598705501618
           },
           {
             "name": "gray",
@@ -338773,7 +338773,7 @@
               151,
               157
             ],
-            "percentage": 26.935275080906152
+            "percentage": 26.94012944983819
           }
         ]
       },
@@ -339874,10 +339874,10 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
+      "silver",
       "tan",
-      "silver"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -340984,10 +340984,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -342299,8 +342299,8 @@
       "blouse sweater"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -343459,8 +343459,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -344536,12 +344536,12 @@
       "pants trousers"
     ],
     "all_colors": [
+      "black",
       "sage",
+      "charcoal",
       "salmon",
       "silver",
-      "charcoal",
-      "camel",
-      "black"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -346890,8 +346890,8 @@
       "dress"
     ],
     "all_colors": [
-      "plum",
-      "pearl"
+      "pearl",
+      "plum"
     ],
     "garments_with_colors": [
       {
@@ -349038,12 +349038,12 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "silver",
-      "charcoal",
-      "black",
       "burgundy",
-      "coffee",
-      "camel"
+      "charcoal",
+      "camel",
+      "silver",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -350359,10 +350359,10 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -351645,9 +351645,9 @@
     ],
     "all_colors": [
       "camel",
+      "charcoal",
       "gray",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -354001,9 +354001,9 @@
       "jacket"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -355102,8 +355102,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -356173,9 +356173,9 @@
       "jumpsuit"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "plum",
-      "charcoal"
+      "plum"
     ],
     "garments_with_colors": [
       {
@@ -357287,10 +357287,10 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "steel blue",
       "charcoal",
-      "silver"
+      "silver",
+      "steel blue",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -358751,8 +358751,8 @@
     ],
     "all_colors": [
       "white",
-      "sage",
-      "silver"
+      "silver",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -359856,10 +359856,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
+      "charcoal",
       "camel",
-      "charcoal"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -361081,9 +361081,9 @@
     ],
     "all_colors": [
       "white",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -362218,9 +362218,9 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -364507,9 +364507,9 @@
       "pants trousers"
     ],
     "all_colors": [
+      "gray",
       "black",
-      "coffee",
-      "gray"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -365698,8 +365698,8 @@
       "jeans"
     ],
     "all_colors": [
-      "steel blue",
-      "charcoal"
+      "charcoal",
+      "steel blue"
     ],
     "garments_with_colors": [
       {
@@ -366777,10 +366777,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -368122,10 +368122,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -369284,8 +369284,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "salmon"
+      "salmon",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -370354,8 +370354,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
-      "maroon"
+      "maroon",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -371430,10 +371430,10 @@
       "scarf"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -371513,7 +371513,7 @@
               30,
               41
             ],
-            "percentage": 78.50900323965946
+            "percentage": 78.51088676260078
           },
           {
             "name": "silver",
@@ -371522,7 +371522,7 @@
               170,
               170
             ],
-            "percentage": 21.490996760340543
+            "percentage": 21.48911323739923
           }
         ]
       },
@@ -372683,8 +372683,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -373789,10 +373789,10 @@
       "tie scarf"
     ],
     "all_colors": [
-      "black",
-      "sage",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -375048,10 +375048,10 @@
       "shoes"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -376339,10 +376339,10 @@
       "shoes boots"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -378783,8 +378783,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "khaki"
+      "khaki",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -379884,8 +379884,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -380986,10 +380986,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "coffee",
-      "charcoal"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -382119,9 +382119,9 @@
       "skirt"
     ],
     "all_colors": [
-      "camel",
+      "silver",
       "gray",
-      "silver"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -384292,9 +384292,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
       "tan",
       "charcoal",
+      "gray",
       "black",
       "coffee"
     ],
@@ -386952,9 +386952,9 @@
       "scarf"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "coffee",
-      "camel"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -388085,9 +388085,9 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -388137,7 +388137,7 @@
               29,
               42
             ],
-            "percentage": 72.79136215486669
+            "percentage": 72.79423377891366
           },
           {
             "name": "gray",
@@ -388146,7 +388146,7 @@
               150,
               152
             ],
-            "percentage": 27.208637845133314
+            "percentage": 27.205766221086336
           }
         ]
       },
@@ -388167,7 +388167,7 @@
               29,
               42
             ],
-            "percentage": 72.79423377891366
+            "percentage": 72.79136215486669
           },
           {
             "name": "gray",
@@ -388176,7 +388176,7 @@
               150,
               152
             ],
-            "percentage": 27.205766221086336
+            "percentage": 27.208637845133314
           }
         ]
       }
@@ -389223,9 +389223,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -390510,12 +390510,12 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
-      "black",
-      "camel"
+      "silver",
+      "camel",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -391772,10 +391772,10 @@
       "hoodie"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "pink",
       "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -393088,10 +393088,10 @@
       "glasses"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -394258,10 +394258,10 @@
       "hoodie"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -395578,10 +395578,10 @@
       "scarf"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
       "gray",
-      "black",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -397929,10 +397929,10 @@
       "coat"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "brown",
       "coffee",
-      "camel"
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -399154,8 +399154,8 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -400320,10 +400320,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "white",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "white"
     ],
     "garments_with_colors": [
       {
@@ -401574,8 +401574,8 @@
       "shirt t - shirt blouse sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -401625,7 +401625,7 @@
               32,
               37
             ],
-            "percentage": 80.6358671982311
+            "percentage": 80.6308419042514
           },
           {
             "name": "silver",
@@ -401634,7 +401634,7 @@
               178,
               167
             ],
-            "percentage": 19.364132801768903
+            "percentage": 19.369158095748602
           }
         ]
       },
@@ -402707,9 +402707,9 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -403880,10 +403880,10 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "black",
+      "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -406446,10 +406446,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
+      "camel",
       "cherry",
-      "gray",
-      "camel"
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -408687,11 +408687,11 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "brown",
-      "charcoal",
       "black",
+      "charcoal",
+      "brown",
       "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -409957,10 +409957,10 @@
       "trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -410070,16 +410070,16 @@
               89,
               95
             ],
-            "percentage": 51.968664157086174
+            "percentage": 52.01808060695028
           },
           {
             "name": "silver",
             "rgb": [
               161,
               177,
-              186
+              187
             ],
-            "percentage": 48.031335842913826
+            "percentage": 47.98191939304972
           }
         ]
       },
@@ -411152,10 +411152,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "sage",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -412316,9 +412316,9 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
       "camel",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -413457,10 +413457,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -413510,7 +413510,7 @@
               48,
               51
             ],
-            "percentage": 52.13120077941057
+            "percentage": 52.11496305918649
           },
           {
             "name": "silver",
@@ -413519,7 +413519,7 @@
               194,
               209
             ],
-            "percentage": 47.86879922058943
+            "percentage": 47.88503694081351
           }
         ]
       },
@@ -414832,11 +414832,11 @@
       "jeans"
     ],
     "all_colors": [
-      "silver",
+      "steel blue",
       "tan",
-      "charcoal",
       "lilac",
-      "steel blue"
+      "charcoal",
+      "silver"
     ],
     "garments_with_colors": [
       {
@@ -415996,8 +415996,8 @@
       "skirt"
     ],
     "all_colors": [
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -418168,9 +418168,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "red",
+      "tan",
       "coffee",
-      "tan"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -419304,9 +419304,9 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
+      "gray",
+      "black",
       "silver"
     ],
     "garments_with_colors": [
@@ -420528,8 +420528,8 @@
       "t - shirt jumpsuit"
     ],
     "all_colors": [
-      "red",
-      "black"
+      "black",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -421661,8 +421661,8 @@
       "coat"
     ],
     "all_colors": [
-      "pearl",
       "tan",
+      "pearl",
       "charcoal",
       "camel",
       "coffee"
@@ -422824,8 +422824,8 @@
       "dress"
     ],
     "all_colors": [
-      "purple",
-      "silver"
+      "silver",
+      "purple"
     ],
     "garments_with_colors": [
       {
@@ -423895,9 +423895,9 @@
       "skirt"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -424997,8 +424997,8 @@
       "t - shirt jumps"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -426100,10 +426100,10 @@
       "jeans"
     ],
     "all_colors": [
-      "lilac",
-      "gray",
+      "charcoal",
       "black",
-      "charcoal"
+      "gray",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -427263,10 +427263,10 @@
       "skirt dress"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "tan",
-      "charcoal"
+      "black",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -428372,12 +428372,12 @@
       "bag"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
-      "black",
+      "silver",
       "camel",
+      "gray",
+      "black",
       "coffee"
     ],
     "garments_with_colors": [
@@ -429659,8 +429659,8 @@
       "shirt t - shirt sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -430790,9 +430790,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "olive",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -431891,8 +431891,8 @@
       "shorts"
     ],
     "all_colors": [
-      "burgundy",
-      "charcoal"
+      "charcoal",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -432962,10 +432962,10 @@
       "shorts"
     ],
     "all_colors": [
-      "red",
-      "coffee",
       "salmon",
-      "black"
+      "black",
+      "coffee",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -434065,8 +434065,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "burgundy",
-      "charcoal"
+      "charcoal",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -435168,10 +435168,10 @@
       "jeans"
     ],
     "all_colors": [
-      "lilac",
-      "pink",
       "charcoal",
-      "silver"
+      "silver",
+      "pink",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -436334,9 +436334,9 @@
       "sweater"
     ],
     "all_colors": [
+      "amber",
       "camel",
-      "coffee",
-      "amber"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -439698,10 +439698,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "white",
       "camel",
       "tan",
-      "white"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -441901,11 +441901,11 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "steel blue",
       "black",
-      "steel blue"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -442011,7 +442011,7 @@
           {
             "name": "gray",
             "rgb": [
-              145,
+              144,
               148,
               149
             ],
@@ -443301,9 +443301,9 @@
       "pants shorts"
     ],
     "all_colors": [
-      "camel",
       "charcoal",
-      "silver"
+      "silver",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -445625,8 +445625,8 @@
       "shirt"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -446793,9 +446793,9 @@
       "dress"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "coffee",
-      "camel"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -448127,7 +448127,7 @@
               83,
               96
             ],
-            "percentage": 59.00064824246915
+            "percentage": 58.958314040402705
           },
           {
             "name": "silver",
@@ -448136,7 +448136,7 @@
               185,
               178
             ],
-            "percentage": 40.99935175753085
+            "percentage": 41.041685959597295
           }
         ]
       },
@@ -449236,8 +449236,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -450309,9 +450309,9 @@
       "jeans"
     ],
     "all_colors": [
-      "camel",
+      "silver",
       "gray",
-      "silver"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -451478,11 +451478,11 @@
       "jeans"
     ],
     "all_colors": [
-      "sage",
-      "gray",
-      "silver",
       "tan",
+      "sage",
       "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -452794,9 +452794,9 @@
       "shirt t - shirt"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -453931,9 +453931,9 @@
       "shoes"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -454034,7 +454034,7 @@
               22,
               20
             ],
-            "percentage": 69.31668133802818
+            "percentage": 69.31117957746478
           },
           {
             "name": "charcoal",
@@ -454043,7 +454043,7 @@
               55,
               87
             ],
-            "percentage": 30.683318661971832
+            "percentage": 30.688820422535212
           }
         ]
       },
@@ -455173,10 +455173,10 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
       "camel",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -456521,9 +456521,9 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
+      "charcoal",
       "silver",
       "pink",
-      "charcoal",
       "camel",
       "coffee"
     ],
@@ -457733,9 +457733,9 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
       "tan",
       "charcoal",
+      "gray",
       "black",
       "coffee"
     ],
@@ -459371,12 +459371,12 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
-      "black",
       "camel",
+      "silver",
+      "gray",
+      "black",
       "coffee"
     ],
     "garments_with_colors": [
@@ -460568,9 +460568,9 @@
     ],
     "all_colors": [
       "royal blue",
+      "charcoal",
       "gray",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -461674,11 +461674,11 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "pink",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -462898,8 +462898,8 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -463976,8 +463976,8 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -465278,9 +465278,9 @@
       "skirt"
     ],
     "all_colors": [
-      "black",
       "gray",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -466389,10 +466389,10 @@
       "sweater blazer cardigan"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -467768,8 +467768,8 @@
       "shirt"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -469048,8 +469048,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "camel",
-      "silver"
+      "silver",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -471254,10 +471254,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "charcoal",
       "tan",
-      "charcoal"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -472447,8 +472447,8 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -473547,8 +473547,8 @@
       "shirt t - shirt blouse"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -474618,10 +474618,10 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "brown",
+      "charcoal",
       "burgundy",
-      "charcoal"
+      "black",
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -475726,9 +475726,9 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
       "camel",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -476985,10 +476985,10 @@
       "pants"
     ],
     "all_colors": [
-      "gray",
       "tan",
       "charcoal",
       "camel",
+      "gray",
       "black",
       "coffee"
     ],
@@ -478299,8 +478299,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -479375,13 +479375,13 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "maroon",
       "burgundy",
+      "charcoal",
+      "silver",
+      "gray",
       "black",
-      "coffee",
-      "maroon"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -480637,10 +480637,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "burgundy",
-      "lilac",
       "charcoal",
-      "silver"
+      "silver",
+      "burgundy",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -481922,9 +481922,9 @@
       "sweater"
     ],
     "all_colors": [
-      "pearl",
       "charcoal",
-      "silver"
+      "silver",
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -484163,10 +484163,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -486638,10 +486638,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "pink",
       "tan",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -487771,8 +487771,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -488879,9 +488879,9 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -490194,10 +490194,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "camel",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -493492,8 +493492,8 @@
       "jeans"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -494605,8 +494605,8 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -495713,10 +495713,10 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "gray",
+      "black",
       "tan",
       "camel",
-      "black",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -495797,7 +495797,7 @@
               60,
               41
             ],
-            "percentage": 52.728835410399654
+            "percentage": 52.71336484744305
           },
           {
             "name": "tan",
@@ -495806,7 +495806,7 @@
               150,
               131
             ],
-            "percentage": 47.271164589600346
+            "percentage": 47.28663515255694
           }
         ]
       },
@@ -495857,7 +495857,7 @@
               35,
               28
             ],
-            "percentage": 58.88666192538954
+            "percentage": 58.91575612594556
           },
           {
             "name": "coffee",
@@ -495866,7 +495866,7 @@
               100,
               82
             ],
-            "percentage": 41.11333807461046
+            "percentage": 41.08424387405444
           }
         ]
       },
@@ -497026,8 +497026,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -498103,10 +498103,10 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -499387,8 +499387,8 @@
       "cardigan"
     ],
     "all_colors": [
-      "pink",
       "charcoal",
+      "pink",
       "silver"
     ],
     "garments_with_colors": [
@@ -500522,9 +500522,9 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -501717,10 +501717,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
+      "charcoal",
       "black",
-      "charcoal"
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -502918,8 +502918,8 @@
       "shoes"
     ],
     "all_colors": [
-      "sage",
       "tan",
+      "sage",
       "charcoal",
       "camel",
       "black",
@@ -504266,9 +504266,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
+      "gray",
+      "black",
       "silver"
     ],
     "garments_with_colors": [
@@ -505468,8 +505468,8 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -506839,8 +506839,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -507939,8 +507939,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -509021,11 +509021,11 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
-      "black",
       "camel",
+      "silver",
+      "gray",
+      "black",
       "coffee"
     ],
     "garments_with_colors": [
@@ -510459,9 +510459,9 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -511652,8 +511652,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -512788,9 +512788,9 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
       "camel",
+      "gray",
       "black",
       "coffee"
     ],
@@ -514044,8 +514044,8 @@
       "blouse sweater jacket"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -514065,7 +514065,7 @@
               32,
               31
             ],
-            "percentage": 50.07129351229038
+            "percentage": 50.06664393540188
           },
           {
             "name": "charcoal",
@@ -514074,7 +514074,7 @@
               83,
               77
             ],
-            "percentage": 49.92870648770962
+            "percentage": 49.93335606459812
           }
         ]
       },
@@ -515209,9 +515209,9 @@
       "shoes"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -516432,9 +516432,9 @@
       "shoes boots sneakers"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -517557,9 +517557,9 @@
       "pants jeans"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -518720,8 +518720,8 @@
       "pants shorts"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -520009,7 +520009,7 @@
               62,
               57
             ],
-            "percentage": 66.32590735204295
+            "percentage": 66.32912206255827
           },
           {
             "name": "silver",
@@ -520018,7 +520018,7 @@
               208,
               206
             ],
-            "percentage": 33.674092647957046
+            "percentage": 33.67087793744174
           }
         ]
       },
@@ -521093,9 +521093,9 @@
       "pants trousers"
     ],
     "all_colors": [
+      "charcoal",
       "steel blue",
-      "tan",
-      "charcoal"
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -522310,9 +522310,9 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -523533,9 +523533,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "coffee",
       "salmon",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -524664,8 +524664,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "indigo"
+      "indigo",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -525734,8 +525734,8 @@
       "dress"
     ],
     "all_colors": [
-      "pink",
-      "indigo"
+      "indigo",
+      "pink"
     ],
     "garments_with_colors": [
       {
@@ -529091,8 +529091,8 @@
       "blaze cardigan"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -530224,8 +530224,8 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
-      "black"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -531360,9 +531360,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "pink",
       "charcoal",
-      "silver"
+      "silver",
+      "pink"
     ],
     "garments_with_colors": [
       {
@@ -532615,8 +532615,8 @@
     ],
     "all_colors": [
       "camel",
-      "tan",
-      "silver"
+      "silver",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -533776,10 +533776,10 @@
       "shorts"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
       "white",
-      "gray"
+      "camel",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -534882,8 +534882,8 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -536079,12 +536079,12 @@
       "shirt t - shirt"
     ],
     "all_colors": [
+      "apricot",
       "rose",
-      "silver",
       "charcoal",
+      "silver",
       "camel",
-      "coffee",
-      "apricot"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -537372,10 +537372,10 @@
       "sweater coat blazer cardigan"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -538719,12 +538719,12 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "red",
-      "charcoal",
-      "burgundy",
       "black",
-      "maroon"
+      "maroon",
+      "red",
+      "burgundy",
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -539943,8 +539943,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -541065,7 +541065,7 @@
               118,
               104
             ],
-            "percentage": 73.72503393445801
+            "percentage": 73.8530153189839
           },
           {
             "name": "camel",
@@ -541074,7 +541074,7 @@
               135,
               89
             ],
-            "percentage": 26.27496606554198
+            "percentage": 26.146984681016093
           }
         ]
       }
@@ -542116,8 +542116,8 @@
       "shirt blouse sweater jacket"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -543249,9 +543249,9 @@
       "jeans"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -544411,8 +544411,8 @@
       "jumpsuit card"
     ],
     "all_colors": [
-      "sage",
-      "charcoal"
+      "charcoal",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -545512,8 +545512,8 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -546606,12 +546606,12 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "white",
       "camel",
-      "turquoise"
+      "silver",
+      "turquoise",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -548874,8 +548874,8 @@
       "shirt blouse sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -550039,9 +550039,9 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -551266,9 +551266,9 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -552519,9 +552519,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "tan",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -553653,9 +553653,9 @@
       "sweater blaze cardigan"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "black",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -554826,10 +554826,10 @@
       "bag"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -556261,8 +556261,8 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -557426,10 +557426,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "sage",
-      "gray",
-      "charcoal",
       "black",
+      "sage",
+      "charcoal",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -558651,8 +558651,8 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -561018,10 +561018,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "black",
+      "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -562458,10 +562458,10 @@
       "boots"
     ],
     "all_colors": [
-      "apricot",
-      "coffee",
+      "steel blue",
       "black",
-      "steel blue"
+      "apricot",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -563704,8 +563704,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -563725,7 +563725,7 @@
               184,
               180
             ],
-            "percentage": 57.07516476182531
+            "percentage": 57.061816968382416
           },
           {
             "name": "coffee",
@@ -563734,7 +563734,7 @@
               75,
               46
             ],
-            "percentage": 42.924835238174694
+            "percentage": 42.93818303161759
           }
         ]
       }
@@ -564775,8 +564775,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "sage",
-      "brown"
+      "brown",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -565884,9 +565884,9 @@
       "jeans"
     ],
     "all_colors": [
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -567225,8 +567225,8 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -570418,10 +570418,10 @@
     ],
     "all_colors": [
       "tan",
-      "black",
+      "peach",
       "camel",
-      "coffee",
-      "peach"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -572805,9 +572805,9 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -573968,10 +573968,10 @@
       "dress"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "tan",
-      "charcoal"
+      "black",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -575102,10 +575102,10 @@
       "glasses"
     ],
     "all_colors": [
-      "sage",
       "tan",
-      "charcoal",
+      "sage",
       "cream",
+      "charcoal",
       "coffee"
     ],
     "garments_with_colors": [
@@ -576242,11 +576242,11 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
+      "black",
       "tan",
       "charcoal",
-      "black",
       "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -577526,8 +577526,8 @@
       "shorts"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -578597,10 +578597,10 @@
       "dress"
     ],
     "all_colors": [
-      "red",
       "brown",
+      "charcoal",
       "coffee",
-      "charcoal"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -580774,10 +580774,10 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -582000,10 +582000,10 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
       "camel",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -583195,10 +583195,10 @@
       "skirt"
     ],
     "all_colors": [
-      "camel",
-      "apricot",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "apricot"
     ],
     "garments_with_colors": [
       {
@@ -584327,8 +584327,8 @@
       "dress"
     ],
     "all_colors": [
-      "lavender",
-      "charcoal"
+      "charcoal",
+      "lavender"
     ],
     "garments_with_colors": [
       {
@@ -585399,9 +585399,9 @@
     ],
     "all_colors": [
       "camel",
-      "tan",
+      "charcoal",
       "black",
-      "charcoal"
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -586510,11 +586510,11 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
+      "black",
       "tan",
       "charcoal",
-      "black",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -586826,7 +586826,7 @@
               167,
               164
             ],
-            "percentage": 50.860420650095605
+            "percentage": 50.86514175105634
           },
           {
             "name": "charcoal",
@@ -586835,7 +586835,7 @@
               83,
               99
             ],
-            "percentage": 49.1395793499044
+            "percentage": 49.13485824894365
           }
         ]
       }
@@ -587882,10 +587882,10 @@
       "jumpsuit coatr cardigan"
     ],
     "all_colors": [
-      "coffee",
-      "pink",
       "charcoal",
-      "silver"
+      "pink",
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -589170,10 +589170,10 @@
       "pants jeans trousers"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "camel",
-      "gray"
+      "gray",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -589283,7 +589283,7 @@
               33,
               30
             ],
-            "percentage": 59.25878389218675
+            "percentage": 59.2619926199262
           },
           {
             "name": "gray",
@@ -589292,7 +589292,7 @@
               136,
               130
             ],
-            "percentage": 40.74121610781325
+            "percentage": 40.738007380073796
           }
         ]
       },
@@ -590427,9 +590427,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -591668,10 +591668,10 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -593341,9 +593341,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "tan",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -594450,9 +594450,9 @@
       "shirt t - shirt blouse"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -595762,9 +595762,9 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
       "gray",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -596868,8 +596868,8 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "pink",
       "charcoal",
+      "pink",
       "silver"
     ],
     "garments_with_colors": [
@@ -600338,11 +600338,11 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal",
+      "steel blue",
       "sky blue",
-      "black",
-      "steel blue"
+      "charcoal",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -600872,7 +600872,7 @@
               24,
               36
             ],
-            "percentage": 77.89208859337796
+            "percentage": 77.89658115818321
           },
           {
             "name": "gray",
@@ -600881,7 +600881,7 @@
               134,
               154
             ],
-            "percentage": 22.10791140662204
+            "percentage": 22.103418841816794
           }
         ]
       },
@@ -602042,8 +602042,8 @@
       "skirt"
     ],
     "all_colors": [
-      "pink",
-      "charcoal"
+      "charcoal",
+      "pink"
     ],
     "garments_with_colors": [
       {
@@ -603145,11 +603145,11 @@
       "t - shirt"
     ],
     "all_colors": [
-      "pink",
       "tan",
-      "charcoal",
+      "apricot",
       "white",
-      "apricot"
+      "charcoal",
+      "pink"
     ],
     "garments_with_colors": [
       {
@@ -604310,9 +604310,9 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -606546,8 +606546,8 @@
       "sweater blaze cardigan"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -609938,11 +609938,11 @@
       "shoes"
     ],
     "all_colors": [
+      "steel blue",
+      "chocolate",
       "charcoal",
       "camel",
-      "coffee",
-      "chocolate",
-      "steel blue"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -611164,8 +611164,8 @@
       "sweater blazer cardigan"
     ],
     "all_colors": [
-      "red",
-      "coffee"
+      "coffee",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -611185,7 +611185,7 @@
               45,
               40
             ],
-            "percentage": 68.44110810501847
+            "percentage": 68.43348702511146
           },
           {
             "name": "coffee",
@@ -611194,7 +611194,7 @@
               108,
               56
             ],
-            "percentage": 31.558891894981517
+            "percentage": 31.566512974888543
           }
         ]
       },
@@ -612324,8 +612324,8 @@
       "hat"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -612345,7 +612345,7 @@
               45,
               54
             ],
-            "percentage": 51.39697962234288
+            "percentage": 51.40577257039855
           },
           {
             "name": "gray",
@@ -612354,7 +612354,7 @@
               149,
               142
             ],
-            "percentage": 48.60302037765712
+            "percentage": 48.59422742960146
           }
         ]
       }
@@ -613402,10 +613402,10 @@
       "shoes"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
       "tan",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -614716,8 +614716,8 @@
       "jeans"
     ],
     "all_colors": [
-      "tan",
-      "charcoal"
+      "charcoal",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -615854,10 +615854,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "black",
-      "gray",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -616087,7 +616087,7 @@
               47,
               58
             ],
-            "percentage": 53.74528500429005
+            "percentage": 53.748522769584426
           },
           {
             "name": "gray",
@@ -616096,7 +616096,7 @@
               155,
               176
             ],
-            "percentage": 46.25471499570996
+            "percentage": 46.25147723041557
           }
         ]
       },
@@ -617178,11 +617178,11 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "black",
-      "coffee",
-      "lilac"
+      "lilac",
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -618617,10 +618617,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -619876,11 +619876,11 @@
       "coat blaze card"
     ],
     "all_colors": [
-      "silver",
       "tan",
+      "apricot",
       "charcoal",
-      "black",
-      "apricot"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -621186,7 +621186,7 @@
               156,
               141
             ],
-            "percentage": 78.9498975337432
+            "percentage": 78.94848420606317
           },
           {
             "name": "camel",
@@ -621195,7 +621195,7 @@
               165,
               125
             ],
-            "percentage": 21.0501024662568
+            "percentage": 21.051515793936822
           }
         ]
       },
@@ -622359,9 +622359,9 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -623553,10 +623553,10 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -625832,11 +625832,11 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "gray",
-      "charcoal",
+      "steel blue",
       "sky blue",
-      "black",
-      "steel blue"
+      "charcoal",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -628582,11 +628582,11 @@
       "pants trousers shorts"
     ],
     "all_colors": [
+      "maroon",
       "red",
       "charcoal",
-      "black",
       "coral",
-      "maroon"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -629756,13 +629756,13 @@
       "sneakers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "black",
-      "coffee",
+      "steel blue",
       "lilac",
-      "steel blue"
+      "charcoal",
+      "silver",
+      "gray",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -631169,11 +631169,11 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "pink",
       "tan",
       "charcoal",
+      "silver",
+      "pink",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -632486,8 +632486,8 @@
       "shirt"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -633650,10 +633650,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
       "tan",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -634849,10 +634849,10 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "camel",
-      "tan",
+      "charcoal",
       "black",
-      "charcoal"
+      "tan",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -636135,11 +636135,11 @@
       "pants"
     ],
     "all_colors": [
-      "gray",
+      "steel blue",
       "charcoal",
-      "black",
       "camel",
-      "steel blue"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -637336,10 +637336,10 @@
       "hoodie"
     ],
     "all_colors": [
-      "gray",
-      "pink",
       "charcoal",
-      "silver"
+      "silver",
+      "pink",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -638653,10 +638653,10 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -639875,8 +639875,8 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "salmon"
+      "salmon",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -642047,10 +642047,10 @@
       "shirt"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "sky blue",
-      "silver"
+      "coffee",
+      "sky blue"
     ],
     "garments_with_colors": [
       {
@@ -643152,9 +643152,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "tan",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -644323,10 +644323,10 @@
       "scarf"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "camel",
-      "charcoal"
+      "charcoal",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -644586,7 +644586,7 @@
               46,
               50
             ],
-            "percentage": 59.94572100597069
+            "percentage": 59.94210240636873
           },
           {
             "name": "camel",
@@ -644595,7 +644595,7 @@
               138,
               110
             ],
-            "percentage": 40.05427899402931
+            "percentage": 40.05789759363127
           }
         ]
       },
@@ -645697,8 +645697,8 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
-      "black"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -646797,8 +646797,8 @@
       "jeans"
     ],
     "all_colors": [
-      "camel",
-      "charcoal"
+      "charcoal",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -647869,8 +647869,8 @@
       "skirt"
     ],
     "all_colors": [
-      "black",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -650070,9 +650070,9 @@
       "skirt"
     ],
     "all_colors": [
-      "pearl",
+      "charcoal",
       "tan",
-      "charcoal"
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -651180,9 +651180,9 @@
       "jeans"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -651292,7 +651292,7 @@
               129,
               125
             ],
-            "percentage": 56.68096028044695
+            "percentage": 56.68409026886601
           },
           {
             "name": "black",
@@ -651301,7 +651301,7 @@
               34,
               33
             ],
-            "percentage": 43.31903971955304
+            "percentage": 43.31590973113399
           }
         ]
       },
@@ -653755,11 +653755,11 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "silver",
-      "charcoal",
+      "apricot",
       "burgundy",
-      "black",
-      "apricot"
+      "charcoal",
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -655104,9 +655104,9 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -656361,9 +656361,9 @@
       "sweater blazer cardigan"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -657615,9 +657615,9 @@
       "sweater cardigan"
     ],
     "all_colors": [
-      "red",
+      "charcoal",
       "gray",
-      "charcoal"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -659838,9 +659838,9 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "apricot",
+      "charcoal",
       "pink",
-      "charcoal"
+      "apricot"
     ],
     "garments_with_colors": [
       {
@@ -664190,12 +664190,12 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "black",
+      "steel blue",
       "apricot",
-      "steel blue"
+      "charcoal",
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -665745,10 +665745,10 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "silver",
       "tan",
-      "silver"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -666851,10 +666851,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -668043,8 +668043,8 @@
       "dress"
     ],
     "all_colors": [
-      "camel",
-      "charcoal"
+      "charcoal",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -669113,8 +669113,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -670188,10 +670188,10 @@
       "coat blaze cardigan"
     ],
     "all_colors": [
+      "silver",
       "burgundy",
-      "coffee",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -671419,13 +671419,13 @@
       "glasses"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "burgundy",
       "black",
-      "coffee",
-      "lilac"
+      "lilac",
+      "burgundy",
+      "charcoal",
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -672766,9 +672766,9 @@
       "t - shirt blouse"
     ],
     "all_colors": [
-      "black",
+      "camel",
       "gray",
-      "camel"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -672818,7 +672818,7 @@
               29,
               33
             ],
-            "percentage": 70.85993795446711
+            "percentage": 70.86157937068103
           },
           {
             "name": "camel",
@@ -672827,7 +672827,7 @@
               145,
               126
             ],
-            "percentage": 29.14006204553289
+            "percentage": 29.13842062931898
           }
         ]
       },
@@ -673899,10 +673899,10 @@
       "shorts"
     ],
     "all_colors": [
-      "red",
-      "coffee",
+      "olive",
       "gray",
-      "olive"
+      "coffee",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -675032,8 +675032,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "teal",
-      "silver"
+      "silver",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -676134,8 +676134,8 @@
       "jumpsuit cardigan"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -677266,8 +677266,8 @@
       "shirt"
     ],
     "all_colors": [
-      "steel blue",
       "charcoal",
+      "steel blue",
       "silver"
     ],
     "garments_with_colors": [
@@ -678398,10 +678398,10 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "tan",
-      "charcoal"
+      "black",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -679505,10 +679505,10 @@
       "shoes"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "coffee",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -680728,8 +680728,8 @@
       "shirt sweater jacket"
     ],
     "all_colors": [
-      "red",
-      "lilac"
+      "lilac",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -682898,8 +682898,8 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -683975,9 +683975,9 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -685269,10 +685269,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -687810,9 +687810,9 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -687862,7 +687862,7 @@
               56,
               65
             ],
-            "percentage": 61.6528183247249
+            "percentage": 61.67527509544127
           },
           {
             "name": "coffee",
@@ -687871,7 +687871,7 @@
               80,
               67
             ],
-            "percentage": 38.347181675275095
+            "percentage": 38.32472490455873
           }
         ]
       },
@@ -690103,10 +690103,10 @@
       "sweater blaze cardigan"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
       "burgundy",
+      "charcoal",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -691416,8 +691416,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -692496,9 +692496,9 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "lilac",
       "charcoal",
-      "silver"
+      "silver",
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -693869,8 +693869,8 @@
       "shirt - shirt blouse sweater"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -695002,9 +695002,9 @@
       "jacket"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -696163,8 +696163,8 @@
       "dress"
     ],
     "all_colors": [
-      "teal",
-      "silver"
+      "silver",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -696184,16 +696184,16 @@
               109,
               102
             ],
-            "percentage": 74.75783475783476
+            "percentage": 74.75498575498575
           },
           {
             "name": "silver",
             "rgb": [
               187,
               186,
-              180
+              179
             ],
-            "percentage": 25.242165242165242
+            "percentage": 25.245014245014247
           }
         ]
       }
@@ -697236,8 +697236,8 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -698370,8 +698370,8 @@
       "blazer cardigan"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -699553,12 +699553,12 @@
       "dress"
     ],
     "all_colors": [
-      "sage",
       "tan",
+      "apricot",
+      "sage",
       "charcoal",
       "camel",
-      "black",
-      "apricot"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -700690,8 +700690,8 @@
       "shirt blouse sweater jacket"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -701850,8 +701850,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -703994,8 +703994,8 @@
     ],
     "all_colors": [
       "black",
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -705156,9 +705156,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "camel",
+      "gray",
+      "black",
       "lilac"
     ],
     "garments_with_colors": [
@@ -706312,13 +706312,13 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "brown",
+      "black",
       "tan",
       "charcoal",
-      "black",
+      "brown",
       "camel",
+      "silver",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -708105,9 +708105,9 @@
       "jeans"
     ],
     "all_colors": [
+      "gray",
       "black",
-      "coffee",
-      "gray"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -709357,8 +709357,8 @@
       "sneakers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -710457,8 +710457,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -713811,8 +713811,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "pearl",
       "tan",
+      "pearl",
       "camel",
       "black",
       "coffee"
@@ -715137,13 +715137,13 @@
       "shoes"
     ],
     "all_colors": [
-      "gray",
+      "black",
       "tan",
-      "charcoal",
       "burgundy",
+      "charcoal",
       "camel",
-      "coffee",
-      "black"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -715403,7 +715403,7 @@
               49,
               46
             ],
-            "percentage": 90.65756933403992
+            "percentage": 90.65536124359653
           },
           {
             "name": "burgundy",
@@ -715412,7 +715412,7 @@
               10,
               30
             ],
-            "percentage": 9.342430665960077
+            "percentage": 9.344638756403462
           }
         ]
       },
@@ -716604,8 +716604,8 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -717743,9 +717743,9 @@
       "boots"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -721219,10 +721219,10 @@
       "shoes"
     ],
     "all_colors": [
-      "coffee",
-      "maroon",
       "charcoal",
-      "silver"
+      "silver",
+      "maroon",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -722414,8 +722414,8 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -723585,12 +723585,12 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
-      "sky blue",
+      "steel blue",
       "black",
-      "steel blue"
+      "sky blue",
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -725001,10 +725001,10 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -727477,8 +727477,8 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -727757,7 +727757,7 @@
         "primary_color": "black",
         "primary_rgb": [
           29,
-          27,
+          26,
           32
         ],
         "colors": [
@@ -727765,10 +727765,10 @@
             "name": "black",
             "rgb": [
               29,
-              27,
+              26,
               32
             ],
-            "percentage": 60.15162981025253
+            "percentage": 60.13901734914096
           },
           {
             "name": "silver",
@@ -727777,7 +727777,7 @@
               181,
               176
             ],
-            "percentage": 39.84837018974747
+            "percentage": 39.86098265085905
           }
         ]
       },
@@ -728856,10 +728856,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -730202,10 +730202,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -731395,9 +731395,9 @@
     ],
     "all_colors": [
       "camel",
-      "sage",
+      "black",
       "coffee",
-      "black"
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -731657,7 +731657,7 @@
               55,
               33
             ],
-            "percentage": 61.905102826153104
+            "percentage": 61.89615363963416
           },
           {
             "name": "sage",
@@ -731666,7 +731666,7 @@
               157,
               107
             ],
-            "percentage": 38.094897173846896
+            "percentage": 38.10384636036584
           }
         ]
       },
@@ -733772,10 +733772,10 @@
       "pants"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "coffee",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -734904,8 +734904,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -735978,8 +735978,8 @@
       "coat blazer card"
     ],
     "all_colors": [
-      "black",
-      "charcoal"
+      "charcoal",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -737165,13 +737165,13 @@
       "glasses"
     ],
     "all_colors": [
-      "sage",
-      "silver",
-      "brown",
-      "pearl",
-      "tan",
       "pink",
+      "tan",
+      "pearl",
+      "sage",
       "charcoal",
+      "brown",
+      "silver",
       "black"
     ],
     "garments_with_colors": [
@@ -737222,7 +737222,7 @@
               55,
               49
             ],
-            "percentage": 60.83113095780553
+            "percentage": 60.843281995200336
           },
           {
             "name": "tan",
@@ -737231,7 +737231,7 @@
               195,
               162
             ],
-            "percentage": 39.16886904219447
+            "percentage": 39.156718004799664
           }
         ]
       },
@@ -738424,8 +738424,8 @@
       "coat blaze cardigan"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -739578,10 +739578,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -740747,8 +740747,8 @@
       "jeans"
     ],
     "all_colors": [
-      "teal",
       "charcoal",
+      "teal",
       "sky blue"
     ],
     "garments_with_colors": [
@@ -743161,8 +743161,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -744263,9 +744263,9 @@
       "jeans"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "salmon",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -745407,10 +745407,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -745490,7 +745490,7 @@
               34,
               52
             ],
-            "percentage": 64.77692828800929
+            "percentage": 64.78273492693313
           },
           {
             "name": "gray",
@@ -745499,7 +745499,7 @@
               159,
               169
             ],
-            "percentage": 35.22307171199071
+            "percentage": 35.21726507306687
           }
         ]
       },
@@ -746863,8 +746863,8 @@
       "skirt"
     ],
     "all_colors": [
-      "steel blue",
-      "silver"
+      "silver",
+      "steel blue"
     ],
     "garments_with_colors": [
       {
@@ -748025,8 +748025,8 @@
       "jumpsuit cardigan"
     ],
     "all_colors": [
-      "black",
-      "pink"
+      "pink",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -749156,10 +749156,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "brown",
-      "coffee",
+      "silver",
       "tan",
-      "silver"
+      "coffee",
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -749179,7 +749179,7 @@
               178,
               157
             ],
-            "percentage": 81.05860805860806
+            "percentage": 81.05311355311355
           },
           {
             "name": "brown",
@@ -749188,7 +749188,7 @@
               96,
               65
             ],
-            "percentage": 18.94139194139194
+            "percentage": 18.946886446886445
           }
         ]
       },
@@ -750258,8 +750258,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -751333,10 +751333,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "olive",
-      "silver",
-      "brown",
       "charcoal",
+      "olive",
+      "brown",
+      "silver",
       "coffee"
     ],
     "garments_with_colors": [
@@ -752556,8 +752556,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "pink"
+      "pink",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -753632,10 +753632,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -754890,9 +754890,9 @@
       "skirt"
     ],
     "all_colors": [
-      "silver",
       "tan",
       "charcoal",
+      "silver",
       "camel",
       "black",
       "coffee"
@@ -756148,11 +756148,11 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "silver",
+      "apricot",
       "pearl",
       "charcoal",
-      "black",
-      "apricot"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -757347,10 +757347,10 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -758601,8 +758601,8 @@
     ],
     "all_colors": [
       "white",
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -759711,12 +759711,12 @@
       "jumpsuit"
     ],
     "all_colors": [
+      "black",
       "sage",
-      "gray",
+      "charcoal",
       "olive",
       "silver",
-      "charcoal",
-      "black",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -761087,8 +761087,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -762194,9 +762194,9 @@
       "belt"
     ],
     "all_colors": [
-      "black",
       "royal blue",
-      "purple"
+      "purple",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -762306,7 +762306,7 @@
               58,
               130
             ],
-            "percentage": 76.76699298757204
+            "percentage": 76.77393598555857
           },
           {
             "name": "black",
@@ -762315,7 +762315,7 @@
               35,
               36
             ],
-            "percentage": 23.23300701242797
+            "percentage": 23.226064014441437
           }
         ]
       },
@@ -763476,9 +763476,9 @@
       "skirt"
     ],
     "all_colors": [
-      "tan",
       "charcoal",
       "silver",
+      "tan",
       "khaki"
     ],
     "garments_with_colors": [
@@ -764579,8 +764579,8 @@
       "pants trousers shorts"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -765683,9 +765683,9 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "gray",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -766884,10 +766884,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -768265,10 +768265,10 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
-      "gray",
+      "silver",
       "steel blue",
-      "silver"
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -769622,10 +769622,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -771146,8 +771146,8 @@
       "blouse sweater jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -772279,11 +772279,11 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "yellow",
-      "royal blue",
       "steel blue",
-      "khaki"
+      "royal blue",
+      "khaki",
+      "gray",
+      "yellow"
     ],
     "garments_with_colors": [
       {
@@ -772303,7 +772303,7 @@
               202,
               94
             ],
-            "percentage": 54.98450564228497
+            "percentage": 54.993276033444424
           },
           {
             "name": "steel blue",
@@ -772312,7 +772312,7 @@
               74,
               145
             ],
-            "percentage": 45.01549435771502
+            "percentage": 45.006723966555576
           }
         ]
       },
@@ -773462,10 +773462,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -775141,10 +775141,10 @@
       "pants"
     ],
     "all_colors": [
-      "camel",
+      "charcoal",
       "gray",
       "tan",
-      "charcoal"
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -776367,10 +776367,10 @@
       "pants"
     ],
     "all_colors": [
-      "black",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -777561,9 +777561,9 @@
       "t - shirt blouse sweater"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -778699,9 +778699,9 @@
       "pants trousers shorts"
     ],
     "all_colors": [
+      "charcoal",
       "silver",
       "gray",
-      "charcoal",
       "sky blue"
     ],
     "garments_with_colors": [
@@ -778902,7 +778902,7 @@
               47,
               55
             ],
-            "percentage": 63.83529046609073
+            "percentage": 63.85943131067543
           },
           {
             "name": "gray",
@@ -778911,7 +778911,7 @@
               157,
               167
             ],
-            "percentage": 36.16470953390927
+            "percentage": 36.140568689324574
           }
         ]
       },
@@ -779982,8 +779982,8 @@
       "hat cap"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -781198,7 +781198,7 @@
               112,
               74
             ],
-            "percentage": 73.26889415156508
+            "percentage": 73.27018121911037
           },
           {
             "name": "steel blue",
@@ -781207,7 +781207,7 @@
               110,
               133
             ],
-            "percentage": 26.73110584843493
+            "percentage": 26.72981878088962
           }
         ]
       },
@@ -782316,10 +782316,10 @@
       "jeans"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -782390,16 +782390,16 @@
               43,
               58
             ],
-            "percentage": 54.39423607018611
+            "percentage": 54.4037412314887
           },
           {
             "name": "gray",
             "rgb": [
-              127,
-              116,
+              128,
+              117,
               116
             ],
-            "percentage": 45.60576392981389
+            "percentage": 45.5962587685113
           }
         ]
       },
@@ -782420,16 +782420,16 @@
               50,
               61
             ],
-            "percentage": 83.79839115133232
+            "percentage": 83.83889168202894
           },
           {
             "name": "gray",
             "rgb": [
-              168,
+              169,
               153,
-              146
+              147
             ],
-            "percentage": 16.20160884866767
+            "percentage": 16.161108317971063
           }
         ]
       },
@@ -783664,10 +783664,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -783868,7 +783868,7 @@
               168,
               147
             ],
-            "percentage": 52.09723546234509
+            "percentage": 52.144899904671114
           },
           {
             "name": "charcoal",
@@ -783877,7 +783877,7 @@
               74,
               104
             ],
-            "percentage": 47.90276453765491
+            "percentage": 47.855100095328886
           }
         ]
       },
@@ -785187,8 +785187,8 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "coffee",
-      "charcoal"
+      "charcoal",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -786265,9 +786265,9 @@
       "bag"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -787585,10 +787585,10 @@
       "t - shirt"
     ],
     "all_colors": [
+      "charcoal",
       "camel",
-      "coffee",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -788928,9 +788928,9 @@
       "dress"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "pink",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -790039,15 +790039,15 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "salmon",
-      "silver",
+      "maroon",
       "red",
-      "charcoal",
-      "camel",
       "burgundy",
-      "coffee",
-      "maroon"
+      "charcoal",
+      "salmon",
+      "camel",
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -791419,10 +791419,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -793619,9 +793619,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -794815,10 +794815,10 @@
       "glasses"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -795984,11 +795984,11 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "pink",
       "tan",
-      "charcoal"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -797268,10 +797268,10 @@
       "shorts"
     ],
     "all_colors": [
-      "camel",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "camel",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -797297,7 +797297,7 @@
             "name": "camel",
             "rgb": [
               206,
-              144,
+              143,
               115
             ],
             "percentage": 38.583056096081016
@@ -798370,8 +798370,8 @@
       "dress"
     ],
     "all_colors": [
-      "camel",
-      "silver"
+      "silver",
+      "camel"
     ],
     "garments_with_colors": [
       {
@@ -799445,9 +799445,9 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -800669,9 +800669,9 @@
       "hoodie"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -803117,8 +803117,8 @@
       "dress"
     ],
     "all_colors": [
-      "red",
-      "camel"
+      "camel",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -804189,9 +804189,9 @@
       "dress"
     ],
     "all_colors": [
+      "silver",
       "camel",
-      "coffee",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -806452,8 +806452,8 @@
       "jeans"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -807523,9 +807523,9 @@
       "shorts"
     ],
     "all_colors": [
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -808625,9 +808625,9 @@
       "jacket"
     ],
     "all_colors": [
-      "lilac",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "lilac"
     ],
     "garments_with_colors": [
       {
@@ -809726,8 +809726,8 @@
       "hat cap"
     ],
     "all_colors": [
-      "black",
-      "camel"
+      "camel",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -810799,8 +810799,8 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -811950,8 +811950,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -814110,9 +814110,9 @@
       "sweater"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -815425,10 +815425,10 @@
       "shoes"
     ],
     "all_colors": [
-      "red",
-      "coffee",
+      "silver",
       "black",
-      "silver"
+      "coffee",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -816621,10 +816621,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
       "camel",
+      "silver",
       "tan",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -816644,16 +816644,16 @@
               28,
               53
             ],
-            "percentage": 65.2244376780277
+            "percentage": 65.17287103427954
           },
           {
             "name": "camel",
             "rgb": [
-              186,
-              146,
-              123
+              185,
+              145,
+              122
             ],
-            "percentage": 34.7755623219723
+            "percentage": 34.82712896572046
           }
         ]
       },
@@ -817815,8 +817815,8 @@
       "t - shirt blouse sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -818950,9 +818950,9 @@
       "sweater jacket"
     ],
     "all_colors": [
-      "gray",
+      "charcoal",
       "steel blue",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -820172,8 +820172,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "red",
-      "black"
+      "black",
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -821273,10 +821273,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "coffee",
-      "tan",
       "charcoal",
-      "lavender"
+      "lavender",
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -822378,8 +822378,8 @@
       "coatr cardigan"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -824614,10 +824614,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "black",
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -824787,7 +824787,7 @@
               61,
               64
             ],
-            "percentage": 55.49162908827036
+            "percentage": 55.481262634116
           },
           {
             "name": "silver",
@@ -824796,7 +824796,7 @@
               222,
               221
             ],
-            "percentage": 44.50837091172964
+            "percentage": 44.518737365884
           }
         ]
       },
@@ -827062,8 +827062,8 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
-      "gray"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -828164,9 +828164,9 @@
       "jeans"
     ],
     "all_colors": [
+      "tan",
       "gray",
-      "pearl",
-      "tan"
+      "pearl"
     ],
     "garments_with_colors": [
       {
@@ -829298,10 +829298,10 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "coffee",
+      "silver",
       "gray",
-      "silver"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -830464,10 +830464,10 @@
       "pants shorts"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -831657,10 +831657,10 @@
       "shorts"
     ],
     "all_colors": [
+      "silver",
       "black",
-      "coffee",
       "pearl",
-      "silver"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -832764,8 +832764,8 @@
       "sweater blazer cardigan"
     ],
     "all_colors": [
-      "gray",
-      "charcoal"
+      "charcoal",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -835067,16 +835067,16 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "rose",
-      "salmon",
-      "silver",
       "pink",
-      "charcoal",
-      "black",
-      "camel",
+      "maroon",
+      "rose",
       "burgundy",
-      "coffee",
-      "maroon"
+      "charcoal",
+      "silver",
+      "salmon",
+      "camel",
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -836538,10 +836538,10 @@
       "t - shirt"
     ],
     "all_colors": [
-      "coffee",
+      "charcoal",
       "pink",
       "tan",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -837704,10 +837704,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "salmon",
-      "charcoal",
       "burgundy",
+      "charcoal",
+      "salmon",
+      "gray",
       "coffee"
     ],
     "garments_with_colors": [
@@ -838911,10 +838911,10 @@
       "pants trousers"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -840394,8 +840394,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -841467,12 +841467,12 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "brown",
       "tan",
+      "coral",
+      "brown",
       "camel",
-      "coffee",
-      "coral"
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -843708,11 +843708,11 @@
       "shirt blouse"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "steel blue",
       "lilac",
-      "steel blue"
+      "charcoal",
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -843942,7 +843942,7 @@
               47,
               60
             ],
-            "percentage": 64.7737316598904
+            "percentage": 64.77594131164929
           },
           {
             "name": "steel blue",
@@ -843951,7 +843951,7 @@
               148,
               189
             ],
-            "percentage": 35.2262683401096
+            "percentage": 35.224058688350716
           }
         ]
       }
@@ -846027,9 +846027,9 @@
     ],
     "all_colors": [
       "camel",
-      "coffee",
       "steel blue",
-      "black"
+      "black",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -847130,9 +847130,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "steel blue",
       "salmon",
-      "charcoal"
+      "charcoal",
+      "steel blue"
     ],
     "garments_with_colors": [
       {
@@ -848261,8 +848261,8 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -849338,10 +849338,10 @@
       "shoes"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -849421,7 +849421,7 @@
               159,
               146
             ],
-            "percentage": 56.583617976023035
+            "percentage": 56.58026923849708
           },
           {
             "name": "charcoal",
@@ -849430,7 +849430,7 @@
               54,
               67
             ],
-            "percentage": 43.416382023976965
+            "percentage": 43.41973076150291
           }
         ]
       },
@@ -852773,10 +852773,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -854249,12 +854249,12 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
+      "black",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "camel",
-      "black",
       "coffee"
     ],
     "garments_with_colors": [
@@ -855745,8 +855745,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -856846,9 +856846,9 @@
       "shorts"
     ],
     "all_colors": [
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan"
     ],
     "garments_with_colors": [
       {
@@ -857950,10 +857950,10 @@
       "bag"
     ],
     "all_colors": [
-      "red",
+      "charcoal",
       "gray",
       "black",
-      "charcoal"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -860215,8 +860215,8 @@
       "t - shirt jumpsuit cardigan"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -861317,8 +861317,8 @@
       "shirt blouse sweater jacket"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -862450,9 +862450,9 @@
     ],
     "all_colors": [
       "emerald",
-      "sage",
+      "charcoal",
       "gray",
-      "charcoal"
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -863583,8 +863583,8 @@
       "shirt t - shirt blouse sweater"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -865824,9 +865824,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -867203,9 +867203,9 @@
     ],
     "all_colors": [
       "charcoal",
-      "teal",
+      "silver",
       "gray",
-      "silver"
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -868491,10 +868491,10 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "coffee",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -869781,9 +869781,9 @@
       "sweater"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -871093,8 +871093,8 @@
       "t - shirt"
     ],
     "all_colors": [
-      "burgundy",
-      "silver"
+      "silver",
+      "burgundy"
     ],
     "garments_with_colors": [
       {
@@ -872195,9 +872195,9 @@
       "skirt"
     ],
     "all_colors": [
-      "brown",
+      "gray",
       "coffee",
-      "gray"
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -874467,10 +874467,10 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -874490,7 +874490,7 @@
               55,
               59
             ],
-            "percentage": 66.53508395549072
+            "percentage": 66.52221173374524
           },
           {
             "name": "silver",
@@ -874499,7 +874499,7 @@
               162,
               166
             ],
-            "percentage": 33.46491604450928
+            "percentage": 33.477788266254755
           }
         ]
       },
@@ -875812,9 +875812,9 @@
       "pants"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -876975,9 +876975,9 @@
       "jeans"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -878109,8 +878109,8 @@
       "sweater"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -880405,9 +880405,9 @@
       "jeans"
     ],
     "all_colors": [
+      "steel blue",
       "black",
-      "gray",
-      "steel blue"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -881607,9 +881607,9 @@
     ],
     "all_colors": [
       "white",
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -881809,7 +881809,7 @@
               210,
               212
             ],
-            "percentage": 57.48216743836816
+            "percentage": 57.494681516706294
           },
           {
             "name": "black",
@@ -881818,7 +881818,7 @@
               34,
               38
             ],
-            "percentage": 42.517832561631835
+            "percentage": 42.505318483293706
           }
         ]
       },
@@ -882980,9 +882980,9 @@
       "pants jeans"
     ],
     "all_colors": [
+      "charcoal",
       "gray",
-      "coffee",
-      "charcoal"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -884114,10 +884114,10 @@
       "coat"
     ],
     "all_colors": [
-      "sage",
-      "coffee",
+      "charcoal",
       "tan",
-      "charcoal"
+      "coffee",
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -885276,8 +885276,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -886353,11 +886353,11 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
+      "black",
       "tan",
       "charcoal",
-      "black"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -887639,9 +887639,9 @@
       "shorts"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -887691,7 +887691,7 @@
               29,
               33
             ],
-            "percentage": 66.38778069075573
+            "percentage": 66.53140316881341
           },
           {
             "name": "gray",
@@ -887700,7 +887700,7 @@
               118,
               132
             ],
-            "percentage": 33.612219309244274
+            "percentage": 33.468596831186595
           }
         ]
       },
@@ -888801,8 +888801,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -889909,9 +889909,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "charcoal",
       "sky blue",
+      "charcoal",
+      "gray",
       "black",
       "coffee"
     ],
@@ -891227,9 +891227,9 @@
       "pants jeans trousers"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -892449,9 +892449,9 @@
       "skirt"
     ],
     "all_colors": [
-      "black",
       "camel",
-      "tan"
+      "tan",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -894629,9 +894629,9 @@
       "pants trousers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "charcoal",
+      "silver",
+      "gray",
       "camel",
       "coffee"
     ],
@@ -895973,8 +895973,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -897079,9 +897079,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -899443,10 +899443,10 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black"
     ],
     "garments_with_colors": [
@@ -901914,9 +901914,9 @@
       "shoes"
     ],
     "all_colors": [
-      "coffee",
       "charcoal",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -903110,11 +903110,11 @@
       "pants jeans"
     ],
     "all_colors": [
-      "gray",
-      "silver",
+      "steel blue",
       "charcoal",
-      "coffee",
-      "steel blue"
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -904337,9 +904337,9 @@
       "sweater hoodie"
     ],
     "all_colors": [
-      "black",
+      "charcoal",
       "gray",
-      "charcoal"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -905535,11 +905535,11 @@
       "bag"
     ],
     "all_colors": [
-      "gray",
-      "silver",
+      "steel blue",
       "charcoal",
-      "black",
-      "steel blue"
+      "silver",
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -906818,8 +906818,8 @@
       "t - shirt blouse dress"
     ],
     "all_colors": [
-      "teal",
-      "charcoal"
+      "charcoal",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -909021,8 +909021,8 @@
       "t - shirt jumpsuit"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -912324,9 +912324,9 @@
       "t - shirt"
     ],
     "all_colors": [
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -913445,10 +913445,10 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
-      "gray",
       "charcoal",
-      "silver"
+      "silver",
+      "black",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -915121,9 +915121,9 @@
       "tie"
     ],
     "all_colors": [
-      "black",
       "camel",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -916318,9 +916318,9 @@
       "pants jeans"
     ],
     "all_colors": [
-      "black",
       "charcoal",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -917574,10 +917574,10 @@
       "coat blazer cardigan"
     ],
     "all_colors": [
-      "sage",
+      "charcoal",
       "gray",
       "tan",
-      "charcoal"
+      "sage"
     ],
     "garments_with_colors": [
       {
@@ -918799,10 +918799,10 @@
       "coat"
     ],
     "all_colors": [
-      "gray",
-      "tan",
       "charcoal",
-      "silver"
+      "silver",
+      "tan",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -919961,8 +919961,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "peach"
+      "peach",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -921033,9 +921033,9 @@
       "jeans"
     ],
     "all_colors": [
-      "apricot",
+      "black",
       "purple",
-      "black"
+      "apricot"
     ],
     "garments_with_colors": [
       {
@@ -922165,9 +922165,9 @@
       "t - shirt"
     ],
     "all_colors": [
+      "silver",
       "steel blue",
-      "purple",
-      "silver"
+      "purple"
     ],
     "garments_with_colors": [
       {
@@ -923266,8 +923266,8 @@
       "dress"
     ],
     "all_colors": [
-      "gray",
-      "silver"
+      "silver",
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -924339,9 +924339,9 @@
       "blouse sweater"
     ],
     "all_colors": [
+      "camel",
       "black",
-      "coffee",
-      "camel"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -925501,8 +925501,8 @@
       "skirt"
     ],
     "all_colors": [
-      "coffee",
-      "pink"
+      "pink",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -926604,8 +926604,8 @@
       "jumpsuit"
     ],
     "all_colors": [
-      "teal",
-      "silver"
+      "silver",
+      "teal"
     ],
     "garments_with_colors": [
       {
@@ -927765,9 +927765,9 @@
       "dress"
     ],
     "all_colors": [
-      "red",
+      "tan",
       "coffee",
-      "tan"
+      "red"
     ],
     "garments_with_colors": [
       {
@@ -928873,9 +928873,9 @@
       "bag"
     ],
     "all_colors": [
+      "charcoal",
       "black",
-      "gray",
-      "charcoal"
+      "gray"
     ],
     "garments_with_colors": [
       {
@@ -930154,8 +930154,8 @@
       "jacket"
     ],
     "all_colors": [
-      "black",
-      "gray"
+      "gray",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -931231,13 +931231,13 @@
       "boots"
     ],
     "all_colors": [
+      "lilac",
+      "burgundy",
+      "cherry",
+      "charcoal",
       "olive",
       "gray",
-      "charcoal",
-      "burgundy",
-      "coffee",
-      "lilac",
-      "cherry"
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -931428,7 +931428,7 @@
               103,
               81
             ],
-            "percentage": 69.8958777324484
+            "percentage": 69.88522194483346
           },
           {
             "name": "burgundy",
@@ -931437,7 +931437,7 @@
               39,
               56
             ],
-            "percentage": 30.104122267551602
+            "percentage": 30.114778055166536
           }
         ]
       },
@@ -932525,13 +932525,13 @@
       "shoes sneakers"
     ],
     "all_colors": [
-      "gray",
-      "silver",
-      "charcoal",
+      "steel blue",
       "black",
-      "coffee",
       "lilac",
-      "steel blue"
+      "charcoal",
+      "silver",
+      "gray",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -934144,9 +934144,9 @@
       "sweater"
     ],
     "all_colors": [
-      "black",
+      "silver",
       "gray",
-      "silver"
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -935339,8 +935339,8 @@
     ],
     "all_colors": [
       "white",
-      "coffee",
-      "tan"
+      "tan",
+      "coffee"
     ],
     "garments_with_colors": [
       {
@@ -936502,10 +936502,10 @@
       "pants"
     ],
     "all_colors": [
-      "gray",
-      "silver",
       "tan",
       "charcoal",
+      "silver",
+      "gray",
       "black",
       "coffee"
     ],
@@ -938860,8 +938860,8 @@
       "dress"
     ],
     "all_colors": [
-      "black",
-      "silver"
+      "silver",
+      "black"
     ],
     "garments_with_colors": [
       {
@@ -939930,8 +939930,8 @@
       "dress"
     ],
     "all_colors": [
-      "brown",
-      "coffee"
+      "coffee",
+      "brown"
     ],
     "garments_with_colors": [
       {
@@ -942034,8 +942034,8 @@
       "dress"
     ],
     "all_colors": [
-      "coffee",
-      "silver"
+      "silver",
+      "coffee"
     ],
     "garments_with_colors": [
       {

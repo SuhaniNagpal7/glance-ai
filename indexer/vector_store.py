@@ -86,8 +86,35 @@ class VectorStoreBuilder:
         print(f"   ✓ FashionCLIP: {fashionclip_embs.shape}")
         print(f"   ✓ Style: {style_embs.shape}")
         print(f"   ✓ Scene: {scene_embs.shape}")
-        
+
         return fashionclip_embs, style_embs, scene_embs
+
+    def _load_fashion_embeddings(self) -> np.ndarray:
+        """
+        Load fashion-only embeddings from disk.
+
+        Returns:
+            Fashion-CLIP embeddings array
+        """
+        print(f"\n📥 Loading fashion embeddings...")
+
+        # Try fashion-only embeddings first
+        fashion_path = os.path.join(self.data_dir, "fashionclip_embeddings.npy")
+        if os.path.exists(fashion_path):
+            fashion_embs = np.ascontiguousarray(np.load(fashion_path).astype('float32'))
+            print(f"   ✓ Fashion embeddings: {fashion_embs.shape}")
+            return fashion_embs
+
+        # Fallback: extract from unified embeddings
+        unified_path = os.path.join(self.data_dir, "unified_embeddings.npy")
+        if os.path.exists(unified_path):
+            print(f"   Loading fashion part from unified embeddings...")
+            unified_embs = np.load(unified_path).astype('float32')
+            fashion_embs = np.ascontiguousarray(unified_embs[:, :512], dtype=np.float32)
+            print(f"   ✓ Fashion embeddings: {fashion_embs.shape} (extracted from unified)")
+            return fashion_embs
+
+        raise FileNotFoundError("Fashion embeddings not found in any format")
     
     def _build_single_index(
         self, 
@@ -252,6 +279,53 @@ class VectorStoreBuilder:
             print(f"\n❌ Error building separate indices: {e}")
             raise
 
+    def build_fashion_index(self):
+        """
+        Build a dedicated FAISS index for Fashion-CLIP embeddings only.
+
+        This creates a 512-dim index optimized for fashion-focused retrieval,
+        used for initial candidate selection before re-ranking.
+        """
+        print(f"\n{'='*70}")
+        print(f"🚀 Building Fashion-Only FAISS Index")
+        print(f"{'='*70}")
+
+        try:
+            # Load fashion embeddings only
+            fashion_embs = self._load_fashion_embeddings()
+
+            # Build fashion index
+            fashion_index = self._build_single_index(fashion_embs, "Fashion-CLIP (Retrieval)")
+
+            # Save fashion index
+            print(f"\n💾 Saving fashion FAISS index...")
+            fashion_index_path = os.path.join(self.data_dir, "fashion.index")
+            faiss.write_index(fashion_index, fashion_index_path)
+            print(f"   ✓ fashion.index")
+
+            # Print summary
+            print(f"\n{'='*70}")
+            print(f"✅ Fashion-Only FAISS Index Built Successfully!")
+            print(f"{'='*70}")
+            print(f"\n📊 Index Statistics:")
+            print(f"   - Total vectors: {fashion_index.ntotal}")
+            print(f"   - Vector dimension: {fashion_index.d} (512-dim)")
+            print(f"   - Index type: IndexFlatIP (exact cosine similarity)")
+
+            # Print file sizes
+            print(f"\n📦 Index File Sizes:")
+            filepath = os.path.join(self.data_dir, "fashion.index")
+            if os.path.exists(filepath):
+                size_mb = os.path.getsize(filepath) / (1024 * 1024)
+                print(f"   - fashion.index: {size_mb:.2f} MB")
+
+            print(f"\n✨ Fashion-only vector store ready for initial retrieval!")
+            print(f"{'='*70}\n")
+
+        except Exception as e:
+            print(f"\n❌ Error building fashion index: {e}")
+            raise
+
     def build_indices(self):
         """
         Build both unified and separate indices.
@@ -285,9 +359,9 @@ def main():
     )
     parser.add_argument(
         "--type",
-        choices=["unified", "separate", "both"],
+        choices=["unified", "separate", "fashion", "both"],
         default="both",
-        help="Type of index to build: unified (1536-dim), separate (3×512-dim), or both"
+        help="Type of index to build: unified (1536-dim), separate (3×512-dim), fashion (512-dim), or both"
     )
     
     args = parser.parse_args()
@@ -299,6 +373,8 @@ def main():
         builder.build_unified_index()
     elif args.type == "separate":
         builder.build_separate_indices()
+    elif args.type == "fashion":
+        builder.build_fashion_index()
     else:  # both
         builder.build_indices()
 
