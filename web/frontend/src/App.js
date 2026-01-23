@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
 
 function App() {
@@ -15,6 +15,8 @@ function App() {
     scene: false,
     style: false
   });
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   const handleImageSelect = (e) => {
     const file = e.target.files[0];
@@ -98,6 +100,42 @@ function App() {
     }));
   };
 
+  const getPriorityDisplayText = () => {
+    const selected = Object.entries(attributeWeights)
+      .filter(([_, value]) => value)
+      .map(([key]) => {
+        const labels = {
+          color: 'Color',
+          garment: 'Garment',
+          scene: 'Scene',
+          style: 'Style'
+        };
+        return labels[key];
+      });
+    
+    if (selected.length === 0) return 'Select attributes';
+    if (selected.length === 1) return selected[0];
+    if (selected.length === 2) return `${selected[0]} and ${selected[1]}`;
+    return `${selected.slice(0, -1).join(', ')} and ${selected[selected.length - 1]}`;
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    if (dropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [dropdownOpen]);
+
   return (
     <div className="App">
       <header className="App-header">
@@ -136,47 +174,66 @@ function App() {
 
                 {/* Attribute Selection - only show when image is selected */}
                 {selectedImage && (
-                  <div className="attribute-filters">
-                    <div className="attribute-filters-header">
-                      <span>Prioritize by:</span>
-                    </div>
-                    <div className="attribute-checkboxes">
-                      <label className="attribute-checkbox">
-                        <input
-                          type="checkbox"
-                          checked={attributeWeights.color}
-                          onChange={(e) => handleAttributeChange('color', e.target.checked)}
-                        />
-                        <span className="checkmark"></span>
-                        Color
-                      </label>
-                      <label className="attribute-checkbox">
-                        <input
-                          type="checkbox"
-                          checked={attributeWeights.garment}
-                          onChange={(e) => handleAttributeChange('garment', e.target.checked)}
-                        />
-                        <span className="checkmark"></span>
-                        Garment
-                      </label>
-                      <label className="attribute-checkbox">
-                        <input
-                          type="checkbox"
-                          checked={attributeWeights.scene}
-                          onChange={(e) => handleAttributeChange('scene', e.target.checked)}
-                        />
-                        <span className="checkmark"></span>
-                        Scene
-                      </label>
-                      <label className="attribute-checkbox">
-                        <input
-                          type="checkbox"
-                          checked={attributeWeights.style}
-                          onChange={(e) => handleAttributeChange('style', e.target.checked)}
-                        />
-                        <span className="checkmark"></span>
-                        Style
-                      </label>
+                  <div className="attribute-selector" ref={dropdownRef}>
+                    <label className="priority-label">
+                      Prioritize by:
+                    </label>
+                    <div className="custom-dropdown">
+                      <button
+                        type="button"
+                        className="dropdown-trigger"
+                        onClick={() => setDropdownOpen(!dropdownOpen)}
+                      >
+                        <span className="dropdown-text">{getPriorityDisplayText()}</span>
+                        <svg 
+                          className={`dropdown-arrow ${dropdownOpen ? 'open' : ''}`}
+                          fill="none" 
+                          stroke="currentColor" 
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                      {dropdownOpen && (
+                        <div className="dropdown-menu">
+                          <label className="dropdown-option">
+                            <input
+                              type="checkbox"
+                              checked={attributeWeights.color}
+                              onChange={(e) => handleAttributeChange('color', e.target.checked)}
+                            />
+                            <span className="checkmark"></span>
+                            <span>Color</span>
+                          </label>
+                          <label className="dropdown-option">
+                            <input
+                              type="checkbox"
+                              checked={attributeWeights.garment}
+                              onChange={(e) => handleAttributeChange('garment', e.target.checked)}
+                            />
+                            <span className="checkmark"></span>
+                            <span>Garment</span>
+                          </label>
+                          <label className="dropdown-option">
+                            <input
+                              type="checkbox"
+                              checked={attributeWeights.scene}
+                              onChange={(e) => handleAttributeChange('scene', e.target.checked)}
+                            />
+                            <span className="checkmark"></span>
+                            <span>Scene</span>
+                          </label>
+                          <label className="dropdown-option">
+                            <input
+                              type="checkbox"
+                              checked={attributeWeights.style}
+                              onChange={(e) => handleAttributeChange('style', e.target.checked)}
+                            />
+                            <span className="checkmark"></span>
+                            <span>Style</span>
+                          </label>
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
