@@ -8,6 +8,7 @@ from typing import List, Dict, Optional, Union
 from .retriever import FashionRetriever, get_retriever
 from .reranker import FashionReRanker, get_reranker
 from .results import ResultFormatter, get_formatter, format_search_results
+from .query_processor import FashionQueryProcessor, get_query_processor, QueryAttributes
 
 
 class FashionSearchEngine:
@@ -89,7 +90,8 @@ class FashionSearchEngine:
                top_k_candidates: Optional[int] = None,
                top_k_results: Optional[int] = None,
                include_explanations: bool = True,
-               reranker_weights: Optional[Dict[str, float]] = None) -> Dict[str, any]:
+               reranker_weights: Optional[Dict[str, float]] = None,
+               save_query_attributes: bool = True) -> Dict[str, any]:
         """
         Perform complete fashion image search with retrieval and re-ranking.
 
@@ -99,6 +101,7 @@ class FashionSearchEngine:
             top_k_results: Number of final results to return
             include_explanations: Include natural language explanations
             reranker_weights: Optional custom re-ranker weights
+            save_query_attributes: Save extracted query attributes to JSON file
 
         Returns:
             Dict with search results, metadata, and statistics
@@ -113,6 +116,29 @@ class FashionSearchEngine:
         if self.verbose:
             print(f"🔍 Searching for: '{query}'")
             print(f"   Candidates: {top_k_candidates}, Results: {top_k_results}")
+
+        # Phase 0: Query Processing
+        if self.verbose:
+            print("   📝 Phase 0: Processing query...")
+        query_processor = get_query_processor()
+        query_attributes = query_processor.process_query(query)
+
+        # Save query attributes if requested
+        query_attributes_file = None
+        if save_query_attributes:
+            import os
+            query_dir = "data/queries"
+            os.makedirs(query_dir, exist_ok=True)
+
+            # Generate safe filename
+            import re
+            safe_query = re.sub(r'[^\w\s-]', '', query.lower())
+            safe_query = re.sub(r'\s+', '_', safe_query)[:50]
+            query_attributes_file = os.path.join(query_dir, f"query_{safe_query}.json")
+            query_attributes.save_to_file(query_attributes_file)
+
+            if self.verbose:
+                print(f"   ✅ Query attributes saved to: {query_attributes_file}")
 
         # Phase 1: Initial retrieval
         if self.verbose:
@@ -159,6 +185,8 @@ class FashionSearchEngine:
         # Create complete response
         response = {
             'query': query,
+            'query_attributes': query_attributes.to_json() if query_attributes else None,
+            'query_attributes_file': query_attributes_file,
             'total_candidates': len(candidates),
             'total_results': len(formatted_results),
             'results': formatted_results,
@@ -168,7 +196,8 @@ class FashionSearchEngine:
                 'components': {
                     'retriever': 'Fashion-CLIP + FAISS',
                     'reranker': 'Multi-attribute weighted fusion',
-                    'formatter': 'Explanation generator'
+                    'formatter': 'Explanation generator',
+                    'query_processor': 'Fashion Query Processor'
                 },
                 'weights_used': self.reranker.get_weights(),
                 'index_info': self.retriever.get_index_info()
