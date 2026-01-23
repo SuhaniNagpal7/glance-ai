@@ -9,6 +9,12 @@ function App() {
   const [searchMode, setSearchMode] = useState('text'); // 'text' or 'image'
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
+  const [attributeWeights, setAttributeWeights] = useState({
+    color: true,
+    garment: true,
+    scene: false,
+    style: false
+  });
 
   const handleImageSelect = (e) => {
     const file = e.target.files[0];
@@ -56,6 +62,7 @@ function App() {
         const formData = new FormData();
         formData.append('file', selectedImage);
         formData.append('top_k_results', '12');
+        formData.append('attribute_weights', JSON.stringify(attributeWeights));
 
         response = await fetch('http://localhost:8000/api/search-by-image', {
           method: 'POST',
@@ -82,6 +89,13 @@ function App() {
     setSearchMode('text');
     setResults([]);
     setError('');
+  };
+
+  const handleAttributeChange = (attribute, checked) => {
+    setAttributeWeights(prev => ({
+      ...prev,
+      [attribute]: checked
+    }));
   };
 
   return (
@@ -117,6 +131,53 @@ function App() {
                 ) : (
                   <div className="image-placeholder">
                     <span>Click icon to upload image</span>
+                  </div>
+                )}
+
+                {/* Attribute Selection - only show when image is selected */}
+                {selectedImage && (
+                  <div className="attribute-filters">
+                    <div className="attribute-filters-header">
+                      <span>Prioritize by:</span>
+                    </div>
+                    <div className="attribute-checkboxes">
+                      <label className="attribute-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={attributeWeights.color}
+                          onChange={(e) => handleAttributeChange('color', e.target.checked)}
+                        />
+                        <span className="checkmark"></span>
+                        Color
+                      </label>
+                      <label className="attribute-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={attributeWeights.garment}
+                          onChange={(e) => handleAttributeChange('garment', e.target.checked)}
+                        />
+                        <span className="checkmark"></span>
+                        Garment
+                      </label>
+                      <label className="attribute-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={attributeWeights.scene}
+                          onChange={(e) => handleAttributeChange('scene', e.target.checked)}
+                        />
+                        <span className="checkmark"></span>
+                        Scene
+                      </label>
+                      <label className="attribute-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={attributeWeights.style}
+                          onChange={(e) => handleAttributeChange('style', e.target.checked)}
+                        />
+                        <span className="checkmark"></span>
+                        Style
+                      </label>
+                    </div>
                   </div>
                 )}
               </div>
