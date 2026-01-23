@@ -116,6 +116,56 @@ class FashionRetriever:
 
         return results
 
+    def search_by_embedding(self, query_embedding: np.ndarray, top_k: int = 100) -> List[Dict]:
+        """
+        Search for similar images using a pre-computed Fashion-CLIP embedding.
+
+        Args:
+            query_embedding: Fashion-CLIP embedding vector (512-dim) from uploaded image
+            top_k: Number of candidate results to return
+
+        Returns:
+            List of dicts with image metadata and similarity scores
+        """
+        if query_embedding is None:
+            raise ValueError("Query embedding cannot be None")
+
+        # Ensure embedding is properly shaped and typed for FAISS
+        query_embedding = query_embedding.astype(np.float32)
+        if query_embedding.ndim == 1:
+            query_embedding = query_embedding.reshape(1, -1)
+
+        # Normalize embedding (FAISS index uses normalized vectors)
+        norm = np.linalg.norm(query_embedding, axis=1, keepdims=True)
+        if norm[0, 0] > 0:
+            query_embedding = query_embedding / norm
+
+        # Search FAISS index
+        distances, indices = self.index.search(query_embedding, top_k)
+
+        # Convert to similarity scores and format results
+        results = []
+        for idx, distance in zip(indices[0], distances[0]):
+            if idx == -1:  # FAISS returns -1 for invalid results
+                continue
+
+            # Convert L2 distance to cosine similarity (since embeddings are normalized)
+            similarity = 1.0 / (1.0 + distance)  # Approximation for normalized vectors
+
+            # Get image path from index
+            image_key = self.image_paths[idx]
+
+            results.append({
+                'index': int(idx),
+                'image_key': image_key,
+                'image_path': self.metadata[image_key]['image_path'],
+                'similarity': float(similarity),
+                'metadata': self.metadata[image_key],
+                'query': 'image_upload'
+            })
+
+        return results
+
     def get_image_count(self) -> int:
         """Get total number of indexed images."""
         return len(self.image_paths)

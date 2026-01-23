@@ -261,18 +261,70 @@ class FashionReRanker:
             detected_colors = [c.lower() for c in all_colors if isinstance(c, str)]
         
         if not detected_colors:
-            return 0.0  # No colors detected
+            return 0.0  # No colors detected - strong penalty for no color match
         
-        # Compute matches
+        # Normalize query colors to lowercase
+        query_colors_lower = [c.lower() for c in query_colors]
+        detected_colors_lower = [c.lower() for c in detected_colors]
+        
+        # Compute matches with better matching logic
         matches = 0
-        for query_color in query_colors:
+        for query_color in query_colors_lower:
             # Check for exact or partial matches
-            for detected_color in detected_colors:
-                if query_color in detected_color or detected_color in query_color:
+            matched = False
+            for detected_color in detected_colors_lower:
+                # Exact match
+                if query_color == detected_color:
                     matches += 1
-                    break  # Count each query color only once
+                    matched = True
+                    break
+                # Partial match (e.g., "red" matches "crimson red")
+                elif query_color in detected_color or detected_color in query_color:
+                    matches += 0.8  # Slightly lower score for partial match
+                    matched = True
+                    break
+            
+            # If no match found, check for color synonyms
+            if not matched:
+                # Check for color family matches (e.g., red/crimson/maroon)
+                color_families = {
+                    'red': ['crimson', 'maroon', 'burgundy', 'coral', 'rose', 'cherry', 'salmon'],
+                    'blue': ['navy', 'royal blue', 'sky blue', 'turquoise', 'teal', 'steel blue'],
+                    'green': ['olive', 'forest green', 'emerald', 'mint', 'sage'],
+                    'yellow': ['gold', 'amber'],
+                    'purple': ['violet', 'lavender', 'plum', 'mauve', 'lilac'],
+                    'orange': ['coral', 'peach', 'apricot'],
+                    'pink': ['rose', 'coral', 'salmon'],
+                    'brown': ['tan', 'khaki', 'camel', 'chocolate', 'coffee'],
+                }
+                
+                for family, synonyms in color_families.items():
+                    if query_color == family or query_color in synonyms:
+                        # Check if any detected color is in the same family
+                        for detected_color in detected_colors_lower:
+                            if detected_color == family or detected_color in synonyms:
+                                matches += 0.6  # Lower score for family match
+                                matched = True
+                                break
+                        if matched:
+                            break
         
-        similarity = matches / len(query_colors)
+        # Calculate similarity score
+        if len(query_colors_lower) > 0:
+            similarity = matches / len(query_colors_lower)
+        else:
+            similarity = 0.0
+        
+        # Apply penalty if query has colorful colors but candidate only has neutrals
+        neutral_colors = {'white', 'gray', 'grey', 'black', 'silver', 'charcoal', 'off-white', 'ivory', 'cream', 'beige'}
+        query_has_colorful = any(c not in neutral_colors for c in query_colors_lower)
+        candidate_only_neutral = all(c in neutral_colors for c in detected_colors_lower) if detected_colors_lower else False
+        
+        if query_has_colorful and candidate_only_neutral and similarity < 0.5:
+            # Strong penalty: query wants colorful but candidate is neutral
+            similarity = similarity * 0.3  # Reduce score significantly
+        
+        return min(similarity, 1.0)  # Cap at 1.0
         return max(0.0, min(1.0, similarity))
 
     def _compute_garment_similarity(
