@@ -22,6 +22,12 @@ class QueryAttributes:
     scenes: List[str]
     styles: List[str]
     confidence_scores: Dict[str, float]
+    # Negative attributes (exclusions)
+    excluded_colors: List[str]
+    excluded_garments: List[str]
+    excluded_color_garment_pairs: List[Dict[str, str]]
+    excluded_scenes: List[str]
+    excluded_styles: List[str]
 
     def to_json(self) -> str:
         """Convert to JSON string."""
@@ -39,6 +45,12 @@ class FashionQueryProcessor:
     def __init__(self):
         # Initialize comprehensive vocabularies
         self._load_vocabularies()
+        
+        # Negative keywords for exclusion detection
+        self.negative_keywords = [
+            'not', 'no', 'without', 'except', 'excluding', 
+            'avoid', 'minus', 'but not', 'other than', 'besides'
+        ]
 
     def _load_vocabularies(self):
         """Load comprehensive fashion vocabularies."""
@@ -133,18 +145,32 @@ class FashionQueryProcessor:
             query: Natural language fashion query
 
         Returns:
-            QueryAttributes object with extracted information
+            QueryAttributes object with extracted information (including exclusions)
         """
         query_lower = query.lower().strip()
 
-        # Extract individual components
-        colors = self._extract_colors(query_lower)
-        garments = self._extract_garments(query_lower)
-        scenes = self._extract_scenes(query_lower)
-        styles = self._extract_styles(query_lower)
+        # Split query into positive and negative sections
+        positive_section, negative_sections = self._detect_negative_sections(query_lower)
 
-        # Extract color-garment pairs (more specific than individual extractions)
-        color_garment_pairs = self._extract_color_garment_pairs(query_lower)
+        # Extract positive attributes from positive section
+        colors = self._extract_colors(positive_section)
+        garments = self._extract_garments(positive_section)
+        scenes = self._extract_scenes(positive_section)
+        styles = self._extract_styles(positive_section)
+        color_garment_pairs = self._extract_color_garment_pairs(positive_section)
+
+        # Extract negative attributes from negative sections
+        excluded_colors = self._extract_excluded_colors(negative_sections)
+        excluded_garments = self._extract_excluded_garments(negative_sections)
+        excluded_scenes = self._extract_excluded_scenes(negative_sections)
+        excluded_styles = self._extract_excluded_styles(negative_sections)
+        excluded_color_garment_pairs = self._extract_excluded_color_garment_pairs(negative_sections)
+
+        # Remove conflicts: if something appears in both positive and negative, prioritize negative (exclusion)
+        colors = [c for c in colors if c not in excluded_colors]
+        garments = [g for g in garments if g not in excluded_garments]
+        scenes = [s for s in scenes if s not in excluded_scenes]
+        styles = [s for s in styles if s not in excluded_styles]
 
         # Calculate confidence scores
         confidence_scores = self._calculate_confidence_scores(
@@ -153,12 +179,17 @@ class FashionQueryProcessor:
 
         return QueryAttributes(
             query=query,
-            colors=colors,
-            garments=garments,
-            color_garment_pairs=color_garment_pairs,
-            scenes=scenes,
-            styles=styles,
-            confidence_scores=confidence_scores
+            colors=colors or [],
+            garments=garments or [],
+            color_garment_pairs=color_garment_pairs or [],
+            scenes=scenes or [],
+            styles=styles or [],
+            confidence_scores=confidence_scores,
+            excluded_colors=excluded_colors or [],
+            excluded_garments=excluded_garments or [],
+            excluded_color_garment_pairs=excluded_color_garment_pairs or [],
+            excluded_scenes=excluded_scenes or [],
+            excluded_styles=excluded_styles or []
         )
 
     def _extract_colors(self, query: str) -> List[str]:
@@ -310,6 +341,119 @@ class FashionQueryProcessor:
 
         return scores
 
+    def _detect_negative_sections(self, query: str) -> Tuple[str, List[str]]:
+        """
+        Detect negative keywords and split query into positive and negative sections.
+        
+        Args:
+            query: Lowercase query string
+            
+        Returns:
+            Tuple of (positive_section, list_of_negative_sections)
+        """
+        # Find all negative keyword positions
+        negative_positions = []
+        for keyword in self.negative_keywords:
+            # Use word boundaries to avoid partial matches
+            pattern = r'\b' + re.escape(keyword) + r'\b'
+            for match in re.finditer(pattern, query, re.IGNORECASE):
+                negative_positions.append((match.start(), match.end(), keyword))
+        
+        if not negative_positions:
+            # No negative keywords found, entire query is positive
+            return query, []
+        
+        # Sort by position
+        negative_positions.sort(key=lambda x: x[0])
+        
+        # Split query
+        positive_parts = []
+        negative_sections = []
+        
+        last_end = 0
+        for idx, (start, end, keyword) in enumerate(negative_positions):
+            # Add positive part before this negative keyword
+            positive_part = query[last_end:start].strip()
+            if positive_part:
+                positive_parts.append(positive_part)
+            
+            # Extract negative section (from keyword to next keyword or end)
+            next_start = len(query)
+            if idx < len(negative_positions) - 1:
+                next_start = negative_positions[idx + 1][0]
+            
+            negative_section = query[end:next_start].strip()
+            if negative_section:
+                # Remove the negative keyword itself from the section
+                negative_section = re.sub(r'\b' + re.escape(keyword) + r'\b', '', negative_section, flags=re.IGNORECASE).strip()
+                if negative_section:
+                    negative_sections.append(negative_section)
+            
+            last_end = next_start
+        
+        # Add remaining positive part
+        if last_end < len(query):
+            positive_part = query[last_end:].strip()
+            if positive_part:
+                positive_parts.append(positive_part)
+        
+        # Combine positive parts
+        positive_section = ' '.join(positive_parts) if positive_parts else query
+        
+        return positive_section, negative_sections
+
+    def _extract_excluded_colors(self, negative_sections: List[str]) -> List[str]:
+        """Extract excluded colors from negative sections."""
+        excluded_colors = []
+        for section in negative_sections:
+            found_colors = self._extract_colors(section)
+            excluded_colors.extend(found_colors)
+        # Remove duplicates while preserving order
+        return list(dict.fromkeys(excluded_colors))
+
+    def _extract_excluded_garments(self, negative_sections: List[str]) -> List[str]:
+        """Extract excluded garments from negative sections."""
+        excluded_garments = []
+        for section in negative_sections:
+            found_garments = self._extract_garments(section)
+            excluded_garments.extend(found_garments)
+        # Remove duplicates while preserving order
+        return list(dict.fromkeys(excluded_garments))
+
+    def _extract_excluded_scenes(self, negative_sections: List[str]) -> List[str]:
+        """Extract excluded scenes from negative sections."""
+        excluded_scenes = []
+        for section in negative_sections:
+            found_scenes = self._extract_scenes(section)
+            excluded_scenes.extend(found_scenes)
+        # Remove duplicates while preserving order
+        return list(dict.fromkeys(excluded_scenes))
+
+    def _extract_excluded_styles(self, negative_sections: List[str]) -> List[str]:
+        """Extract excluded styles from negative sections."""
+        excluded_styles = []
+        for section in negative_sections:
+            found_styles = self._extract_styles(section)
+            excluded_styles.extend(found_styles)
+        # Remove duplicates while preserving order
+        return list(dict.fromkeys(excluded_styles))
+
+    def _extract_excluded_color_garment_pairs(self, negative_sections: List[str]) -> List[Dict[str, str]]:
+        """Extract excluded color-garment pairs from negative sections."""
+        excluded_pairs = []
+        for section in negative_sections:
+            found_pairs = self._extract_color_garment_pairs(section)
+            excluded_pairs.extend(found_pairs)
+        # Remove duplicates
+        unique_pairs = []
+        seen = set()
+        for pair in excluded_pairs:
+            pair_key = (pair['color'], pair['garment'])
+            if pair_key not in seen:
+                unique_pairs.append(pair)
+                seen.add(pair_key)
+        return unique_pairs
+
 
 # Global instance
 _query_processor = None
@@ -371,10 +515,31 @@ if __name__ == "__main__":
         "casual blue jeans and white shirt",
         "black leather jacket with tan pants",
         "elegant evening gown in gold",
-        "comfortable sneakers for city walking"
+        "comfortable sneakers for city walking",
+        # Test negative filtering
+        "red dress not formal",
+        "blue shirt no tie",
+        "casual outfit without jeans",
+        "black shoes not heels",
+        "red or blue dress not formal not casual"
     ]
 
     for query in test_queries:
         print(f"\n🔍 Processing: '{query}'")
         attributes = process_fashion_query(query)
         print(attributes.to_json())
+        
+        # Show exclusions if any
+        if any([attributes.excluded_colors, attributes.excluded_garments, 
+                attributes.excluded_scenes, attributes.excluded_styles]):
+            print(f"\n   🚫 Exclusions detected:")
+            if attributes.excluded_colors:
+                print(f"      Colors: {attributes.excluded_colors}")
+            if attributes.excluded_garments:
+                print(f"      Garments: {attributes.excluded_garments}")
+            if attributes.excluded_scenes:
+                print(f"      Scenes: {attributes.excluded_scenes}")
+            if attributes.excluded_styles:
+                print(f"      Styles: {attributes.excluded_styles}")
+            if attributes.excluded_color_garment_pairs:
+                print(f"      Color-Garment Pairs: {attributes.excluded_color_garment_pairs}")

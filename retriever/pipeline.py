@@ -9,6 +9,7 @@ from .retriever import FashionRetriever, get_retriever
 from .reranker import FashionReRanker, get_reranker
 from .results import ResultFormatter, get_formatter, format_search_results
 from .query_processor import FashionQueryProcessor, get_query_processor, QueryAttributes
+from .negative_filter import NegativeFilter, get_negative_filter
 
 
 class FashionSearchEngine:
@@ -28,7 +29,7 @@ class FashionSearchEngine:
                  max_colors_display: int = 3,
 
                  # Pipeline settings
-                 default_top_k_candidates: int = 100,
+                 default_top_k_candidates: int = 200,  # Increased to compensate for filtering
                  default_top_k_results: int = 20,
                  verbose: bool = False):
         """
@@ -63,6 +64,8 @@ class FashionSearchEngine:
             dynamic_weighting=True     # Enable smart dynamic weighting (no Fashion-CLIP)
         )
 
+        self.negative_filter = get_negative_filter()
+
         self.formatter = ResultFormatter(
             max_garments_display=max_garments_display,
             max_colors_display=max_colors_display
@@ -73,6 +76,7 @@ class FashionSearchEngine:
             print(f"   Indexed images: {self.retriever.get_image_count()}")
             print(f"   Dynamic re-ranking: ENABLED")
             print(f"   Fashion-CLIP: Used only for initial retrieval")
+            print(f"   Negative filtering: ENABLED")
 
     def search(self,
                query: str,
@@ -140,6 +144,44 @@ class FashionSearchEngine:
         if self.verbose:
             print(f"   ✅ Found {len(candidates)} candidates")
 
+        # Phase 1.5: Negative filtering (if exclusions present)
+        excluded_attributes = self._extract_excluded_attributes(query_attributes)
+        
+        # Debug: Always log excluded attributes (even if verbose is off)
+        if excluded_attributes and any(excluded_attributes.values()):
+            excluded_counts = {k: len(v) for k, v in excluded_attributes.items() if v}
+            print(f"   🚫 Phase 1.5: Applying negative filters... Excluding: {excluded_counts}")
+            
+            initial_count = len(candidates)
+            candidates = self.negative_filter.filter_candidates(
+                candidates,
+                excluded_attributes,
+                embeddings_cache=self.retriever.unified_embeddings,
+                verbose=True  # Always verbose for filtering to debug
+            )
+            
+            filtered_count = len(candidates)
+            excluded_count = initial_count - filtered_count
+            print(f"   ✅ Filtered: {excluded_count} excluded, {filtered_count} remaining")
+            
+            # Handle case where filtering removes all candidates
+            if not candidates:
+                if self.verbose:
+                    print("   ⚠️  All candidates filtered out. Trying relaxed thresholds...")
+                # Try with relaxed thresholds
+                candidates = self.retriever.search(query, top_k=top_k_candidates * 2)  # Get more candidates
+                candidates = self.negative_filter.filter_with_relaxed_thresholds(
+                    candidates,
+                    excluded_attributes,
+                    embeddings_cache=self.retriever.unified_embeddings,
+                    relaxation_factor=0.15
+                )
+                
+                if not candidates:
+                    if self.verbose:
+                        print("   ❌ No results after filtering. Returning empty response.")
+                    return self._create_empty_response(query, message="No results found matching your criteria. Try removing some exclusions.")
+
         # Phase 2: Re-ranking
         if self.verbose:
             print("   🔄 Phase 2: Re-ranking...")
@@ -193,10 +235,12 @@ class FashionSearchEngine:
                     'retriever': 'Fashion-CLIP + FAISS',
                     'reranker': 'Dynamic multi-attribute fusion (no Fashion-CLIP)',
                     'formatter': 'Explanation generator',
-                    'query_processor': 'Fashion Query Processor'
+                    'query_processor': 'Fashion Query Processor',
+                    'negative_filter': 'Threshold-based exclusion'
                 },
                 'dynamic_weighting': True,
                 'fashion_clip_in_reranking': False,
+                'negative_filtering': bool(excluded_attributes and any(excluded_attributes.values())),
                 'index_info': self.retriever.get_index_info()
             }
         }
@@ -220,9 +264,9 @@ class FashionSearchEngine:
 
         return response
 
-    def _create_empty_response(self, query: str) -> Dict[str, any]:
+    def _create_empty_response(self, query: str, message: Optional[str] = None) -> Dict[str, any]:
         """Create response when no results are found."""
-        return {
+        response = {
             'query': query,
             'total_candidates': 0,
             'total_results': 0,
@@ -233,12 +277,37 @@ class FashionSearchEngine:
                 'components': {
                     'retriever': 'Fashion-CLIP + FAISS',
                     'reranker': 'Multi-attribute weighted fusion',
-                    'formatter': 'Explanation generator'
+                    'formatter': 'Explanation generator',
+                    'negative_filter': 'Threshold-based exclusion'
                 },
                 'weights_used': self.reranker.get_weights(),
                 'index_info': self.retriever.get_index_info()
             },
             'summary': {'total_results': 0}
+        }
+        if message:
+            response['message'] = message
+        return response
+
+    def _extract_excluded_attributes(self, query_attributes: Optional[QueryAttributes]) -> Dict[str, List]:
+        """
+        Extract excluded attributes from QueryAttributes into a dict format.
+
+        Args:
+            query_attributes: QueryAttributes object
+
+        Returns:
+            Dict with excluded attributes (empty lists if no exclusions)
+        """
+        if not query_attributes:
+            return {}
+
+        return {
+            'excluded_colors': query_attributes.excluded_colors or [],
+            'excluded_garments': query_attributes.excluded_garments or [],
+            'excluded_color_garment_pairs': query_attributes.excluded_color_garment_pairs or [],
+            'excluded_scenes': query_attributes.excluded_scenes or [],
+            'excluded_styles': query_attributes.excluded_styles or []
         }
 
     def update_weights(self, **weights):
@@ -266,9 +335,23 @@ _engine = None
 def get_search_engine(**kwargs) -> FashionSearchEngine:
     """Get global search engine instance (singleton pattern)."""
     global _engine
+    # Force re-initialization if negative_filter is missing (for hot reload)
+    if _engine is not None and (not hasattr(_engine, 'negative_filter') or _engine.negative_filter is None):
+        print("⚠️  Re-initializing engine to add negative filter...")
+        _engine = None
+    
     if _engine is None:
         _engine = FashionSearchEngine(**kwargs)
+    # Ensure negative filter is initialized (for backward compatibility)
+    if not hasattr(_engine, 'negative_filter') or _engine.negative_filter is None:
+        from .negative_filter import get_negative_filter
+        _engine.negative_filter = get_negative_filter()
     return _engine
+
+def reset_search_engine():
+    """Reset the global search engine instance (useful for testing/reloading)."""
+    global _engine
+    _engine = None
 
 def search_fashion(query: str, **kwargs) -> Dict[str, any]:
     """

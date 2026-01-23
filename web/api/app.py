@@ -23,7 +23,23 @@ import os
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 sys.path.insert(0, project_root)
 os.chdir(project_root)  # Change working directory to project root
-from retriever import search_fashion
+
+# Force reload of retriever module to ensure latest code
+if 'retriever' in sys.modules:
+    import importlib
+    import retriever
+    import retriever.pipeline
+    import retriever.negative_filter
+    import retriever.query_processor
+    importlib.reload(retriever.query_processor)
+    importlib.reload(retriever.negative_filter)
+    importlib.reload(retriever.pipeline)
+    importlib.reload(retriever)
+
+from retriever import search_fashion, reset_search_engine
+
+# Reset engine on startup to ensure fresh instance
+reset_search_engine()
 from indexer.attributes import get_embedding as get_fashion_embedding
 
 app = FastAPI(
@@ -523,6 +539,36 @@ async def search_fashion_images(request: SearchRequest):
 
         # Format images for frontend
         formatted_results = format_results_for_frontend(search_response['results'])
+        
+        # Safety check: Remove any white items that might have slipped through
+        # This is a backup filter in case the main filtering missed something
+        query_attrs = search_response.get('query_attributes')
+        if query_attrs:
+            import json
+            if isinstance(query_attrs, str):
+                attrs = json.loads(query_attrs)
+            else:
+                attrs = query_attrs
+            
+            excluded_colors = attrs.get('excluded_colors', [])
+            if excluded_colors:
+                white_variants = ['white', 'ivory', 'cream', 'pearl', 'snow', 'off-white', 'off white']
+                excluded_lower = [c.lower() for c in excluded_colors]
+                
+                # Check if white is excluded
+                if any(exc in white_variants for exc in excluded_lower):
+                    filtered_results = []
+                    for result in formatted_results:
+                        colors = result.get('detected_attributes', {}).get('colors', [])
+                        colors_lower = [str(c).lower() for c in colors]
+                        has_white = any('white' in c or c in white_variants for c in colors_lower)
+                        if not has_white:
+                            filtered_results.append(result)
+                    
+                    if len(filtered_results) < len(formatted_results):
+                        excluded_count = len(formatted_results) - len(filtered_results)
+                        print(f"   🛡️  Post-filter safety check: Removed {excluded_count} white items that slipped through")
+                        formatted_results = filtered_results
 
         # Create response
         response = SearchResponse(
