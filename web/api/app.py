@@ -126,10 +126,12 @@ async def search_fashion_images(request: SearchRequest):
             raise HTTPException(status_code=400, detail="Query cannot be empty")
 
         # Perform search using our engine
+        # Web API doesn't need query attributes saved to disk
         search_response = search_fashion(
             query=request.query,
             top_k_results=request.top_k_results,
-            include_explanations=request.include_explanations
+            include_explanations=request.include_explanations,
+            save_query_attributes=False  # Disable file saving for web API
         )
 
         # Format images for frontend

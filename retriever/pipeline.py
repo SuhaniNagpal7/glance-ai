@@ -183,7 +183,6 @@ class FashionSearchEngine:
         response = {
             'query': query,
             'query_attributes': query_attributes.to_json() if query_attributes else None,
-            'query_attributes_file': query_attributes_file,
             'total_candidates': len(candidates),
             'total_results': len(formatted_results),
             'results': formatted_results,
@@ -201,6 +200,16 @@ class FashionSearchEngine:
                 'index_info': self.retriever.get_index_info()
             }
         }
+
+        # Clean up: Delete the query attributes file after processing
+        if query_attributes_file and os.path.exists(query_attributes_file):
+            try:
+                os.remove(query_attributes_file)
+                if self.verbose:
+                    print(f"   🗑️  Cleaned up query attributes file")
+            except Exception as e:
+                if self.verbose:
+                    print(f"   ⚠️  Failed to clean up query file: {e}")
 
         # Add summary statistics
         if formatted_results:
